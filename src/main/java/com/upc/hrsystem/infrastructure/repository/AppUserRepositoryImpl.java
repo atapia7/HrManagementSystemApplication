@@ -1,0 +1,55 @@
+package com.upc.hrsystem.infrastructure.repository;
+
+import com.upc.hrsystem.domain.entity.AppUser;
+import com.upc.hrsystem.domain.repository.AppUserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+@RequiredArgsConstructor
+public class AppUserRepositoryImpl implements AppUserRepository {
+    private final JpaAppUserRepository jpaRepository;
+
+    @Override
+    public void save(AppUser user) {
+        jpaRepository.save(user);
+    }
+
+    @Override
+    public Optional<AppUser> findById(Long id) {
+        return jpaRepository.findById(id);
+    }
+
+    @Override
+    public Optional<AppUser> findByEmail(String email) {
+        return jpaRepository.findByEmail(email);
+    }
+
+    @Override
+    public Optional<AppUser> findByUsername(String username) {
+        return jpaRepository.findByUsername(username);
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        return jpaRepository.existsByEmail(email);
+    }
+
+    @Override
+    public boolean existsByUsername(String username) {
+        return jpaRepository.existsByUsername(username);
+    }
+
+    @Override
+    public List<AppUser> findAll() {
+        return jpaRepository.findAll();
+    }
+
+    @Override
+    public void deleteById(Long id) {
+        jpaRepository.deleteById(id);
+    }
+}

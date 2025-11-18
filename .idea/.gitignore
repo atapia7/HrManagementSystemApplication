@@ -1,0 +1,72 @@
+### Java / Build ###
+# Archivos de compilación de Java
+*.class
+
+# Archivos de empaquetado (artifacts)
+*.jar
+*.war
+*.ear
+
+### Build Tools ###
+
+# Salida de build de Maven
+target/
+
+# Salida de build de Gradle
+build/
+bin/
+out/
+
+# Caché de Gradle
+.gradle/
+
+### IDEs ###
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# VSCode (Visual Studio Code)
+.vscode/
+
+# NetBeans
+nbproject/
+
+### OS (Sistema Operativo) ###
+
+# macOS
+.DS_Store
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+
+### Logs y Configuración Local ###
+
+# Archivos de Log
+*.log
+logs/
+
+# Archivos de entorno (NO subir secretos)
+.env
+.env.*.local
+
+# Propiedades locales (para sobrescribir configuraciones sin afectar al equipo)
+*local.properties
+*local.yml
+*local.yaml
+
+# Archivo "trigger" de Spring Boot DevTools
+.spring-boot-devtools.trigger
+
+# Reportes de crasheo de la VM de Java
+hs_err_pid*
+replay_pid*
