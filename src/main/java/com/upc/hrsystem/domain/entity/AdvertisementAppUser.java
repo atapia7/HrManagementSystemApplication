@@ -24,15 +24,10 @@ public class AdvertisementAppUser {
     @Column(nullable = true)
     private LocalDateTime UpdateAt;
 
-    @Column(nullable = false)
-    private Long advertisementId;
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "advertisement_id", nullable = false)
     private Advertisement advertisement;
 
-    @Column(nullable = false)
-    private Long appUserId;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "app_user_id", nullable = false)

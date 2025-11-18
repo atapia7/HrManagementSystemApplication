@@ -23,11 +23,8 @@ public class Notification  {
     @Column(nullable = true)
     private LocalDateTime UpdateAt;
 
-    @Column(nullable = false)
-    private Long userId;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
+    @JoinColumn(name = "userId", nullable = false)
     private AppUser user;
 
     @Column(nullable = false, length = 200)

@@ -24,11 +24,8 @@ public class WorkExperience {
     @Column(nullable = true)
     private LocalDateTime UpdateAt;
 
-    @Column(nullable = false)
-    private Long appUserId;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "app_user_id", nullable = false)
+    @JoinColumn(name = "appUserId", nullable = false)
     private AppUser appUser;
 
     @Column(nullable = false, length = 200)

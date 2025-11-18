@@ -23,18 +23,12 @@ public class ApplicationEvaluation  {
     @Column(nullable = true)
     private LocalDateTime UpdateAt;
 
-    @Column(nullable = false)
-    private Long advertisementAppUserId;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "advertisement_app_user_id", nullable = false)
+    @JoinColumn(name = "advertisementAppUserId", nullable = false)
     private AdvertisementAppUser advertisementAppUser;
 
-    @Column(nullable = false)
-    private Long evaluatorId;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "evaluator_id", nullable = false)
+    @JoinColumn(name = "evaluatorId", nullable = false)
     private AppUser evaluator;
 
     @Column

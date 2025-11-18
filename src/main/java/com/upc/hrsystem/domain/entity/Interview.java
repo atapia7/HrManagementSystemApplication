@@ -24,21 +24,15 @@ public class Interview  {
     @Column(nullable = true)
     private LocalDateTime UpdateAt;
 
-    @Column(nullable = false)
-    private Long advertisementAppUserId;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "advertisement_app_user_id", nullable = false)
+    @JoinColumn(name = "advertisementAppUserId", nullable = false)
     private AdvertisementAppUser advertisementAppUser;
 
     @Column(nullable = false)
     private LocalDateTime scheduledDate;
 
-    @Column(nullable = false)
-    private Long interviewerId;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "interviewer_id", nullable = false)
+    @JoinColumn(name = "interviewerId", nullable = false)
     private AppUser interviewer;
 
     @Column(length = 200)

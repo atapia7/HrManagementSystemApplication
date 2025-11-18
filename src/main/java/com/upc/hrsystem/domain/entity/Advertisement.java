@@ -34,29 +34,21 @@ public class Advertisement {
     @Column(nullable = false, columnDefinition = "TEXT")
     private String description;
 
-    // Cambiado a Enum
     @ManyToOne(fetch = FetchType.LAZY)
-    private JobCategory categoryid;
-
-    // Location se mantiene como entidad porque puede tener múltiples campos
-    @Column(nullable = false)
-    private Integer locationId;
+    @JoinColumn(name = "category_id") // Le decimos qué columna usar
+    private JobCategory category;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "location_id", nullable = false)
-    private Location location;
+    private Location location; // Este campo es todo lo que necesitas
 
-    // Cambiado a Enum
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 50)
     private JobType jobType;
 
-    @Column
-    private Long recruiterId;
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "recruiter_id")
-    private AppUser recruiter;
+    private AppUser recruiter; // Este campo es todo lo que necesitas
 
     @OneToMany(mappedBy = "advertisement", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default

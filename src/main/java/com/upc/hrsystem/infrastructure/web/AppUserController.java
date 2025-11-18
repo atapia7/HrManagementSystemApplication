@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 import static org.springframework.http.HttpStatus.CREATED;
 
 @RestController
-@RequestMapping("/api/app-users")
+@RequestMapping("/api/appusers")
 @RequiredArgsConstructor
 @Validated
 public class AppUserController {
@@ -31,7 +31,7 @@ public class AppUserController {
     private final GetAppUserQueryHandler queryHandler;
 
     @PostMapping
-    public ResponseEntity<Long> create(@Validated @RequestBody CreateAppUserRequest request) {
+    public ResponseEntity<Long> create(@Valid @RequestBody CreateAppUserRequest request) {
         CreateAppUserCommand command = CreateAppUserCommand.builder()
                 .firstName(request.getFirstName())
                 .lastName(request.getLastName())
