@@ -1,4 +1,4 @@
-package com.upc.hrsystem.infrastructure.repository;
+package com.upc.hrsystem.infrastructure.persistence.jpa;
 
 import com.upc.hrsystem.domain.entity.AppUser;
 import org.springframework.data.jpa.repository.JpaRepository;

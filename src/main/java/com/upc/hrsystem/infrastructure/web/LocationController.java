@@ -7,14 +7,12 @@ import com.upc.hrsystem.application.Location.CreateLocationCommandHandler;
 import com.upc.hrsystem.application.Location.DeleteLocationCommandHandler;
 import com.upc.hrsystem.application.Location.Query.GetLocationQueryHandler;
 import com.upc.hrsystem.application.Location.UpdateLocationCommandHandler;
-import com.upc.hrsystem.domain.repository.LocationRepository;
 import com.upc.hrsystem.infrastructure.DTOs.Location.LocationResponse;
 import com.upc.hrsystem.infrastructure.DTOs.Location.CreateLocationRequest;
 import com.upc.hrsystem.infrastructure.DTOs.Location.UpdateLocationRequest;
 import com.upc.hrsystem.infrastructure.config.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +20,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static org.springframework.http.HttpStatus.CREATED;
 
 @RestController
 @RequestMapping("/api/locations")

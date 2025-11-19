@@ -1,7 +1,8 @@
-package com.upc.hrsystem.infrastructure.repository;
+package com.upc.hrsystem.infrastructure.persistence.repository;
 
 import com.upc.hrsystem.domain.entity.AppUser;
 import com.upc.hrsystem.domain.repository.AppUserRepository;
+import com.upc.hrsystem.infrastructure.persistence.jpa.JpaAppUserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 

@@ -1,4 +1,4 @@
-package com.upc.hrsystem.infrastructure.repository;
+package com.upc.hrsystem.infrastructure.persistence.jpa;
 
 import com.upc.hrsystem.domain.entity.AppUser;
 import com.upc.hrsystem.domain.entity.Location;
@@ -21,7 +21,6 @@ public interface JpaLocationRepository extends JpaRepository<Location, Long> {
 
         boolean existsByPostalCode(String postalCode);
 
-//        @Query("SELECT loc From Location  loc where loc.city = :city and loc.country = :country and loc.address = :address ")
         @Query("SELECT CASE WHEN COUNT(loc) > 0 THEN TRUE ELSE FALSE END FROM Location loc WHERE loc.city = :city AND loc.country = :country AND loc.address = :address")
         boolean existsByCityAndCountryAndAddress(@Param("city") String city,
                                                  @Param("country") String country,

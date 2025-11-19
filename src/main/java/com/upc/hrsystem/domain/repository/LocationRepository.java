@@ -17,7 +17,7 @@ public interface LocationRepository {
         List<Location> findByCityAndCountry(String city, String country);
 
         Optional<Location> findByPostalCode(String postalCode);
-        Boolean existsByPostalCode(String postalCode);
-        Boolean existsByCountry(String country);
-        Boolean existsByCityAndCountryAndAddress(String city, String country, String address);
+        boolean existsByPostalCode(String postalCode);
+        boolean existsByCountry(String country);
+        boolean existsByCityAndCountryAndAddress(String city, String country, String address);
 }

@@ -19,11 +19,7 @@ public class AppUserRole  {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long Id;
 
-    @Column(nullable = false)
-    private LocalDateTime CreateAt;
 
-    @Column(nullable = true)
-    private LocalDateTime UpdateAt;
     @Column(nullable = false)
     private Long appUserRoleId;
 
@@ -33,6 +29,12 @@ public class AppUserRole  {
 
     @Column(nullable = false)
     private Long appRoleId;
+
+    @Column(nullable = false)
+    private LocalDateTime CreateAt;
+
+    @Column(nullable = true)
+    private LocalDateTime UpdateAt;
 /*
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "app_role_id", nullable = false)

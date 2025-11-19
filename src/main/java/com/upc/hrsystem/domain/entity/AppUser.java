@@ -75,6 +75,9 @@ public class AppUser {
     @Column
     private String profilePicturePath;
 
+    @Column(nullable = false)
+    private Role Role;
+
 //    @OneToMany(mappedBy = "appUser", cascade = CascadeType.ALL, orphanRemoval = true)
 //    @Builder.Default
 //    private List<AppUserRole> appUserRoles = new ArrayList<>();
@@ -168,10 +171,6 @@ public class AppUser {
         markAsUpdated();
     }
 
-
-
-
-
     public void deactivate() {
         this.status = false;
         markAsUpdated();
@@ -186,10 +185,6 @@ public class AppUser {
     public String getFullName() {
         return firstName + " " + lastName;
     }
-
-
-
-
 
     public boolean isProfileComplete() {
         return bio != null && !bio.trim().isEmpty() &&

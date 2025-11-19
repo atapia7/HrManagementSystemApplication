@@ -11,6 +11,7 @@ import java.time.LocalDateTime;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class JobCategory {
 
     @Id
@@ -18,12 +19,22 @@ public class JobCategory {
     private Long Id;
 
     @Column(nullable = false)
-    private LocalDateTime CreateAt;
-
-    @Column(nullable = true)
-    private LocalDateTime UpdateAt;
-
-    @Column(nullable = false)
     private String name;
 
+    @Column(nullable = false)
+    private LocalDateTime createAt;
+
+    private LocalDateTime updateAt;
+
+    public static JobCategory create(String name) {
+        return JobCategory.builder()
+                .name(name)
+                .createAt(LocalDateTime.now())
+                .build();
+    }
+
+    public void update(String newName) {
+        this.name = newName;
+        this.updateAt = LocalDateTime.now();
+    }
 }

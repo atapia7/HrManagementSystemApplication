@@ -18,12 +18,6 @@ public class WorkExperience {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long Id;
 
-    @Column(nullable = false)
-    private LocalDateTime CreateAt;
-
-    @Column(nullable = true)
-    private LocalDateTime UpdateAt;
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "appUserId", nullable = false)
     private AppUser appUser;
@@ -48,4 +42,8 @@ public class WorkExperience {
 
     @Column(length = 100)
     private String location; // Ubicación del trabajo
+
+    private LocalDateTime createAt;
+
+    private LocalDateTime updateAt;
 }

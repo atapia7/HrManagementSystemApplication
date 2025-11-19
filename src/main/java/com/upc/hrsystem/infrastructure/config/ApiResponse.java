@@ -30,6 +30,12 @@ public class ApiResponse<T> {
         );
     }
 
+    public static <T> ResponseEntity<ApiResponse<T>> ok(String message) {
+        return ResponseEntity.ok(
+                new ApiResponse<>(true, HttpStatus.OK, message, null, null)
+        );
+    }
+
     // ÉXITO (201 Created)x
     public static <T> ResponseEntity<ApiResponse<T>> created(T data, String message) {
         return ResponseEntity.status(HttpStatus.CREATED).body(

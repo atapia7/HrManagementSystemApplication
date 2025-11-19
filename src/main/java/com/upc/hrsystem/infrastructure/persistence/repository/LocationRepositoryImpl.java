@@ -1,7 +1,8 @@
-package com.upc.hrsystem.infrastructure.repository; // O .persistence
+package com.upc.hrsystem.infrastructure.persistence.repository; // O .persistence
 
 import com.upc.hrsystem.domain.entity.Location;
 import com.upc.hrsystem.domain.repository.LocationRepository; // 1. Implementa la interfaz de DOMINIO
+import com.upc.hrsystem.infrastructure.persistence.jpa.JpaLocationRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
@@ -34,12 +35,12 @@ public class LocationRepositoryImpl implements LocationRepository {
         jpaRepository.deleteById(id);
     }
     @Override
-    public Boolean existsByPostalCode(String postalCode) {
+    public boolean existsByPostalCode(String postalCode) {
         return jpaRepository.existsByPostalCode(postalCode);
     }
 
     @Override
-    public Boolean existsByCountry(String country) {
+    public boolean existsByCountry(String country) {
         var valid =jpaRepository.findByCountry(country);
         if(valid != null){
             return true;
@@ -48,7 +49,7 @@ public class LocationRepositoryImpl implements LocationRepository {
     }
 
     @Override
-    public Boolean existsByCityAndCountryAndAddress(String city, String country, String address) {
+    public boolean existsByCityAndCountryAndAddress(String city, String country, String address) {
         boolean valid = jpaRepository.existsByCityAndCountryAndAddress(city, country,address);
         if(valid){
             return true;
