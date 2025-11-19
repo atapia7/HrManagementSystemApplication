@@ -12,7 +12,6 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    // Este es el bean que ya necesitas para BCrypt
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
@@ -34,12 +33,10 @@ public class SecurityConfig {
                                         "/v3/api-docs",
                                         "/v3/api-docs/**"
                                 ).permitAll()
-
                                 // 4. Permite todos tus controladores de API (para que puedas probarlos en Swagger)
                                 .requestMatchers("/api/**").permitAll()
-
                         // 5. (Opcional) Protege cualquier otra ruta que no hayamos permitido
-                        // .anyRequest().authenticated()
+                        .anyRequest().authenticated()
                 );
 
         return http.build();
