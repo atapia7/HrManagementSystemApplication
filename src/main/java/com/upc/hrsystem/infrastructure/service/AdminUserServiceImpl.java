@@ -1,0 +1,114 @@
+package com.upc.hrsystem.infrastructure.service;
+
+import com.upc.hrsystem.domain.entity.AppUser;
+import com.upc.hrsystem.domain.enums.Role;
+import com.upc.hrsystem.domain.repository.AppUserRepository;
+import com.upc.hrsystem.domain.service.AdminUserService;
+import com.upc.hrsystem.domain.enums.UserActionType;
+import com.upc.hrsystem.domain.service.UserActionHistoryService;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Service
+public class AdminUserServiceImpl implements AdminUserService {
+
+    private final AppUserRepository appUserRepository;
+    private final UserActionHistoryService userActionHistoryService;
+
+    public AdminUserServiceImpl(AppUserRepository appUserRepository,
+                                UserActionHistoryService userActionHistoryService) {
+        this.appUserRepository = appUserRepository;
+        this.userActionHistoryService = userActionHistoryService;
+    }
+
+    @Override
+    public AppUser createUser(AppUser user) {
+        user.setCreateAt(LocalDateTime.now());
+        user.setUpdateAt(LocalDateTime.now());
+        user.setStatus(true);
+
+        AppUser saved = appUserRepository.save(user);
+
+        userActionHistoryService.registerAction(
+                saved.getId(),
+                UserActionType.CREATED_USER,
+                "Creó usuario " + saved.getUsername(),
+                "AppUser",
+                saved.getId()
+        );
+
+        return saved;
+    }
+
+    @Override
+    public AppUser updateUser(Long id, AppUser updated) {
+        AppUser existing = appUserRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
+
+        existing.setFirstName(updated.getFirstName());
+        existing.setLastName(updated.getLastName());
+        existing.setEmail(updated.getEmail());
+        existing.setPhoneNumber(updated.getPhoneNumber());
+        existing.setRole(updated.getRole());
+        existing.setUpdateAt(LocalDateTime.now());
+
+        AppUser saved = appUserRepository.save(existing);
+
+        userActionHistoryService.registerAction(
+                saved.getId(),
+                UserActionType.UPDATED_USER,
+                "Actualizó usuario " + saved.getUsername(),
+                "AppUser",
+                saved.getId()
+        );
+
+        return saved;
+    }
+
+    @Override
+    public void changeUserRole(Long id, Role newRole) {
+        AppUser user = appUserRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
+
+        user.setRole(newRole);
+        user.setUpdateAt(LocalDateTime.now());
+        appUserRepository.save(user);
+
+        userActionHistoryService.registerAction(
+                user.getId(),
+                UserActionType.UPDATED_USER,
+                "Cambió rol a " + newRole,
+                "AppUser",
+                user.getId()
+        );
+    }
+
+    @Override
+    public void activateUser(Long id) {
+        AppUser user = appUserRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
+        user.activate();
+        appUserRepository.save(user);
+    }
+
+    @Override
+    public void deactivateUser(Long id) {
+        AppUser user = appUserRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
+        user.deactivate();
+        appUserRepository.save(user);
+    }
+
+    @Override
+    public List<AppUser> findAll() {
+        return appUserRepository.findAll();
+    }
+
+    @Override
+    public AppUser findById(Long id) {
+        return appUserRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
+    }
+}

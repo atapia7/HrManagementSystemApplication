@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface AppUserRepository {
-    void save(AppUser user);
+    AppUser save(AppUser user);
     Optional<AppUser> findById(Long id);
     Optional<AppUser> findByEmail(String email);
     Optional<AppUser> findByUsername(String username);

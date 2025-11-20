@@ -15,8 +15,8 @@ public class AppUserRepositoryImpl implements AppUserRepository {
     private final JpaAppUserRepository jpaRepository;
 
     @Override
-    public void save(AppUser user) {
-        jpaRepository.save(user);
+    public AppUser save(AppUser user) {
+        return jpaRepository.save(user);
     }
 
     @Override
