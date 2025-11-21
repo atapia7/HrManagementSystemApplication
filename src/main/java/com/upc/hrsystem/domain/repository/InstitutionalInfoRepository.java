@@ -6,7 +6,6 @@ import java.util.Optional;
 
 public interface InstitutionalInfoRepository {
 
-    Optional<InstitutionalInfo> findCurrent();   // la última versión / registro activo
-
+    Optional<InstitutionalInfo> findCurrent();   // devuelve el registro actual
     InstitutionalInfo save(InstitutionalInfo info);
 }

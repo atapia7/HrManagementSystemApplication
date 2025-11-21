@@ -18,7 +18,7 @@ public class InstitutionalInfoRepositoryImpl implements InstitutionalInfoReposit
 
     @Override
     public Optional<InstitutionalInfo> findCurrent() {
-        return jpaRepository.findTopByOrderByUpdatedAtDesc();
+        return Optional.ofNullable(jpaRepository.findTopByOrderByIdAsc());
     }
 
     @Override
