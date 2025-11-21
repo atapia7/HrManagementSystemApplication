@@ -55,4 +55,77 @@ public class Notification  {
 
     @Column(length = 100)
     private String relatedEntityType;
+
+    private Notification(AppUser user, String subject, String message, NotificationType notificationType, LocalDateTime sentDate, Boolean isEmailSent, Boolean isRead, Long relatedEntityId, String relatedEntityType) {
+        this.user = user;
+        this.subject = subject;
+        this.message = message;
+        this.notificationType = notificationType;
+        this.sentDate = sentDate;
+        this.isEmailSent = isEmailSent;
+        this.isRead = isRead;
+        this.relatedEntityId = relatedEntityId;
+        this.relatedEntityType = relatedEntityType;
+        this.CreateAt = LocalDateTime.now();
+        this.UpdateAt = null;
+        this.readDate = null;
+    }
+
+    public static Notification create(AppUser user, String subject, String message, NotificationType notificationType, LocalDateTime sentDate, Boolean isEmailSent, Long relatedEntityId, String relatedEntityType) {
+        if (user == null) {
+            throw new IllegalArgumentException("User is required");
+        }
+        if (subject == null || subject.trim().isEmpty()) {
+            throw new IllegalArgumentException("Subject is required");
+        }
+        if (message == null || message.trim().isEmpty()) {
+            throw new IllegalArgumentException("Message is required");
+        }
+        if (notificationType == null) {
+            throw new IllegalArgumentException("NotificationType is required");
+        }
+        if (sentDate == null) {
+            sentDate = LocalDateTime.now();
+        }
+        if (isEmailSent == null) {
+            isEmailSent = false;
+        }
+        return new Notification(user, subject, message, notificationType, sentDate, isEmailSent, false, relatedEntityId, relatedEntityType);
+    }
+
+    public void update(String subject, String message, NotificationType notificationType, Boolean isEmailSent, Boolean isRead, Long relatedEntityId, String relatedEntityType) {
+        if (subject != null && !subject.trim().isEmpty()) {
+            this.subject = subject;
+        }
+        if (message != null && !message.trim().isEmpty()) {
+            this.message = message;
+        }
+        if (notificationType != null) {
+            this.notificationType = notificationType;
+        }
+        if (isEmailSent != null) {
+            this.isEmailSent = isEmailSent;
+        }
+        if (isRead != null) {
+            this.isRead = isRead;
+            if (isRead && this.readDate == null) {
+                this.readDate = LocalDateTime.now();
+            } else if (!isRead) {
+                this.readDate = null;
+            }
+        }
+        if (relatedEntityId != null) {
+            this.relatedEntityId = relatedEntityId;
+        }
+        if (relatedEntityType != null) {
+            this.relatedEntityType = relatedEntityType;
+        }
+        this.UpdateAt = LocalDateTime.now();
+    }
+
+    public void markAsRead() {
+        this.isRead = true;
+        this.readDate = LocalDateTime.now();
+        this.UpdateAt = LocalDateTime.now();
+    }
 }

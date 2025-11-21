@@ -53,4 +53,65 @@ public class Advertisement {
     @OneToMany(mappedBy = "advertisement", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<AdvertisementAppUser> advertisementAppUsers = new ArrayList<>();
+
+    private Advertisement(String title, Boolean status, String description, JobCategory category, Location location, JobType jobType, AppUser recruiter) {
+        this.title = title;
+        this.status = status;
+        this.description = description;
+        this.category = category;
+        this.location = location;
+        this.jobType = jobType;
+        this.recruiter = recruiter;
+        this.CreateAt = LocalDateTime.now();
+        this.UpdateAt = null;
+        this.advertisementAppUsers = new ArrayList<>();
+    }
+
+    public static Advertisement create(String title, Boolean status, String description, JobCategory category, Location location, JobType jobType, AppUser recruiter) {
+        if (title == null || title.trim().isEmpty()) {
+            throw new IllegalArgumentException("Title is required");
+        }
+        if (description == null || description.trim().isEmpty()) {
+            throw new IllegalArgumentException("Description is required");
+        }
+        if (location == null) {
+            throw new IllegalArgumentException("Location is required");
+        }
+        if (jobType == null) {
+            throw new IllegalArgumentException("JobType is required");
+        }
+        if (status == null) {
+            status = true;
+        }
+        return new Advertisement(title, status, description, category, location, jobType, recruiter);
+    }
+
+    public void update(String title, Boolean status, String description, JobCategory category, Location location, JobType jobType, AppUser recruiter) {
+        if (title != null && !title.trim().isEmpty()) {
+            this.title = title;
+        }
+        if (status != null) {
+            this.status = status;
+        }
+        if (description != null && !description.trim().isEmpty()) {
+            this.description = description;
+        }
+        if (category != null) {
+            this.category = category;
+        }
+        if (location != null) {
+            this.location = location;
+        }
+        if (jobType != null) {
+            this.jobType = jobType;
+        }
+        if (recruiter != null) {
+            this.recruiter = recruiter;
+        }
+        this.UpdateAt = LocalDateTime.now();
+    }
+
+    public boolean hasApplications() {
+        return !advertisementAppUsers.isEmpty();
+    }
 }

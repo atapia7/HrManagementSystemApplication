@@ -205,7 +205,6 @@ public class AppUser {
         return status;
     }
 
-
     private void validateActive() {
         if (this.status != true) {
             throw new IllegalStateException("User is not active");

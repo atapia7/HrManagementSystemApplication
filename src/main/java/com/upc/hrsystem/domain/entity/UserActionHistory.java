@@ -53,4 +53,50 @@ public class UserActionHistory  {
 
     @Column(length = 50)
     private String ipAddress;
+
+    private UserActionHistory(AppUser user, UserActionType actionType, String entityType, Long entityId, String description, String oldValues, String newValues, LocalDateTime actionDate, String ipAddress) {
+        this.user = user;
+        this.actionType = actionType;
+        this.entityType = entityType;
+        this.entityId = entityId;
+        this.description = description;
+        this.oldValues = oldValues;
+        this.newValues = newValues;
+        this.actionDate = actionDate;
+        this.ipAddress = ipAddress;
+        this.CreateAt = LocalDateTime.now();
+        this.UpdateAt = null;
+    }
+
+    public static UserActionHistory create(AppUser user, UserActionType actionType, String entityType, Long entityId, String description, String oldValues, String newValues, LocalDateTime actionDate, String ipAddress) {
+        if (user == null) {
+            throw new IllegalArgumentException("User is required");
+        }
+        if (actionType == null) {
+            throw new IllegalArgumentException("ActionType is required");
+        }
+        if (entityType == null || entityType.trim().isEmpty()) {
+            throw new IllegalArgumentException("EntityType is required");
+        }
+        if (actionDate == null) {
+            actionDate = LocalDateTime.now();
+        }
+        return new UserActionHistory(user, actionType, entityType, entityId, description, oldValues, newValues, actionDate, ipAddress);
+    }
+
+    public void update(String description, String oldValues, String newValues, String ipAddress) {
+        if (description != null) {
+            this.description = description;
+        }
+        if (oldValues != null) {
+            this.oldValues = oldValues;
+        }
+        if (newValues != null) {
+            this.newValues = newValues;
+        }
+        if (ipAddress != null) {
+            this.ipAddress = ipAddress;
+        }
+        this.UpdateAt = LocalDateTime.now();
+    }
 }
