@@ -14,8 +14,8 @@ public class UpdateAdvertisementAppUserCommandHandler {
     private final AdvertisementAppUserRepository repository;
 
     public void handle(UpdateAdvertisementAppUserCommand cmd) {
-        AdvertisementAppUser advertisementAppUser = repository.findById(cmd.getAdvertisementAppUserId())
-                .orElseThrow(() -> new IllegalArgumentException("AdvertisementAppUser not found"));
+        Application Application = repository.findById(cmd.getAdvertisementAppUserId())
+                .orElseThrow(() -> new IllegalArgumentException("Application not found"));
 
         advertisementAppUser.update(
                 cmd.getStatus(),

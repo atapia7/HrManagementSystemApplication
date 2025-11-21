@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface AdvertisementAppUserRepository {
-    AdvertisementAppUser save(AdvertisementAppUser advertisementAppUser);
+    Application save(Application advertisementAppUser);
     Optional<AdvertisementAppUser> findById(Long id);
     List<AdvertisementAppUser> findAll();
     void deleteById(Long id);

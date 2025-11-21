@@ -14,8 +14,8 @@ public class DeleteAdvertisementAppUserCommandHandler {
     private final AdvertisementAppUserRepository repository;
 
     public void handle(DeleteAdvertisementAppUserCommand cmd) {
-        AdvertisementAppUser advertisementAppUser = repository.findById(cmd.getId())
-                .orElseThrow(() -> new IllegalArgumentException("AdvertisementAppUser not found"));
+        Application Application = repository.findById(cmd.getId())
+                .orElseThrow(() -> new IllegalArgumentException("Application not found"));
 
         repository.deleteById(cmd.getId());
     }

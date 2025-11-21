@@ -32,7 +32,7 @@ public class AdvertisementAppUserResponse {
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
     LocalDateTime updateAt;
 
-    public static AdvertisementAppUserResponse from(AdvertisementAppUser advertisementAppUser) {
+    public static AdvertisementAppUserResponse from(Application advertisementAppUser) {
         return AdvertisementAppUserResponse.builder()
                 .id(advertisementAppUser.getId())
                 .advertisementId(advertisementAppUser.getAdvertisement() != null ? advertisementAppUser.getAdvertisement().getId() : null)

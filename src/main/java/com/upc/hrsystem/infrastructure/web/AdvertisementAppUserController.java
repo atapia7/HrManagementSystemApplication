@@ -44,7 +44,7 @@ public class AdvertisementAppUserController {
 
         Long advertisementAppUserId = createHandler.handle(command);
 
-        return ApiResponse.created(advertisementAppUserId, "AdvertisementAppUser created successfully");
+        return ApiResponse.created(advertisementAppUserId, "Application created successfully");
     }
 
     @PutMapping("/{id}")
@@ -68,7 +68,7 @@ public class AdvertisementAppUserController {
         return queryHandler.findById(id)
                 .map(AdvertisementAppUserResponse::from)
                 .map(ApiResponse::ok)
-                .orElse(ApiResponse.notFound("AdvertisementAppUser with id " + id + " not found"));
+                .orElse(ApiResponse.notFound("Application with id " + id + " not found"));
     }
 
     @GetMapping

@@ -26,7 +26,7 @@ public class CreateAdvertisementAppUserCommandHandler {
         AppUser appUser = appUserRepository.findById(cmd.getAppUserId())
                 .orElseThrow(() -> new IllegalArgumentException("AppUser not found with id: " + cmd.getAppUserId()));
 
-        AdvertisementAppUser advertisementAppUser = AdvertisementAppUser.create(
+        Application Application = AdvertisementAppUser.create(
                 advertisement,
                 appUser,
                 cmd.getStatus(),

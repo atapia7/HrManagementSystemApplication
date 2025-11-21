@@ -20,8 +20,8 @@ public class CreateApplicationEvaluationCommandHandler {
     private final AppUserRepository appUserRepository;
 
     public Long handle(CreateApplicationEvaluationCommand cmd) {
-        AdvertisementAppUser advertisementAppUser = advertisementAppUserRepository.findById(cmd.getAdvertisementAppUserId())
-                .orElseThrow(() -> new IllegalArgumentException("AdvertisementAppUser not found with id: " + cmd.getAdvertisementAppUserId()));
+        Application Application = advertisementAppUserRepository.findById(cmd.getAdvertisementAppUserId())
+                .orElseThrow(() -> new IllegalArgumentException("Application not found with id: " + cmd.getAdvertisementAppUserId()));
 
         AppUser evaluator = appUserRepository.findById(cmd.getEvaluatorId())
                 .orElseThrow(() -> new IllegalArgumentException("Evaluator not found with id: " + cmd.getEvaluatorId()));

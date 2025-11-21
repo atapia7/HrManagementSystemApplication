@@ -16,7 +16,7 @@ public class AdvertisementAppUserRepositoryImpl implements AdvertisementAppUserR
     private final JpaAdvertisementAppUserRepository jpaRepository;
 
     @Override
-    public AdvertisementAppUser save(AdvertisementAppUser advertisementAppUser) {
+    public Application save(Application advertisementAppUser) {
         return jpaRepository.save(advertisementAppUser);
     }
 

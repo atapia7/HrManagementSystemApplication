@@ -1,5 +1,6 @@
 package com.upc.hrsystem.domain.entity;
 
+import com.upc.hrsystem.domain.enums.IndustryType;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -8,7 +9,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "companies")
+@Table(name = "companies", indexes = {
+    @Index(name = "idx_company_name", columnList = "name"),
+    @Index(name = "idx_company_active", columnList = "isActive")
+})
 @Getter
 @Setter
 @NoArgsConstructor
@@ -19,16 +23,10 @@ public class Company {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
-    private LocalDateTime createAt;
-
-    @Column(nullable = true)
-    private LocalDateTime updateAt;
-
     @Column(nullable = false, length = 200, unique = true)
     private String name;
 
-    @Column(length = 500)
+    @Column(columnDefinition = "TEXT")
     private String description;
 
     @Column(length = 100)
@@ -43,49 +41,64 @@ public class Company {
     @Column(length = 500)
     private String address;
 
-    @Column(length = 100)
-    private String industry;
+    @Enumerated(EnumType.STRING)
+    @Column(length = 50)
+    private IndustryType industryType;
 
     @Column
     private Integer numberOfEmployees;
 
+    @Column
+    private Integer foundedYear;
+
     @Column(nullable = false)
-    private Boolean status;
+    private boolean isActive;
 
     @Column(length = 500)
     private String logoPath;
+
+    @Column(nullable = false)
+    private LocalDateTime createdAt;
+
+    private LocalDateTime updatedAt;
 
     @OneToMany(mappedBy = "company", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<Advertisement> advertisements = new ArrayList<>();
 
-    private Company(String name, String description, String website, String phoneNumber, String email, String address, String industry, Integer numberOfEmployees, Boolean status, String logoPath) {
+    private Company(String name, String description, String website, String phoneNumber,
+                   String email, String address, IndustryType industryType,
+                   Integer numberOfEmployees, Integer foundedYear, String logoPath) {
         this.name = name;
         this.description = description;
         this.website = website;
         this.phoneNumber = phoneNumber;
         this.email = email;
         this.address = address;
-        this.industry = industry;
+        this.industryType = industryType;
         this.numberOfEmployees = numberOfEmployees;
-        this.status = status;
+        this.foundedYear = foundedYear;
+        this.isActive = true;
         this.logoPath = logoPath;
-        this.createAt = LocalDateTime.now();
-        this.updateAt = null;
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = null;
         this.advertisements = new ArrayList<>();
     }
 
-    public static Company create(String name, String description, String website, String phoneNumber, String email, String address, String industry, Integer numberOfEmployees, Boolean status, String logoPath) {
+    public static Company create(String name, String description, String website,
+                                String phoneNumber, String email, String address,
+                                IndustryType industryType, Integer numberOfEmployees,
+                                Integer foundedYear, String logoPath) {
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("Company name is required");
         }
-        if (status == null) {
-            status = true;
-        }
-        return new Company(name, description, website, phoneNumber, email, address, industry, numberOfEmployees, status, logoPath);
+        return new Company(name, description, website, phoneNumber, email, address,
+                         industryType, numberOfEmployees, foundedYear, logoPath);
     }
 
-    public void update(String name, String description, String website, String phoneNumber, String email, String address, String industry, Integer numberOfEmployees, Boolean status, String logoPath) {
+    public void update(String name, String description, String website, String phoneNumber,
+                      String email, String address, IndustryType industryType,
+                      Integer numberOfEmployees, Integer foundedYear, String logoPath) {
         if (name != null && !name.trim().isEmpty()) {
             this.name = name;
         }
@@ -104,23 +117,32 @@ public class Company {
         if (address != null) {
             this.address = address;
         }
-        if (industry != null) {
-            this.industry = industry;
+        if (industryType != null) {
+            this.industryType = industryType;
         }
         if (numberOfEmployees != null) {
             this.numberOfEmployees = numberOfEmployees;
         }
-        if (status != null) {
-            this.status = status;
+        if (foundedYear != null) {
+            this.foundedYear = foundedYear;
         }
         if (logoPath != null) {
             this.logoPath = logoPath;
         }
-        this.updateAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
+    }
+
+    public void activate() {
+        this.isActive = true;
+        this.updatedAt = LocalDateTime.now();
+    }
+
+    public void deactivate() {
+        this.isActive = false;
+        this.updatedAt = LocalDateTime.now();
     }
 
     public boolean hasAdvertisements() {
         return !advertisements.isEmpty();
     }
 }
-

@@ -20,8 +20,8 @@ public class CreateInterviewCommandHandler {
     private final AppUserRepository appUserRepository;
 
     public Long handle(CreateInterviewCommand cmd) {
-        AdvertisementAppUser advertisementAppUser = advertisementAppUserRepository.findById(cmd.getAdvertisementAppUserId())
-                .orElseThrow(() -> new IllegalArgumentException("AdvertisementAppUser not found with id: " + cmd.getAdvertisementAppUserId()));
+        Application Application = advertisementAppUserRepository.findById(cmd.getAdvertisementAppUserId())
+                .orElseThrow(() -> new IllegalArgumentException("Application not found with id: " + cmd.getAdvertisementAppUserId()));
 
         AppUser interviewer = appUserRepository.findById(cmd.getInterviewerId())
                 .orElseThrow(() -> new IllegalArgumentException("Interviewer not found with id: " + cmd.getInterviewerId()));

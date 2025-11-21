@@ -1,27 +1,26 @@
 package com.upc.hrsystem.domain.entity;
 
 import com.upc.hrsystem.domain.enums.NotificationType;
-import jakarta.persistence.*;
+import jakarta.persistence.*; 
 import lombok.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "notifications")
+@Table(name = "notifications", indexes = {
+    @Index(name = "idx_notification_user", columnList = "userId"),
+    @Index(name = "idx_notification_type", columnList = "notificationType"),
+    @Index(name = "idx_notification_read", columnList = "isRead"),
+    @Index(name = "idx_notification_sent", columnList = "sentDate")
+})
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Notification  {
+public class Notification {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long Id;
-
-    @Column(nullable = false)
-    private LocalDateTime CreateAt;
-
-    @Column(nullable = true)
-    private LocalDateTime UpdateAt;
+    private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "userId", nullable = false)
@@ -33,22 +32,21 @@ public class Notification  {
     @Column(nullable = false, columnDefinition = "TEXT")
     private String message;
 
-    // Cambiado a Enum
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 50)
-    private NotificationType notificationType;
+    private NotificationType not ificationType;
 
     @Column(nullable = false)
     private LocalDateTime sentDate;
 
     @Column(nullable = false)
-    private Boolean isEmailSent;
+    private boolean isEmailSent;
 
     @Column
     private LocalDateTime readDate;
 
-    @Column
-    private Boolean isRead;
+    @Column(nullable = false)
+    private boolean isRead;
 
     @Column
     private Long relatedEntityId;
@@ -56,22 +54,32 @@ public class Notification  {
     @Column(length = 100)
     private String relatedEntityType;
 
-    private Notification(AppUser user, String subject, String message, NotificationType notificationType, LocalDateTime sentDate, Boolean isEmailSent, Boolean isRead, Long relatedEntityId, String relatedEntityType) {
+    @Column(nullable = false)
+    private LocalDateTime createdAt;
+
+    private LocalDateTime updatedAt;
+
+    private Notification(AppUser user, String subject, String message,
+                        NotificationType notificationType, LocalDateTime sentDate,
+                        boolean isEmailSent, Long relatedEntityId, String relatedEntityType) {
         this.user = user;
         this.subject = subject;
         this.message = message;
         this.notificationType = notificationType;
         this.sentDate = sentDate;
         this.isEmailSent = isEmailSent;
-        this.isRead = isRead;
+        this.isRead = false;
         this.relatedEntityId = relatedEntityId;
         this.relatedEntityType = relatedEntityType;
-        this.CreateAt = LocalDateTime.now();
-        this.UpdateAt = null;
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = null;
         this.readDate = null;
     }
 
-    public static Notification create(AppUser user, String subject, String message, NotificationType notificationType, LocalDateTime sentDate, Boolean isEmailSent, Long relatedEntityId, String relatedEntityType) {
+    public static Notification create(AppUser user, String subject, String message,
+                                     NotificationType notificationType, LocalDateTime sentDate,
+                                     boolean isEmailSent, Long relatedEntityId,
+                                     String relatedEntityType) {
         if (user == null) {
             throw new IllegalArgumentException("User is required");
         }
@@ -87,13 +95,12 @@ public class Notification  {
         if (sentDate == null) {
             sentDate = LocalDateTime.now();
         }
-        if (isEmailSent == null) {
-            isEmailSent = false;
-        }
-        return new Notification(user, subject, message, notificationType, sentDate, isEmailSent, false, relatedEntityId, relatedEntityType);
+        return new Notification(user, subject, message, notificationType, sentDate,
+                              isEmailSent, relatedEntityId, relatedEntityType);
     }
 
-    public void update(String subject, String message, NotificationType notificationType, Boolean isEmailSent, Boolean isRead, Long relatedEntityId, String relatedEntityType) {
+    public void update(String subject, String message, NotificationType notificationType,
+                      boolean isEmailSent, Long relatedEntityId, String relatedEntityType) {
         if (subject != null && !subject.trim().isEmpty()) {
             this.subject = subject;
         }
@@ -103,29 +110,26 @@ public class Notification  {
         if (notificationType != null) {
             this.notificationType = notificationType;
         }
-        if (isEmailSent != null) {
-            this.isEmailSent = isEmailSent;
-        }
-        if (isRead != null) {
-            this.isRead = isRead;
-            if (isRead && this.readDate == null) {
-                this.readDate = LocalDateTime.now();
-            } else if (!isRead) {
-                this.readDate = null;
-            }
-        }
+        this.isEmailSent = isEmailSent;
+        
         if (relatedEntityId != null) {
             this.relatedEntityId = relatedEntityId;
         }
         if (relatedEntityType != null) {
             this.relatedEntityType = relatedEntityType;
         }
-        this.UpdateAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
     }
 
     public void markAsRead() {
         this.isRead = true;
         this.readDate = LocalDateTime.now();
-        this.UpdateAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
+    }
+
+    public void markAsUnread() {
+        this.isRead = false;
+        this.readDate = null;
+        this.updatedAt = LocalDateTime.now();
     }
 }
