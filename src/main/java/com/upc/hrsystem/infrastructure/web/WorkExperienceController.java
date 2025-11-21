@@ -31,7 +31,7 @@ public class WorkExperienceController {
     private final GetWorkExperienceQueryHandler queryHandler;
 
     @PostMapping
-    public ResponseEntity<ApiResponse<Long>> create(@Valid @RequestBody CreateWorkExperienceRequest request) {
+    public ResponseEntity<ApiResponse<Long>> create(@RequestBody CreateWorkExperienceRequest request) {
         CreateWorkExperienceCommand command = CreateWorkExperienceCommand.builder()
                 .appUserId(request.getAppUserId())
                 .companyName(request.getCompanyName())
@@ -49,7 +49,7 @@ public class WorkExperienceController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> update(@PathVariable Long id, @Valid @RequestBody UpdateWorkExperienceRequest request) {
+    public ResponseEntity<ApiResponse<Void>> update(@PathVariable Long id, @RequestBody UpdateWorkExperienceRequest request) {
         UpdateWorkExperienceCommand command = UpdateWorkExperienceCommand.builder()
                 .workExperienceId(id)
                 .companyName(request.getCompanyName())

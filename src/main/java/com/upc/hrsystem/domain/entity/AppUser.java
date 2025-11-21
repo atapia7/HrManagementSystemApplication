@@ -26,12 +26,6 @@ public class AppUser {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long Id;
 
-    @Column(nullable = false)
-    private LocalDateTime createAt;
-
-    @Column(nullable = true)
-    private LocalDateTime updateAt;
-
     @Column(nullable = false, length = 50)
     private String firstName;
 
@@ -41,7 +35,7 @@ public class AppUser {
     @Column(nullable = false, length = 300, unique = true)
     private String username;
 
-    @Column(nullable = false, length = 50)
+    @Column(nullable = false)
     private String password;
 
     @Column(nullable = false, length = 20)
@@ -78,9 +72,10 @@ public class AppUser {
     @Column(nullable = false)
     private Role Role;
 
-//    @OneToMany(mappedBy = "appUser", cascade = CascadeType.ALL, orphanRemoval = true)
-//    @Builder.Default
-//    private List<AppUserRole> appUserRoles = new ArrayList<>();
+    @Column(nullable = false)
+    private LocalDateTime createAt;
+
+    private LocalDateTime updateAt;
 
     @OneToMany(mappedBy = "appUser", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default

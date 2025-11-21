@@ -25,7 +25,7 @@ public class CreateAppUserRequest {
     @NotBlank @Size(max = 300)
     private String username;
 
-    @NotBlank @Size(min = 8, max = 50)
+    @NotBlank
     private String password;
 
     @Email

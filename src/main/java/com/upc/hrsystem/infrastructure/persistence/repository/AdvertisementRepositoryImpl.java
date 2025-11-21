@@ -22,12 +22,12 @@ public class AdvertisementRepositoryImpl implements AdvertisementRepository {
 
     @Override
     public Optional<Advertisement> findById(Long id) {
-        return jpaRepository.findById(id);
+        return jpaRepository.findByIdWithRelations(id);
     }
 
     @Override
     public List<Advertisement> findAll() {
-        return jpaRepository.findAll();
+        return jpaRepository.findAllWithRelations();
     }
 
     @Override
@@ -37,27 +37,27 @@ public class AdvertisementRepositoryImpl implements AdvertisementRepository {
 
     @Override
     public List<Advertisement> findByStatus(Boolean status) {
-        return jpaRepository.findByStatus(status);
+        return jpaRepository.findByStatusWithRelations(status);
     }
 
     @Override
     public List<Advertisement> findByRecruiterId(Long recruiterId) {
-        return jpaRepository.findByRecruiterId(recruiterId);
+        return jpaRepository.findByRecruiterIdWithRelations(recruiterId);
     }
 
     @Override
     public List<Advertisement> findByCategoryId(Long categoryId) {
-        return jpaRepository.findByCategoryId(categoryId);
+        return jpaRepository.findByCategoryIdWithRelations(categoryId);
     }
 
     @Override
     public List<Advertisement> findByLocationId(Long locationId) {
-        return jpaRepository.findByLocationId(locationId);
+        return jpaRepository.findByLocationIdWithRelations(locationId);
     }
 
     @Override
     public List<Advertisement> findByJobType(com.upc.hrsystem.domain.enums.JobType jobType) {
-        return jpaRepository.findByJobType(jobType);
+        return jpaRepository.findByJobTypeWithRelations(jobType);
     }
 }
 
