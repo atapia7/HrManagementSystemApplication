@@ -1,4 +1,4 @@
-package com.upc.hrsystem.domain.utlity;
+package com.upc.hrsystem.domain.utility;
 
 import lombok.experimental.UtilityClass;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
