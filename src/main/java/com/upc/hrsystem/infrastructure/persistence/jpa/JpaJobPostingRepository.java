@@ -66,6 +66,6 @@ public interface JpaJobPostingRepository extends JpaRepository<JobPosting, Long>
             "LEFT JOIN FETCH jp.location " +
             "LEFT JOIN FETCH jp.recruiter " +
             "LEFT JOIN FETCH jp.company " +
-            "WHERE jp.jobType = :jobType")
-    List<JobPosting> findByJobTypeWithRelations(@Param("jobType") JobType jobType);
+            "WHERE jp.employmentType = :employmentType")
+    List<JobPosting> findByJobTypeWithRelations(@Param("employmentType") JobType jobType);
 }

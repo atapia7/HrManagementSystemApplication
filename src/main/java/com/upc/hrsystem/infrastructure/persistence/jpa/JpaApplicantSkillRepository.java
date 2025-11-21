@@ -11,22 +11,27 @@ import java.util.List;
 
 @Repository
 public interface JpaApplicantSkillRepository extends JpaRepository<ApplicantSkill, Long> {
-    
+
     @Query("SELECT DISTINCT aps FROM ApplicantSkill aps " +
-            "LEFT JOIN FETCH aps.appUser " +
+            "LEFT JOIN FETCH aps.applicant " +
             "LEFT JOIN FETCH aps.skill " +
-            "WHERE aps.appUser.id = :appUserId")
-    List<ApplicantSkill> findByAppUserIdWithRelations(@Param("appUserId") Long appUserId);
-    
-    List<ApplicantSkill> findByAppUserId(Long appUserId);
-    
+            "WHERE aps.applicant.id = :applicantId")
+    List<ApplicantSkill> findByApplicantIdWithRelations(@Param("applicantId") Long applicantId);
+
+    @Query("SELECT aps FROM ApplicantSkill aps WHERE aps.applicant.id = :applicantId")
+    List<ApplicantSkill> findByApplicantId(@Param("applicantId") Long applicantId);
+
     List<ApplicantSkill> findBySkillId(Long skillId);
-    
+
     @Query("SELECT aps FROM ApplicantSkill aps " +
-            "WHERE aps.appUser.id = :appUserId AND aps.proficiencyLevel = :level")
-    List<ApplicantSkill> findByAppUserIdAndProficiencyLevel(
-            @Param("appUserId") Long appUserId, 
+            "WHERE aps.applicant.id = :applicantId AND aps.proficiencyLevel = :level")
+    List<ApplicantSkill> findByApplicantIdAndProficiencyLevel(
+            @Param("applicantId") Long applicantId,
             @Param("level") ProficiencyLevel level);
-    
-    boolean existsByAppUserIdAndSkillId(Long appUserId, Long skillId);
+
+    @Query("SELECT CASE WHEN COUNT(aps) > 0 THEN true ELSE false END FROM ApplicantSkill aps " +
+            "WHERE aps.applicant.id = :applicantId AND aps.skill.id = :skillId")
+    boolean existsByApplicantIdAndSkillId(
+            @Param("applicantId") Long applicantId,
+            @Param("skillId") Long skillId);
 }

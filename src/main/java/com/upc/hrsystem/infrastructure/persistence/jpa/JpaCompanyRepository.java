@@ -11,7 +11,6 @@ import java.util.Optional;
 public interface JpaCompanyRepository extends JpaRepository<Company, Long> {
     Optional<Company> findByName(String name);
     boolean existsByName(String name);
-    List<Company> findByStatus(Boolean status);
-    List<Company> findByIndustry(String industry);
+    List<Company> findByisActive(Boolean isActive);
 }
 
