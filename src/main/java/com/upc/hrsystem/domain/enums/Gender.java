@@ -1,5 +1,8 @@
 package com.upc.hrsystem.domain.enums;
 
+import lombok.Getter;
+
+@Getter
 public enum Gender {
     MALE("Masculino"),
     FEMALE("Femenino"),
@@ -12,7 +15,4 @@ public enum Gender {
         this.definition = definition;
     }
 
-    public String getDefinition() {
-        return definition;
-    }
 }

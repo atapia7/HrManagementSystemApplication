@@ -59,11 +59,10 @@ public class RecruitmentStage {
     
     /**
      * Oferta de trabajo a la que pertenece esta etapa
-     * NOTA: Cuando renombremos Advertisement a JobPosting, actualizar esta referencia
      */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "job_posting_id", nullable = false)
-    private Advertisement jobPosting;
+    private JobPosting jobPosting;
     
     /**
      * Etapa anterior en el flujo (opcional)
@@ -88,7 +87,7 @@ public class RecruitmentStage {
     
     private RecruitmentStage(String name, String description, Integer orderIndex,
                              Integer estimatedDurationDays, boolean isRequired,
-                             Advertisement jobPosting, AppUser createdBy) {
+                             JobPosting jobPosting, AppUser createdBy) {
         this.name = name;
         this.description = description;
         this.orderIndex = orderIndex;
@@ -103,7 +102,7 @@ public class RecruitmentStage {
     
     public static RecruitmentStage create(String name, String description, Integer orderIndex,
                                           Integer estimatedDurationDays, boolean isRequired,
-                                          Advertisement jobPosting, AppUser createdBy) {
+                                          JobPosting jobPosting, AppUser createdBy) {
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("Stage name is required");
         }

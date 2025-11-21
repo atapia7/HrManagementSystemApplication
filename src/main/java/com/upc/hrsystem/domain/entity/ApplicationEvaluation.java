@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "application_evaluations", indexes = {
-    @Index(name = "idx_evaluation_application", columnList = "advertisementAppUserId"),
+    @Index(name = "idx_evaluation_application", columnList = "application_id"),
     @Index(name = "idx_evaluation_evaluator", columnList = "evaluatorId"),
     @Index(name = "idx_evaluation_date", columnList = "evaluationDate")
 })
@@ -23,8 +23,8 @@ public class ApplicationEvaluation  {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "advertisementAppUserId", nullable = false)
-    private Application advertisementAppUser;
+    @JoinColumn(name = "application_id", nullable = false)
+    private Application application;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "evaluatorId", nullable = false)
@@ -77,14 +77,14 @@ public class ApplicationEvaluation  {
 
     private LocalDateTime updatedAt;
 
-    private ApplicationEvaluation(Application advertisementAppUser, AppUser evaluator,
+    private ApplicationEvaluation(Application application, AppUser evaluator,
                                   Integer technicalSkillsRating, Integer communicationRating,
                                   Integer culturalFitRating, Integer problemSolvingRating,
                                   Integer leadershipRating, Integer overallRating,
                                   String strengths, String weaknesses, String comments,
                                   EvaluationRecommendation recommendation,
                                   LocalDateTime evaluationDate, EvaluationType evaluationType) {
-        this.Application = advertisementAppUser;
+        this.application = application;
         this.evaluator = evaluator;
         this.technicalSkillsRating = technicalSkillsRating;
         this.communicationRating = communicationRating;
@@ -102,14 +102,14 @@ public class ApplicationEvaluation  {
         this.updatedAt = null;
     }
 
-    public static ApplicationEvaluation create(Application advertisementAppUser, AppUser evaluator,
+    public static ApplicationEvaluation create(Application application, AppUser evaluator,
                                                Integer technicalSkillsRating, Integer communicationRating,
                                                Integer culturalFitRating, Integer problemSolvingRating,
                                                Integer leadershipRating, Integer overallRating,
                                                String strengths, String weaknesses, String comments,
                                                EvaluationRecommendation recommendation,
                                                LocalDateTime evaluationDate, EvaluationType evaluationType) {
-        if (Application == null) {
+        if (application == null) {
             throw new IllegalArgumentException("Application is required");
         }
         if (evaluator == null) {
@@ -128,7 +128,7 @@ public class ApplicationEvaluation  {
         validateRating(leadershipRating, "Leadership rating");
         validateRating(overallRating, "Overall rating");
         
-        return new ApplicationEvaluation(advertisementAppUser, evaluator,
+        return new ApplicationEvaluation(application, evaluator,
                 technicalSkillsRating, communicationRating, culturalFitRating,
                 problemSolvingRating, leadershipRating, overallRating,
                 strengths, weaknesses, comments, recommendation,

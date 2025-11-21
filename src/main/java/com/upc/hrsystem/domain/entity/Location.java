@@ -45,7 +45,7 @@ public class Location {
 
     @OneToMany(mappedBy = "location", cascade = CascadeType.ALL)
     @Builder.Default
-    private List<Advertisement> advertisements = new ArrayList<>();
+    private List<JobPosting> jobPostings = new ArrayList<>();
 
     private Location(String city, String state, String country, String address, String postalCode) {
         this.city = validateCity(city);
@@ -55,7 +55,7 @@ public class Location {
         this.postalCode = postalCode;
         this.createdAt = LocalDateTime.now();
         this.updatedAt = null;
-        this.advertisements = new ArrayList<>();
+        this.jobPostings = new ArrayList<>();
     }
 
     public static Location create(String city, String state, String country,
@@ -83,8 +83,8 @@ public class Location {
         this.updatedAt = LocalDateTime.now();
     }
 
-    public boolean hasAdvertisements() {
-        return !advertisements.isEmpty();
+    public boolean hasJobPostings() {
+        return !jobPostings.isEmpty();
     }
 
     private String validateCity(String city) {

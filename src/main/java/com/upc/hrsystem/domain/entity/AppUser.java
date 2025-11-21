@@ -1,21 +1,22 @@
 package com.upc.hrsystem.domain.entity;
 
-
+import com.upc.hrsystem.domain.entity.*;
 import com.upc.hrsystem.domain.enums.Gender;
 import com.upc.hrsystem.domain.enums.Role;
-import com.upc.hrsystem.domain.utlity.Email;
-import com.upc.hrsystem.domain.utlity.Password;
-import com.upc.hrsystem.domain.utlity.Username;
+import com.upc.hrsystem.domain.utility.*;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 @Entity
-@Table(name = "app_users")
+@Table(name = "app_users", indexes = {
+    @Index(name = "idx_user_email", columnList = "email"),
+    @Index(name = "idx_user_username", columnList = "username"),
+    @Index(name = "idx_user_status", columnList = "enabled")
+})
 @Getter
 @Setter
 @NoArgsConstructor
@@ -24,7 +25,7 @@ import java.util.List;
 public class AppUser {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long Id;
+    private Long id;
 
     @Column(nullable = false, length = 50)
     private String firstName;
@@ -41,13 +42,11 @@ public class AppUser {
     @Column(nullable = false, length = 20)
     private String phoneNumber;
 
-    // Cambiado a Enum
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 50)
     private Gender gender;
 
-    // Nuevos campos para HU-05
-    @Column(length = 100)
+    @Column(nullable = false, length = 100, unique = true)
     private String email;
 
     @Column
@@ -62,24 +61,37 @@ public class AppUser {
     @Column(columnDefinition = "TEXT")
     private String bio;
 
-    // Status
     @Column(nullable = false)
-    private boolean status;
+    private boolean enabled;
+
+    @Column(nullable = false)
+    private boolean emailVerified;
+
+    @Column(nullable = false)
+    private boolean profileCompleted;
+
+    private LocalDateTime emailVerifiedAt;
 
     @Column
     private String profilePicturePath;
 
-    @Column(nullable = false)
-    private Role Role;
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "user_roles", joinColumns = @JoinColumn(name = "user_id"))
+    @Enumerated(EnumType.STRING)
+    @Column(name = "role")
+    @Builder.Default
+    private Set<Role> roles = new HashSet<>();
 
     @Column(nullable = false)
-    private LocalDateTime createAt;
+    private LocalDateTime createdAt;
 
-    private LocalDateTime updateAt;
+    private LocalDateTime updatedAt;
+
+    private LocalDateTime lastLoginAt;
 
     @OneToMany(mappedBy = "appUser", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
-    private List<AdvertisementAppUser> advertisementAppUsers = new ArrayList<>();
+    private List<Application> applications = new ArrayList<>();
 
     @OneToMany(mappedBy = "appUser", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
@@ -91,11 +103,15 @@ public class AppUser {
 
     @OneToMany(mappedBy = "recruiter", cascade = CascadeType.ALL)
     @Builder.Default
-    private List<Advertisement> assignedAdvertisements = new ArrayList<>();
+    private List<JobPosting> assignedJobPostings = new ArrayList<>();
+
+    @OneToMany(mappedBy = "applicant", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<ApplicantSkill> skills = new ArrayList<>();
 
     private AppUser(String firstName, String lastName, Gender gender, LocalDate birthDate,
                     String identificationNumber, String username, String password,
-                    String email, String phoneNumber, String address) {
+                    String email, String phoneNumber, String address, Set<Role> roles) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.gender = gender;
@@ -106,25 +122,50 @@ public class AppUser {
         this.email = Email.validate(email);
         this.phoneNumber = phoneNumber;
         this.address = address;
-        this.status = true;
-        this.createAt = LocalDateTime.now();
-        this.updateAt = LocalDateTime.now();
-        //this.appUserRoles = new ArrayList<>();
-        this.advertisementAppUsers = new ArrayList<>();
+        this.enabled = true;
+        this.emailVerified = false;
+        this.profileCompleted = false;
+        this.roles = roles != null ? roles : new HashSet<>();
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = null;
+        this.applications = new ArrayList<>();
         this.academicInfos = new ArrayList<>();
         this.workExperiences = new ArrayList<>();
-        this.assignedAdvertisements = new ArrayList<>();
+        this.assignedJobPostings = new ArrayList<>();
+        this.skills = new ArrayList<>();
     }
 
     public static AppUser create(String firstName, String lastName, Gender gender,
                                  LocalDate birthDate, String identificationNumber,
                                  String username, String password, String email,
-                                 String phoneNumber, String address) {
+                                 String phoneNumber, String address, Set<Role> roles) {
+        if (roles == null || roles.isEmpty()) {
+            throw new IllegalArgumentException("At least one role is required");
+        }
         return new AppUser(firstName, lastName, gender, birthDate, identificationNumber,
-                username, password, email, phoneNumber, address);
+                username, password, email, phoneNumber, address, roles);
     }
 
-    // Métodos de negocio
+    public static AppUser createApplicant(String firstName, String lastName, Gender gender,
+                                          LocalDate birthDate, String identificationNumber,
+                                          String username, String password, String email,
+                                          String phoneNumber, String address) {
+        Set<Role> roles = new HashSet<>();
+        roles.add(Role.APPLICANT);
+        return create(firstName, lastName, gender, birthDate, identificationNumber,
+                username, password, email, phoneNumber, address, roles);
+    }
+
+    public static AppUser createRecruiter(String firstName, String lastName, Gender gender,
+                                          LocalDate birthDate, String identificationNumber,
+                                          String username, String password, String email,
+                                          String phoneNumber, String address) {
+        Set<Role> roles = new HashSet<>();
+        roles.add(Role.RECRUITER);
+        return create(firstName, lastName, gender, birthDate, identificationNumber,
+                username, password, email, phoneNumber, address, roles);
+    }
+
     public void updatePersonalInfo(String firstName, String lastName, Gender gender,
                                    LocalDate birthDate, String identificationNumber) {
         validateActive();
@@ -147,66 +188,103 @@ public class AppUser {
     public void updateProfileInfo(String bio, String profilePicturePath) {
         validateActive();
         this.bio = bio;
-        this.profilePicturePath = profilePicturePath;
-        markAsUpdated();
-    }
-
-    public void changePassword(String currentPassword, String newPassword) {
-        validateActive();
-        if (!Password.matches(currentPassword, this.password)) {
-            throw new IllegalArgumentException("Invalid current password");
-        }
-        this.password = Password.encode(newPassword);
-        markAsUpdated();
-    }
-
-    public void changeUsername(String newUsername) {
-        validateActive();
-        this.username = Username.validate(newUsername);
         markAsUpdated();
     }
 
     public void deactivate() {
-        this.status = false;
+        this.enabled = false;
         markAsUpdated();
     }
 
     public void activate() {
-        this.status = true;
+        this.enabled = true;
         markAsUpdated();
     }
 
-    // Métodos de consulta
-    public String getFullName() {
-        return firstName + " " + lastName;
+    public void verifyEmail() {
+        this.emailVerified = true;
+        this.emailVerifiedAt = LocalDateTime.now();
+        checkProfileCompletion();
+        markAsUpdated();
     }
 
-    public boolean isProfileComplete() {
-        return bio != null && !bio.trim().isEmpty() &&
-                profilePicturePath != null && !profilePicturePath.trim().isEmpty();
+    public void recordLogin() {
+        this.lastLoginAt = LocalDateTime.now();
+        markAsUpdated();
     }
 
-    public boolean isAdult() {
-        if (birthDate == null) return false;
-        return LocalDate.now().getYear() - birthDate.getYear() >= 18;
+    public void addRole(Role role) {
+        if (role == null) {
+            throw new IllegalArgumentException("Role cannot be null");
+        }
+        this.roles.add(role);
+        markAsUpdated();
     }
 
-    public int getAge() {
-        if (birthDate == null) return 0;
-        return LocalDate.now().getYear() - birthDate.getYear();
+    public void removeRole(Role role) {
+        if (this.roles.size() <= 1) {
+            throw new IllegalStateException("User must have at least one role");
+        }
+        this.roles.remove(role);
+        markAsUpdated();
     }
 
-    public boolean getstatus(){
-        return status;
+    public boolean hasRole(Role role) {
+        return this.roles.contains(role);
+    }
+
+    public boolean hasAnyRole(Role... roles) {
+        for (Role role : roles) {
+            if (this.roles.contains(role)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean hasAllRoles(Role... roles) {
+        for (Role role : roles) {
+            if (!this.roles.contains(role)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean isRecruiter() {
+        return hasRole(Role.RECRUITER) || hasRole(Role.ADMIN) || hasRole(Role.HIRING_MANAGER);
+    }
+
+    public boolean isApplicant() {
+        return hasRole(Role.APPLICANT);
+    }
+
+    public boolean isAdmin() {
+        return hasRole(Role.ADMIN);
     }
 
     private void validateActive() {
-        if (this.status != true) {
-            throw new IllegalStateException("User is not active");
+        if (!this.enabled) {
+            throw new IllegalStateException("User account is disabled");
         }
     }
 
     private void markAsUpdated() {
-        this.updateAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
+    }
+
+    private void checkProfileCompletion() {
+        boolean isComplete = this.emailVerified &&
+                this.firstName != null && !this.firstName.trim().isEmpty() &&
+                this.lastName != null && !this.lastName.trim().isEmpty() &&
+                this.phoneNumber != null && !this.phoneNumber.trim().isEmpty();
+        
+        if (this.profileCompleted != isComplete) {
+            this.profileCompleted = isComplete;
+        }
+    }
+
+    public String getFullName() {
+        return this.firstName + " " + this.lastName;
     }
 }

@@ -12,11 +12,11 @@ import java.util.List;
 import java.util.Set;
 
 @Entity
-@Table(name = "JobPosting", indexes = {
-    @Index(name = "idx_ad_status", columnList = "status"),
-    @Index(name = "idx_ad_company", columnList = "company_id"),
-    @Index(name = "idx_ad_posted_date", columnList = "postedDate"),
-    @Index(name = "idx_ad_deadline", columnList = "applicationDeadline")
+@Table(name = "job_postings", indexes = {
+    @Index(name = "idx_jp_status", columnList = "status"),
+    @Index(name = "idx_jp_company", columnList = "company_id"),
+    @Index(name = "idx_jp_posted_date", columnList = "postedDate"),
+    @Index(name = "idx_jp_deadline", columnList = "applicationDeadline")
 })
 @Getter
 @Setter
@@ -78,8 +78,8 @@ public class JobPosting {
 
     @ManyToMany
     @JoinTable(
-        name = "advertisement_required_skills",
-        joinColumns = @JoinColumn(name = "advertisement_id"),
+        name = "job_posting_required_skills",
+        joinColumns = @JoinColumn(name = "job_posting_id"),
         inverseJoinColumns = @JoinColumn(name = "skill_id")
     )
     @Builder.Default
@@ -122,11 +122,11 @@ public class JobPosting {
 
     private LocalDateTime closedAt;
 
-    @OneToMany(mappedBy = "advertisement", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "jobPosting", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
-    private List<AdvertisementAppUser> advertisementAppUsers = new ArrayList<>();
+    private List<Application> applications = new ArrayList<>();
 
-    private Advertisement(String title, String description, String requirements,
+    private JobPosting(String title, String description, String requirements,
                          String responsibilities, String benefits, JobCategory category,
                          Location location, EmploymentType employmentType,
                          ExperienceLevel experienceLevel, EducationLevel minimumEducation,
@@ -158,10 +158,10 @@ public class JobPosting {
         this.requiredSkills = new HashSet<>();
         this.createdAt = LocalDateTime.now();
         this.updatedAt = null;
-        this.advertisementAppUsers = new ArrayList<>();
+        this.applications = new ArrayList<>();
     }
 
-    public static Advertisement create(String title, String description, String requirements,
+    public static JobPosting create(String title, String description, String requirements,
                                       String responsibilities, String benefits,
                                       JobCategory category, Location location,
                                       EmploymentType employmentType, ExperienceLevel experienceLevel,
@@ -187,7 +187,7 @@ public class JobPosting {
         if (salaryMin != null && salaryMax != null && salaryMin.compareTo(salaryMax) > 0) {
             throw new IllegalArgumentException("Salary min cannot be greater than salary max");
         }
-        return new Advertisement(title, description, requirements, responsibilities, benefits,
+        return new JobPosting(title, description, requirements, responsibilities, benefits,
                                category, location, employmentType, experienceLevel, minimumEducation,
                                salaryMin, salaryMax, salaryPeriod, vacancies, applicationDeadline,
                                recruiter, company, hiringTeam);
@@ -267,7 +267,7 @@ public class JobPosting {
         if (this.status != JobPostingStatus.DRAFT) {
             throw new IllegalStateException("Only draft job postings can be published");
         }
-        this.status = JobPostingStatus.ACTIVE;
+        this.status = JobPostingStatus.PUBLISHED;
         this.publishedAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
     }
@@ -282,18 +282,18 @@ public class JobPosting {
     }
 
     public void pause() {
-        if (this.status != JobPostingStatus.ACTIVE) {
+        if (this.status != JobPostingStatus.PUBLISHED) {
             throw new IllegalStateException("Only active job postings can be paused");
         }
-        this.status = JobPostingStatus.PAUSED;
+        this.status = JobPostingStatus.ON_HOLD;
         this.updatedAt = LocalDateTime.now();
     }
 
     public void reactivate() {
-        if (this.status != JobPostingStatus.PAUSED) {
+        if (this.status != JobPostingStatus.ON_HOLD) {
             throw new IllegalStateException("Only paused job postings can be reactivated");
         }
-        this.status = JobPostingStatus.ACTIVE;
+        this.status = JobPostingStatus.PUBLISHED;
         this.updatedAt = LocalDateTime.now();
     }
 
@@ -308,7 +308,7 @@ public class JobPosting {
     }
 
     public boolean isActive() {
-        return this.status == JobPostingStatus.ACTIVE;
+        return this.status == JobPostingStatus.PUBLISHED;
     }
 
     public boolean isExpired() {
@@ -317,6 +317,6 @@ public class JobPosting {
     }
 
     public boolean hasApplications() {
-        return !advertisementAppUsers.isEmpty();
+        return !applications.isEmpty();
     }
 }

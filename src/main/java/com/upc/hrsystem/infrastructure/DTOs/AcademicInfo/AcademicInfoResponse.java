@@ -42,11 +42,11 @@ public class AcademicInfoResponse {
                 .fieldOfStudy(info.getFieldOfStudy())
                 .startDate(info.getStartDate())
                 .endDate(info.getEndDate())
-                .isCompleted(info.getIsCompleted())
+                .isCompleted(info.isCompleted())
                 .description(info.getDescription())
                 .grade(info.getGrade())
-                .createAt(info.getCreateAt())
-                .updateAt(info.getUpdateAt())
+                .createAt(info.getCreatedAt())
+                .updateAt(info.getUpdatedAt())
                 .build();
     }
 }

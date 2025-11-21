@@ -34,7 +34,7 @@ public class Notification {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 50)
-    private NotificationType not ificationType;
+    private NotificationType notificationType;
 
     @Column(nullable = false)
     private LocalDateTime sentDate;

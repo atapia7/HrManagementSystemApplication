@@ -183,7 +183,7 @@ public class SeedController {
             appUserRepository.save(member1);
 
             // 5. Crear Advertisements
-            Advertisement ad1 = Advertisement.create(
+            Application ad1 = Application.create(
                     "Desarrollador Full Stack Java",
                     true,
                     "Buscamos desarrollador con experiencia en Java, Spring Boot, React. Trabajo remoto disponible.",
@@ -195,7 +195,7 @@ public class SeedController {
             );
             advertisementRepository.save(ad1);
 
-            Advertisement ad2 = Advertisement.create(
+            Application ad2 = Application.create(
                     "Especialista en Recursos Humanos",
                     true,
                     "Vacante para especialista en RRHH con experiencia en reclutamiento y selección de personal.",
@@ -207,7 +207,7 @@ public class SeedController {
             );
             advertisementRepository.save(ad2);
 
-            Advertisement ad3 = Advertisement.create(
+            Application ad3 = Application.create(
                     "Marketing Digital - Medio Tiempo",
                     true,
                     "Oportunidad para profesional en marketing digital, manejo de redes sociales y campañas online.",
@@ -219,7 +219,7 @@ public class SeedController {
             );
             advertisementRepository.save(ad3);
 
-            Advertisement ad4 = Advertisement.create(
+            Application ad4 = Application.create(
                     "Desarrollador Frontend React - Remoto",
                     true,
                     "Desarrollador Frontend con experiencia en React, TypeScript. Trabajo 100% remoto.",

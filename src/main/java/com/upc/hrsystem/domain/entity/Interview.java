@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "interviews", indexes = {
-    @Index(name = "idx_interview_application", columnList = "advertisementAppUserId"),
+    @Index(name = "idx_interview_application", columnList = "application_id"),
     @Index(name = "idx_interview_interviewer", columnList = "interviewerId"),
     @Index(name = "idx_interview_date", columnList = "scheduledDate"),
     @Index(name = "idx_interview_status", columnList = "status")
@@ -25,8 +25,8 @@ public class Interview  {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "advertisementAppUserId", nullable = false)
-    private Application advertisementAppUser;
+    @JoinColumn(name = "application_id", nullable = false)
+    private Application application;
 
     @Column(nullable = false)
     private LocalDateTime scheduledDate;
@@ -78,10 +78,10 @@ public class Interview  {
 
     private LocalDateTime updatedAt;
 
-    private Interview(Application advertisementAppUser, LocalDateTime scheduledDate,
+    private Interview(Application application, LocalDateTime scheduledDate,
                      Integer durationMinutes, AppUser interviewer, String location,
                      InterviewType interviewType, String notes) {
-        this.Application = advertisementAppUser;
+        this.application = application;
         this.scheduledDate = scheduledDate;
         this.durationMinutes = durationMinutes;
         this.interviewer = interviewer;
@@ -95,10 +95,10 @@ public class Interview  {
         this.updatedAt = null;
     }
 
-    public static Interview create(Application advertisementAppUser, LocalDateTime scheduledDate,
+    public static Interview create(Application application, LocalDateTime scheduledDate,
                                    Integer durationMinutes, AppUser interviewer, String location,
                                    InterviewType interviewType, String notes) {
-        if (Application == null) {
+        if (application == null) {
             throw new IllegalArgumentException("Application is required");
         }
         if (scheduledDate == null) {
@@ -113,7 +113,7 @@ public class Interview  {
         if (durationMinutes != null && durationMinutes <= 0) {
             throw new IllegalArgumentException("Duration must be greater than 0");
         }
-        return new Interview(advertisementAppUser, scheduledDate, durationMinutes, interviewer,
+        return new Interview(application, scheduledDate, durationMinutes, interviewer,
                            location, interviewType, notes);
     }
 
@@ -199,6 +199,6 @@ public class Interview  {
     }
 
     public boolean isPending() {
-        return this.status == InterviewStatus.SCHEDULED || this.status == InterviewStatus.IN_PROGRESS;
+        return this.status == InterviewStatus.SCHEDULED || this.status == InterviewStatus.RESCHEDULED;
     }
 }

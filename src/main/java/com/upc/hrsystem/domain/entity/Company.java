@@ -64,7 +64,7 @@ public class Company {
 
     @OneToMany(mappedBy = "company", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
-    private List<Advertisement> advertisements = new ArrayList<>();
+    private List<JobPosting> jobPostings = new ArrayList<>();
 
     private Company(String name, String description, String website, String phoneNumber,
                    String email, String address, IndustryType industryType,
