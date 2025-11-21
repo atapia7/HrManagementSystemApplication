@@ -48,13 +48,17 @@ public class Advertisement {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "recruiter_id")
-    private AppUser recruiter; // Este campo es todo lo que necesitas
+    private AppUser recruiter;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "company_id", nullable = false)
+    private Company company;
 
     @OneToMany(mappedBy = "advertisement", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<AdvertisementAppUser> advertisementAppUsers = new ArrayList<>();
 
-    private Advertisement(String title, Boolean status, String description, JobCategory category, Location location, JobType jobType, AppUser recruiter) {
+    private Advertisement(String title, Boolean status, String description, JobCategory category, Location location, JobType jobType, AppUser recruiter, Company company) {
         this.title = title;
         this.status = status;
         this.description = description;
@@ -62,12 +66,13 @@ public class Advertisement {
         this.location = location;
         this.jobType = jobType;
         this.recruiter = recruiter;
+        this.company = company;
         this.CreateAt = LocalDateTime.now();
         this.UpdateAt = null;
         this.advertisementAppUsers = new ArrayList<>();
     }
 
-    public static Advertisement create(String title, Boolean status, String description, JobCategory category, Location location, JobType jobType, AppUser recruiter) {
+    public static Advertisement create(String title, Boolean status, String description, JobCategory category, Location location, JobType jobType, AppUser recruiter, Company company) {
         if (title == null || title.trim().isEmpty()) {
             throw new IllegalArgumentException("Title is required");
         }
@@ -80,13 +85,16 @@ public class Advertisement {
         if (jobType == null) {
             throw new IllegalArgumentException("JobType is required");
         }
+        if (company == null) {
+            throw new IllegalArgumentException("Company is required");
+        }
         if (status == null) {
             status = true;
         }
-        return new Advertisement(title, status, description, category, location, jobType, recruiter);
+        return new Advertisement(title, status, description, category, location, jobType, recruiter, company);
     }
 
-    public void update(String title, Boolean status, String description, JobCategory category, Location location, JobType jobType, AppUser recruiter) {
+    public void update(String title, Boolean status, String description, JobCategory category, Location location, JobType jobType, AppUser recruiter, Company company) {
         if (title != null && !title.trim().isEmpty()) {
             this.title = title;
         }
@@ -107,6 +115,9 @@ public class Advertisement {
         }
         if (recruiter != null) {
             this.recruiter = recruiter;
+        }
+        if (company != null) {
+            this.company = company;
         }
         this.UpdateAt = LocalDateTime.now();
     }
