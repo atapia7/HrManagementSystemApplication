@@ -3,6 +3,7 @@ package com.upc.hrsystem.infrastructure.persistence.repository;
 import com.upc.hrsystem.domain.entity.ApplicationDocument;
 import com.upc.hrsystem.domain.enums.DocumentType;
 import com.upc.hrsystem.domain.repository.ApplicationDocumentRepository;
+import com.upc.hrsystem.infrastructure.DTOs.ApplicationDocument.ApplicationDocumentFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaApplicationDocumentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -27,8 +28,8 @@ public class ApplicationDocumentRepositoryImpl implements ApplicationDocumentRep
     }
 
     @Override
-    public List<ApplicationDocument> findAll() {
-        return jpaRepository.findAll();
+    public List<ApplicationDocument> findAll(ApplicationDocumentFilter filter) {
+        return jpaRepository.findAll(filter);
     }
 
     @Override
