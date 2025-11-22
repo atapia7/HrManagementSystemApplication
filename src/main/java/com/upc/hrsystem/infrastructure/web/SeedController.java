@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Set;
 
 @RestController
@@ -25,10 +26,11 @@ public class SeedController {
     private final JobCategoryRepository jobCategoryRepository;
     private final CompanyRepository companyRepository;
     private final AcademicInfoRepository academicInfoRepository;
-    private final WorkExperienceRepository workExperienceRepository;
     private final ApplicationRepository applicationRepository;
     private final HiringTeamRepository hiringTeamRepository;
     private final JobPostingRepository jobPostingRepository;
+    private final ApplicationDocumentRepository applicationDocumentRepository;
+    private final JobOfferRepository jobOfferRepository;
     
     @Autowired
     private PasswordEncoder passwordEncoder;
@@ -60,11 +62,11 @@ public class SeedController {
                     "www.techsolutions.com",
                     "987654321",
                     "contacto@techsolutions.com",
-                    "av sdsdl lsd",
+                    "Av. Arequipa 1234, Miraflores",
                     IndustryType.INFORMATION_TECHNOLOGY,
-                    44,
-                    11,
-                    "/log/assa/asa.png"
+                    150,
+                    25,
+                    "/logos/tech_solutions.png"
             );
             
             Company company2 = Company.create(
@@ -73,11 +75,11 @@ public class SeedController {
                     "www.financialcorp.com",
                     "987654322",
                     "info@financialcorp.com",
-                    "av sdsdsdsd",
+                    "Jr. Cusco 567, Centro",
                     IndustryType.FINANCE,
-                    12,
-                    1,
-                    "/log/assa/asa.png"
+                    80,
+                    10,
+                    "/logos/financial_corp.png"
             );
             
             Company company3 = Company.create(
@@ -85,8 +87,12 @@ public class SeedController {
                     "Soluciones de salud digital",
                     "www.healthplus.com",
                     "987654323",
-                    "contact@healthplus.com","av asasasasas",
-                    IndustryType.HEALTHCARE,12,1,"/log/assa/asa.png"
+                    "contact@healthplus.com",
+                    "Av. La Cultura 890, Cusco",
+                    IndustryType.HEALTHCARE,
+                    120,
+                    15,
+                    "/logos/health_plus.png"
             );
 
             companyRepository.save(company1);
@@ -105,7 +111,7 @@ public class SeedController {
                     "juan.perez@email.com",
                     "987654001",
                     "Av. Principal 123, Lima",
-                    Set.of(Role.ADMIN)
+                    Set.of(Role.ADMIN, Role.APPLICANT)
             );
 
             AppUser user2 = AppUser.create(
@@ -226,82 +232,86 @@ public class SeedController {
             hiringTeamRepository.save(team1);
             hiringTeamRepository.save(team2);
 
-            // 7. Crear JobPostings (necesarios para Applications)
+            // 7. Crear JobPostings
             JobPosting jobPosting1 = JobPosting.create(
                     "Desarrollador Full Stack Senior",
-                    "Buscamos desarrollador con experiencia en Java y React",
-                    "5 años exp",
-                    "asasa",
-                    "asasasa",
+                    "Buscamos desarrollador con experiencia en Java y React para trabajar en proyectos innovadores",
+                    "- 5+ años de experiencia en desarrollo web\n- Java, Spring Boot\n- React, TypeScript\n- Bases de datos SQL",
+                    "- Diseñar y desarrollar nuevas funcionalidades\n- Mantener código existente\n- Code reviews",
+                    "- Seguro de salud\n- Bonos por desempeño\n- Trabajo remoto flexible",
                     category1,
                     location1,
                     EmploymentType.FULL_TIME,
                     ExperienceLevel.SENIOR,
-                    EducationLevel.BACHELOR,
-                    new BigDecimal("1555.99"),
-                    new BigDecimal("2000.00"),
+                   EducationLevel.BACHELOR,
+                    new BigDecimal("4000"),
+                    new BigDecimal("6000"),
                     SalaryPeriod.ANNUALLY,
-                    1,
+                    2,
                     LocalDate.now().plusMonths(2),
-                    user1,
+                    user3,
                     company1,
                     team1
             );
 
-
-
             JobPosting jobPosting2 = JobPosting.create(
-                    "Desarrollador .net Stack Senior",
-                    "Buscamos desarrollador con experiencia en .net y React",
-                    "5 años exp",
-                    "nada",
-                    "nada",
-                    category1,
-                    location1,
-                    EmploymentType.VOLUNTEER,
-                    ExperienceLevel.SENIOR,
-                    EducationLevel.BACHELOR,
-                    new BigDecimal("1555.99"),
-                    new BigDecimal("2100.00"),
+                    "Data Scientist",
+                    "Analista de datos con conocimientos en Python y Machine Learning",
+                    "- 3+ años en análisis de datos\n- Python, Pandas, Scikit-learn\n- SQL avanzado",
+                    "- Análisis de datos complejos\n- Desarrollo de modelos predictivos\n- Visualización de datos",
+                    "- Plan de carrera\n- Capacitaciones\n- Ambiente colaborativo",
+                    category2,
+                    location2,
+                    EmploymentType.FULL_TIME,
+                    ExperienceLevel.MID_LEVEL,
+                    EducationLevel.MASTER,
+                    new BigDecimal("3500"),
+                    new BigDecimal("5000"),
                     SalaryPeriod.ANNUALLY,
-                    2,
-                    LocalDate.now().plusMonths(2),
-                    user2,
+                    1,
+                    LocalDate.now().plusMonths(1),
+                    user3,
                     company2,
                     team2
             );
 
             JobPosting jobPosting3 = JobPosting.create(
-                    "Desarrollador .net Stack Senior",
-                    "Buscamos desarrollador con experiencia en .net y React",
-                    "5 años exp",
-                    "nada",
-                    "nada",
-                    category1,
+                    "DevOps Engineer",
+                    "Especialista en automatización y despliegue continuo",
+                    "- Docker, Kubernetes\n- CI/CD (Jenkins, GitLab)\n- AWS o Azure",
+                    "- Gestionar infraestructura cloud\n- Automatizar despliegues\n- Monitoreo de sistemas",
+                    "- Horario flexible\n- Equipos de última generación",
+                    category3,
                     location1,
                     EmploymentType.FREELANCE,
-                    ExperienceLevel.SENIOR,
+                    ExperienceLevel.MID_LEVEL,
                     EducationLevel.BACHELOR,
-                    new BigDecimal("1111.99"),
-                    new BigDecimal("2100.00"),
+                    new BigDecimal("3000"),
+                    new BigDecimal("4500"),
                     SalaryPeriod.ANNUALLY,
-                    3,
+                    1,
                     LocalDate.now().plusMonths(2),
-                    user2,
-                    company2,
-                    team2
+                    user3,
+                    company1,
+                    team1
             );
 
             jobPostingRepository.save(jobPosting1);
             jobPostingRepository.save(jobPosting2);
             jobPostingRepository.save(jobPosting3);
 
+            // Publicar algunos job postings
+            jobPosting1.publish();
+            jobPosting2.publish();
+            jobPostingRepository.save(jobPosting1);
+            jobPostingRepository.save(jobPosting2);
+
             // 8. Crear Applications
             Application application1 = Application.create(
                     jobPosting1,
                     user1,
                     ApplicationSource.COMPANY_WEBSITE,
-                    "Estimados señores, adjunto mi CV para la posición de Desarrollador Full Stack...",
+                    "Estimados señores, adjunto mi CV para la posición de Desarrollador Full Stack. Tengo amplia experiencia con las tecnologías requeridas.",
                     "/cv/juan_perez_cv.pdf",
                     5
             );
@@ -311,7 +321,7 @@ public class SeedController {
                     jobPosting2,
                     user2,
                     ApplicationSource.SOCIAL_MEDIA,
-                    "Me interesa mucho la posición de Data Scientist...",
+                    "Me interesa mucho la posición de Data Scientist. Cuento con maestría y experiencia en ML.",
                     "/cv/maria_garcia_cv.pdf",
                     3
             );
@@ -321,7 +331,7 @@ public class SeedController {
                     jobPosting1,
                     user4,
                     ApplicationSource.REFERRAL,
-                    "Referido por un empleado actual de la empresa...",
+                    "Referido por Juan Pérez. Me gustaría formar parte del equipo de desarrollo.",
                     "/cv/ana_martinez_cv.pdf",
                     2
             );
@@ -331,10 +341,125 @@ public class SeedController {
             applicationRepository.save(application2);
             applicationRepository.save(application3);
 
-            return ApiResponse.ok("Datos de seed creados exitosamente. Se crearon: 3 Locations, 3 JobCategories, 3 Companies, 4 AppUsers, " +
-                    "3 AcademicInfo, 2 HiringTeams, 2 JobPostings, 3 Applications");
+            // 9. Crear ApplicationDocuments
+            ApplicationDocument doc1 = ApplicationDocument.create(
+                    application1,
+                    DocumentType.CV,
+                    "juan_perez_cv.pdf",
+                    "/documents/cv/juan_perez_cv.pdf",
+                    "https://storage.example.com/cv/juan_perez_cv.pdf",
+                    245876L,
+                    "application/pdf",
+                    true,
+                    "a1b2c3d4e5f6",
+                    user1
+            );
+
+            ApplicationDocument doc2 = ApplicationDocument.create(
+                    application1,
+                    DocumentType.CV,
+                    "certificado_java.pdf",
+                    "/documents/certs/cert_java.pdf",
+                    "https://storage.example.com/certs/cert_java.pdf",
+                    125340L,
+                    "application/pdf",
+                    false,
+                    "x1y2z3a4b5c6",
+                    user1
+            );
+
+            ApplicationDocument doc3 = ApplicationDocument.create(
+                    application2,
+                    DocumentType.CV,
+                    "maria_garcia_cv.pdf",
+                    "/documents/cv/maria_garcia_cv.pdf",
+                    "https://storage.example.com/cv/maria_garcia_cv.pdf",
+                    198432L,
+                    "application/pdf",
+                    true,
+                    "m1n2o3p4q5r6",
+                    user2
+            );
+
+            ApplicationDocument doc4 = ApplicationDocument.create(
+                    application3,
+                    DocumentType.CV,
+                    "ana_martinez_cv.pdf",
+                    "/documents/cv/ana_martinez_cv.pdf",
+                    null,
+                    156234L,
+                    "application/pdf",
+                    true,
+                    "s1t2u3v4w5x6",
+                    user4
+            );
+
+            applicationDocumentRepository.save(doc1);
+            applicationDocumentRepository.save(doc2);
+            applicationDocumentRepository.save(doc3);
+            applicationDocumentRepository.save(doc4);
+
+            // Marcar algunos documentos como revisados
+            doc1.markAsReviewed();
+            doc3.markAsReviewed();
+            applicationDocumentRepository.save(doc1);
+            applicationDocumentRepository.save(doc3);
+
+            // 10. Crear JobOffers
+            JobOffer offer1 = JobOffer.create(
+                    application1,
+                    new BigDecimal("5500"),
+                    "USD",
+                    SalaryPeriod.ANNUALLY,
+                    new BigDecimal("1000"),
+                    "- Seguro de salud premium\n- 30 días de vacaciones\n- Bonos anuales",
+                    LocalDate.now().plusMonths(1),
+                    "Lima, Perú - Híbrido",
+                    true,
+                    60,
+                    "Contrato indefinido con período de prueba de 3 meses",
+                    null,
+                    90,
+                    30,
+                    LocalDateTime.now().plusDays(15),
+                    "Candidato excelente, aprobar rápidamente",
+                    user3
+            );
+
+            JobOffer offer2 = JobOffer.create(
+                    application2,
+                    new BigDecimal("4500"),
+                    "USD",
+                    SalaryPeriod.ANNUALLY,
+                    new BigDecimal("800"),
+                    "- Seguro de salud\n- Capacitaciones\n- Bonos por desempeño",
+                    LocalDate.now().plusMonths(1),
+                    "Arequipa, Perú",
+                    false,
+                    0,
+                    "Contrato a plazo fijo renovable",
+                    12,
+                    60,
+                    25,
+                    LocalDateTime.now().plusDays(10),
+                    "Perfil muy adecuado para el puesto",
+                    user3
+            );
+
+            jobOfferRepository.save(offer1);
+            jobOfferRepository.save(offer2);
+
+            // Enviar una oferta
+            offer1.send();
+            jobOfferRepository.save(offer1);
+
+            return ApiResponse.ok("Datos de seed creados exitosamente. Se crearon: " +
+                    "3 Locations, 3 JobCategories, 3 Companies, 4 AppUsers, " +
+                    "3 AcademicInfo, 2 HiringTeams, 3 JobPostings (2 publicados), " +
+                    "3 Applications, 4 ApplicationDocuments, 2 JobOffers (1 enviado)");
 
         } catch (Exception e) {
+            e.printStackTrace();
             return ApiResponse.badRequest("Error al crear datos de seed: " + e.getMessage());
         }
     }
