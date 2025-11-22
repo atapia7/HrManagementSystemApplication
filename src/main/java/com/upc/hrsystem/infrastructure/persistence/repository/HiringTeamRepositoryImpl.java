@@ -2,6 +2,7 @@ package com.upc.hrsystem.infrastructure.persistence.repository;
 
 import com.upc.hrsystem.domain.entity.HiringTeam;
 import com.upc.hrsystem.domain.repository.HiringTeamRepository;
+import com.upc.hrsystem.infrastructure.DTOs.HiringTeam.HiringTeamFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaHiringTeamRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -31,8 +32,8 @@ public class HiringTeamRepositoryImpl implements HiringTeamRepository {
     }
 
     @Override
-    public List<HiringTeam> findAll() {
-        return jpaRepository.findAll();
+    public List<HiringTeam> findAll(HiringTeamFilter filter) {
+        return jpaRepository.findAll(filter);
     }
 
     @Override
