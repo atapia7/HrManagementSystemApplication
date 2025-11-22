@@ -2,6 +2,7 @@ package com.upc.hrsystem.infrastructure.persistence.repository;
 
 import com.upc.hrsystem.domain.entity.AppUser;
 import com.upc.hrsystem.domain.repository.AppUserRepository;
+import com.upc.hrsystem.infrastructure.DTOs.AppUser.AppUserFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaAppUserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -45,8 +46,8 @@ public class AppUserRepositoryImpl implements AppUserRepository {
     }
 
     @Override
-    public List<AppUser> findAll() {
-        return jpaRepository.findAll();
+    public List<AppUser> findAll(AppUserFilter filter) {
+        return jpaRepository.findAll(filter);
     }
 
     @Override

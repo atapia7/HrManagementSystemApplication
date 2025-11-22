@@ -1,6 +1,7 @@
 package com.upc.hrsystem.domain.repository;
 
 import com.upc.hrsystem.domain.entity.*;
+import com.upc.hrsystem.infrastructure.DTOs.AppUser.AppUserFilter;
 import jakarta.persistence.Id;
 
 import java.util.List;
@@ -13,6 +14,6 @@ public interface AppUserRepository {
     Optional<AppUser> findByUsername(String username);
     boolean existsByEmail(String email);
     boolean existsByUsername(String username);
-    List<AppUser> findAll();
+    List<AppUser> findAll(AppUserFilter filter);
     void deleteById(Long id);
 }
