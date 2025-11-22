@@ -3,6 +3,7 @@ package com.upc.hrsystem.infrastructure.persistence.repository;
 import com.upc.hrsystem.domain.entity.JobOffer;
 import com.upc.hrsystem.domain.enums.OfferStatus;
 import com.upc.hrsystem.domain.repository.JobOfferRepository;
+import com.upc.hrsystem.infrastructure.DTOs.JobOffer.JobOfferFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaJobOfferRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -27,8 +28,8 @@ public class JobOfferRepositoryImpl implements JobOfferRepository {
     }
 
     @Override
-    public List<JobOffer> findAll() {
-        return jpaRepository.findAll();
+    public List<JobOffer> findAll(JobOfferFilter filter) {
+        return jpaRepository.findAll(filter);
     }
 
     @Override
