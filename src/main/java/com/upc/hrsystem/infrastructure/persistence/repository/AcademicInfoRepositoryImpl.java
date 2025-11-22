@@ -1,7 +1,8 @@
-package com.upc.hrsystem.infrastructure.persistence.repository; // O .persistence
+package com.upc.hrsystem.infrastructure.persistence.repository;
 
 import com.upc.hrsystem.domain.entity.AcademicInfo;
 import com.upc.hrsystem.domain.repository.AcademicInfoRepository;
+import com.upc.hrsystem.infrastructure.DTOs.AcademicInfo.AcademicInfoFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaAcademicInfoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -11,13 +12,12 @@ import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
-public class AcademicRepositoryImpl implements AcademicInfoRepository {
-
+public class AcademicInfoRepositoryImpl implements AcademicInfoRepository {
     private final JpaAcademicInfoRepository jpaRepository;
 
     @Override
-    public AcademicInfo save(AcademicInfo location) {
-        return jpaRepository.save(location);
+    public AcademicInfo save(AcademicInfo academicInfo) {
+        return jpaRepository.save(academicInfo);
     }
 
     @Override
@@ -26,8 +26,8 @@ public class AcademicRepositoryImpl implements AcademicInfoRepository {
     }
 
     @Override
-    public List<AcademicInfo> findAll() {
-        return jpaRepository.findAll();
+    public List<AcademicInfo> findAll(AcademicInfoFilter filter) {
+        return jpaRepository.findAll(filter);
     }
 
     @Override
@@ -42,11 +42,7 @@ public class AcademicRepositoryImpl implements AcademicInfoRepository {
 
     @Override
     public boolean existsByAppUserIdAndDegree(Long appUserId, String degree) {
-        boolean exist = jpaRepository.existsByAppUserIdAndDegree(appUserId, degree);
-        if(exist){
-            return true;
-        }
-        return false;
+        return jpaRepository.existsByAppUserIdAndDegree(appUserId, degree);
     }
 
     @Override
@@ -58,6 +54,4 @@ public class AcademicRepositoryImpl implements AcademicInfoRepository {
     public List<AcademicInfo> findByIsCompleted(boolean isCompleted) {
         return jpaRepository.findByIsCompleted(isCompleted);
     }
-
-
 }
