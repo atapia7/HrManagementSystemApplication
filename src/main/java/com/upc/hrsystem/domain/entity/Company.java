@@ -82,7 +82,6 @@ public class Company {
         this.logoPath = logoPath;
         this.createdAt = LocalDateTime.now();
         this.updatedAt = null;
-        this.advertisements = new ArrayList<>();
     }
 
     public static Company create(String name, String description, String website,
@@ -142,7 +141,4 @@ public class Company {
         this.updatedAt = LocalDateTime.now();
     }
 
-    public boolean hasAdvertisements() {
-        return !advertisements.isEmpty();
-    }
 }

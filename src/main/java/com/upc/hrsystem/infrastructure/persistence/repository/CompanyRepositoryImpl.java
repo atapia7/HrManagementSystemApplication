@@ -2,6 +2,7 @@ package com.upc.hrsystem.infrastructure.persistence.repository;
 
 import com.upc.hrsystem.domain.entity.Company;
 import com.upc.hrsystem.domain.repository.CompanyRepository;
+import com.upc.hrsystem.infrastructure.DTOs.Company.CompanyFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaCompanyRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -26,8 +27,8 @@ public class CompanyRepositoryImpl implements CompanyRepository {
     }
 
     @Override
-    public List<Company> findAll() {
-        return jpaRepository.findAll();
+    public List<Company> findAll(CompanyFilter filter) {
+        return jpaRepository.findAll(filter);
     }
 
     @Override
@@ -46,13 +47,9 @@ public class CompanyRepositoryImpl implements CompanyRepository {
     }
 
     @Override
-    public List<Company> findByStatus(Boolean status) {
-        return jpaRepository.findByStatus(status);
+    public List<Company> findByisActive(Boolean isActive) {
+        return jpaRepository.findByIsActive(isActive);
     }
 
-    @Override
-    public List<Company> findByIndustry(String industry) {
-        return jpaRepository.findByIndustry(industry);
-    }
 }
 

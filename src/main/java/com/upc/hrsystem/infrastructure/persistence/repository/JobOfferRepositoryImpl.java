@@ -38,7 +38,7 @@ public class JobOfferRepositoryImpl implements JobOfferRepository {
 
     @Override
     public List<JobOffer> findByStatus(OfferStatus status) {
-        return jpaRepository.findByStatusWithRelations(status);
+        return jpaRepository.findByStatusOrderByCreatedDateDesc(status);
     }
 
     @Override

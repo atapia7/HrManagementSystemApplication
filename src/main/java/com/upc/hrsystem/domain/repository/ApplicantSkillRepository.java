@@ -10,9 +10,12 @@ public interface ApplicantSkillRepository {
     ApplicantSkill save(ApplicantSkill applicantSkill);
     Optional<ApplicantSkill> findById(Long id);
     List<ApplicantSkill> findAll();
-    List<ApplicantSkill> findByAppUserId(Long appUserId);
+    List<ApplicantSkill> findByApplicantId(Long applicantId);
     List<ApplicantSkill> findBySkillId(Long skillId);
-    List<ApplicantSkill> findByAppUserIdAndProficiencyLevel(Long appUserId, ProficiencyLevel level);
+    List<ApplicantSkill> findByApplicantIdAndProficiencyLevel(Long applicantId, ProficiencyLevel level);
+
+    List<ApplicantSkill> findAllActiveSkills();
+
     void deleteById(Long id);
-    boolean existsByAppUserIdAndSkillId(Long appUserId, Long skillId);
+    boolean existsByApplicantIdAndSkillId(Long applicantId, Long skillId);
 }

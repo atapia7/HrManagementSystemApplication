@@ -1,5 +1,6 @@
 package com.upc.hrsystem.application.Company.Command;
 
+import com.upc.hrsystem.domain.enums.IndustryType;
 import lombok.Builder;
 import lombok.Value;
 
@@ -12,9 +13,8 @@ public class CreateCompanyCommand {
     String phoneNumber;
     String email;
     String address;
-    String industry;
+    IndustryType industryType;
     Integer numberOfEmployees;
-    Boolean status;
+    Integer foundedYear;
     String logoPath;
 }
-

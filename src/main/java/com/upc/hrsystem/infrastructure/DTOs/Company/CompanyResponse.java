@@ -2,6 +2,7 @@ package com.upc.hrsystem.infrastructure.DTOs.Company;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.upc.hrsystem.domain.entity.Company;
+import com.upc.hrsystem.domain.enums.IndustryType;
 import lombok.Builder;
 import lombok.Value;
 
@@ -17,16 +18,15 @@ public class CompanyResponse {
     String phoneNumber;
     String email;
     String address;
-    String industry;
+    IndustryType industryType;
     Integer numberOfEmployees;
-    Boolean status;
+    Integer foundedYear;
     String logoPath;
-
+    boolean isActive;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
-    LocalDateTime createAt;
-
+    LocalDateTime createdAt;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
-    LocalDateTime updateAt;
+    LocalDateTime updatedAt;
 
     public static CompanyResponse from(Company company) {
         return CompanyResponse.builder()
@@ -37,13 +37,13 @@ public class CompanyResponse {
                 .phoneNumber(company.getPhoneNumber())
                 .email(company.getEmail())
                 .address(company.getAddress())
-                .industry(company.getIndustry())
+                .industryType(company.getIndustryType())
                 .numberOfEmployees(company.getNumberOfEmployees())
-                .status(company.getStatus())
+                .foundedYear(company.getFoundedYear())
                 .logoPath(company.getLogoPath())
-                .createAt(company.getCreateAt())
-                .updateAt(company.getUpdateAt())
+                .isActive(company.isActive())
+                .createdAt(company.getCreatedAt())
+                .updatedAt(company.getUpdatedAt())
                 .build();
     }
 }
-

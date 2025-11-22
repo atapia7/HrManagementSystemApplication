@@ -1,6 +1,7 @@
 package com.upc.hrsystem.infrastructure.persistence.repository;
 
 import com.upc.hrsystem.domain.entity.Interview;
+import com.upc.hrsystem.domain.enums.InterviewStatus;
 import com.upc.hrsystem.domain.repository.InterviewRepository;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaInterviewRepository;
 import lombok.RequiredArgsConstructor;
@@ -36,8 +37,8 @@ public class InterviewRepositoryImpl implements InterviewRepository {
     }
 
     @Override
-    public List<Interview> findByAdvertisementAppUserId(Long advertisementAppUserId) {
-        return jpaRepository.findByAdvertisementAppUserId(advertisementAppUserId);
+    public List<Interview> findByApplicationId(Long applicationId) {
+        return jpaRepository.findByApplicationIdWithRelations(applicationId);
     }
 
     @Override
@@ -46,13 +47,7 @@ public class InterviewRepositoryImpl implements InterviewRepository {
     }
 
     @Override
-    public List<Interview> findByIsCompleted(Boolean isCompleted) {
-        return jpaRepository.findByIsCompleted(isCompleted);
-    }
-
-    @Override
-    public List<Interview> findByInterviewType(com.upc.hrsystem.domain.enums.InterviewType interviewType) {
-        return jpaRepository.findByInterviewType(interviewType);
+    public List<Interview> findByStatus(InterviewStatus status) {
+        return jpaRepository.findByStatusOrderByScheduledDate(status);
     }
 }
-

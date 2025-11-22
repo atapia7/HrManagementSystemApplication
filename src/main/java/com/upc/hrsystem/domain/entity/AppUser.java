@@ -3,7 +3,8 @@ package com.upc.hrsystem.domain.entity;
 import com.upc.hrsystem.domain.entity.*;
 import com.upc.hrsystem.domain.enums.Gender;
 import com.upc.hrsystem.domain.enums.Role;
-import com.upc.hrsystem.domain.utility.*;
+import com.upc.hrsystem.domain.utility.Email;
+import com.upc.hrsystem.domain.utility.Password;
 import jakarta.persistence.*;
 import lombok.*;
 

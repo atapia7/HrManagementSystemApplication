@@ -3,7 +3,6 @@ package com.upc.hrsystem.application.Company;
 import com.upc.hrsystem.application.Company.Command.CreateCompanyCommand;
 import com.upc.hrsystem.domain.entity.Company;
 import com.upc.hrsystem.domain.repository.CompanyRepository;
-import com.upc.hrsystem.domain.service.CompanyDomainService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,18 +12,12 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class CreateCompanyCommandHandler {
     private final CompanyRepository repository;
-    private final CompanyDomainService domainService;
 
     public Long handle(CreateCompanyCommand cmd) {
-        domainService.validateCompanyUniqueness(cmd.getName());
-        domainService.validateDescription(cmd.getDescription());
-        domainService.validateWebsite(cmd.getWebsite());
-        domainService.validatePhoneNumber(cmd.getPhoneNumber());
-        domainService.validateEmail(cmd.getEmail());
-        domainService.validateAddress(cmd.getAddress());
-        domainService.validateIndustry(cmd.getIndustry());
-        domainService.validateNumberOfEmployees(cmd.getNumberOfEmployees());
-        domainService.validateLogoPath(cmd.getLogoPath());
+        // Validar que no exista una compañía con el mismo nombre
+        if (repository.existsByName(cmd.getName())) {
+            throw new IllegalArgumentException("Company with name '" + cmd.getName() + "' already exists");
+        }
 
         Company company = Company.create(
                 cmd.getName(),
@@ -33,9 +26,9 @@ public class CreateCompanyCommandHandler {
                 cmd.getPhoneNumber(),
                 cmd.getEmail(),
                 cmd.getAddress(),
-                cmd.getIndustry(),
+                cmd.getIndustryType(),
                 cmd.getNumberOfEmployees(),
-                cmd.getStatus(),
+                cmd.getFoundedYear(),
                 cmd.getLogoPath()
         );
 
@@ -44,4 +37,3 @@ public class CreateCompanyCommandHandler {
         return company.getId();
     }
 }
-

@@ -1,6 +1,7 @@
 package com.upc.hrsystem.infrastructure.persistence.repository;
 
 import com.upc.hrsystem.domain.entity.ApplicationEvaluation;
+import com.upc.hrsystem.domain.enums.EvaluationType;
 import com.upc.hrsystem.domain.repository.ApplicationEvaluationRepository;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaApplicationEvaluationRepository;
 import lombok.RequiredArgsConstructor;
@@ -36,8 +37,8 @@ public class ApplicationEvaluationRepositoryImpl implements ApplicationEvaluatio
     }
 
     @Override
-    public List<ApplicationEvaluation> findByAdvertisementAppUserId(Long advertisementAppUserId) {
-        return jpaRepository.findByAdvertisementAppUserId(advertisementAppUserId);
+    public List<ApplicationEvaluation> findByApplicationId(Long applicationId) {
+        return jpaRepository.findByApplicationIdWithRelations(applicationId);
     }
 
     @Override
@@ -46,8 +47,7 @@ public class ApplicationEvaluationRepositoryImpl implements ApplicationEvaluatio
     }
 
     @Override
-    public List<ApplicationEvaluation> findByEvaluationType(com.upc.hrsystem.domain.enums.EvaluationType evaluationType) {
+    public List<ApplicationEvaluation> findByEvaluationType(EvaluationType evaluationType) {
         return jpaRepository.findByEvaluationType(evaluationType);
     }
 }
-

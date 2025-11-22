@@ -7,10 +7,12 @@ import com.upc.hrsystem.application.Company.CreateCompanyCommandHandler;
 import com.upc.hrsystem.application.Company.DeleteCompanyCommandHandler;
 import com.upc.hrsystem.application.Company.Query.GetCompanyQueryHandler;
 import com.upc.hrsystem.application.Company.UpdateCompanyCommandHandler;
+import com.upc.hrsystem.infrastructure.DTOs.Company.CompanyFilter;
 import com.upc.hrsystem.infrastructure.DTOs.Company.CompanyResponse;
 import com.upc.hrsystem.infrastructure.DTOs.Company.CreateCompanyRequest;
 import com.upc.hrsystem.infrastructure.DTOs.Company.UpdateCompanyRequest;
 import com.upc.hrsystem.infrastructure.config.ApiResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -30,7 +32,7 @@ public class CompanyController {
     private final GetCompanyQueryHandler queryHandler;
 
     @PostMapping
-    public ResponseEntity<ApiResponse<Long>> create(@RequestBody CreateCompanyRequest request) {
+    public ResponseEntity<ApiResponse<Long>> create(@Valid @RequestBody CreateCompanyRequest request) {
         CreateCompanyCommand command = CreateCompanyCommand.builder()
                 .name(request.getName())
                 .description(request.getDescription())
@@ -38,9 +40,9 @@ public class CompanyController {
                 .phoneNumber(request.getPhoneNumber())
                 .email(request.getEmail())
                 .address(request.getAddress())
-                .industry(request.getIndustry())
+                .industryType(request.getIndustryType())
                 .numberOfEmployees(request.getNumberOfEmployees())
-                .status(request.getStatus())
+                .foundedYear(request.getFoundedYear())
                 .logoPath(request.getLogoPath())
                 .build();
 
@@ -50,7 +52,7 @@ public class CompanyController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> update(@PathVariable Long id, @RequestBody UpdateCompanyRequest request) {
+    public ResponseEntity<ApiResponse<Void>> update(@PathVariable Long id, @Valid @RequestBody UpdateCompanyRequest request) {
         UpdateCompanyCommand command = UpdateCompanyCommand.builder()
                 .companyId(id)
                 .name(request.getName())
@@ -59,10 +61,11 @@ public class CompanyController {
                 .phoneNumber(request.getPhoneNumber())
                 .email(request.getEmail())
                 .address(request.getAddress())
-                .industry(request.getIndustry())
+                .industryType(request.getIndustryType())
                 .numberOfEmployees(request.getNumberOfEmployees())
-                .status(request.getStatus())
+                .foundedYear(request.getFoundedYear())
                 .logoPath(request.getLogoPath())
+                .isActive(request.getIsActive())
                 .build();
 
         updateHandler.handle(command);
@@ -79,17 +82,8 @@ public class CompanyController {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<CompanyResponse>>> getAll() {
-        List<CompanyResponse> companies = queryHandler.findAll()
-                .stream()
-                .map(CompanyResponse::from)
-                .collect(Collectors.toList());
-        return ApiResponse.ok(companies);
-    }
-
-    @GetMapping("/status/{status}")
-    public ResponseEntity<ApiResponse<List<CompanyResponse>>> getByStatus(@PathVariable Boolean status) {
-        List<CompanyResponse> companies = queryHandler.findByStatus(status)
+    public ResponseEntity<ApiResponse<List<CompanyResponse>>> getAll(@ModelAttribute CompanyFilter filter) {
+        List<CompanyResponse> companies = queryHandler.findAll(filter)
                 .stream()
                 .map(CompanyResponse::from)
                 .collect(Collectors.toList());
@@ -103,4 +97,3 @@ public class CompanyController {
         return ApiResponse.noContent();
     }
 }
-

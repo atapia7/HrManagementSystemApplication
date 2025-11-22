@@ -1,7 +1,6 @@
 package com.upc.hrsystem.application.Company;
 
 import com.upc.hrsystem.application.Company.Command.DeleteCompanyCommand;
-import com.upc.hrsystem.domain.entity.Company;
 import com.upc.hrsystem.domain.repository.CompanyRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -14,14 +13,10 @@ public class DeleteCompanyCommandHandler {
     private final CompanyRepository repository;
 
     public void handle(DeleteCompanyCommand cmd) {
-        Company company = repository.findById(cmd.getId())
-                .orElseThrow(() -> new IllegalArgumentException("Company not found"));
-
-        if (company.hasAdvertisements()) {
-            throw new IllegalStateException("Cannot delete company with associated advertisements");
+        if (!repository.findById(cmd.getCompanyId()).isPresent()) {
+            throw new IllegalArgumentException("Company not found with id: " + cmd.getCompanyId());
         }
 
-        repository.deleteById(cmd.getId());
+        repository.deleteById(cmd.getCompanyId());
     }
 }
-

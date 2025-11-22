@@ -32,8 +32,8 @@ public class ApplicantSkillRepositoryImpl implements ApplicantSkillRepository {
     }
 
     @Override
-    public List<ApplicantSkill> findByAppUserId(Long appUserId) {
-        return jpaRepository.findByAppUserIdWithRelations(appUserId);
+    public List<ApplicantSkill> findByApplicantId(Long applicantId) {
+        return jpaRepository.findByApplicantIdWithRelations(applicantId);
     }
 
     @Override
@@ -42,8 +42,13 @@ public class ApplicantSkillRepositoryImpl implements ApplicantSkillRepository {
     }
 
     @Override
-    public List<ApplicantSkill> findByAppUserIdAndProficiencyLevel(Long appUserId, ProficiencyLevel level) {
-        return jpaRepository.findByAppUserIdAndProficiencyLevel(appUserId, level);
+    public List<ApplicantSkill> findByApplicantIdAndProficiencyLevel(Long applicantId, ProficiencyLevel level) {
+        return jpaRepository.findByApplicantIdAndProficiencyLevel(applicantId, level);
+    }
+
+    @Override
+    public List<ApplicantSkill> findAllActiveSkills() {
+        return jpaRepository.findAll();
     }
 
     @Override
@@ -52,7 +57,7 @@ public class ApplicantSkillRepositoryImpl implements ApplicantSkillRepository {
     }
 
     @Override
-    public boolean existsByAppUserIdAndSkillId(Long appUserId, Long skillId) {
-        return jpaRepository.existsByAppUserIdAndSkillId(appUserId, skillId);
+    public boolean existsByApplicantIdAndSkillId(Long applicantId, Long skillId) {
+        return jpaRepository.existsByApplicantIdAndSkillId(applicantId, skillId);
     }
 }

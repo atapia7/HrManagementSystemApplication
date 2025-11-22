@@ -1,4 +1,4 @@
-package com.upc.hrsystem.application.Skill.Query;
+package com.upc.hrsystem.infrastructure.DTOs.JobCategory;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class GetSkillQuery {
-    private Long id;
+public class JobCategoryFilter {
+    String name;
+    boolean isactive;
 }

@@ -18,10 +18,6 @@ public class DeleteLocationCommandHandler {
         Location location = repository.findById(cmd.getId())
                 .orElseThrow(() -> new IllegalArgumentException("Location not found"));
 
-        if (location.hasAdvertisements()) {
-            throw new IllegalStateException("Cannot delete location with associated advertisements");
-        }
-
         repository.deleteById(cmd.getId());
     }
 }

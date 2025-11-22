@@ -12,19 +12,21 @@ import java.time.LocalDateTime;
 public class JobCategoryResponse {
     Long id;
     String name;
-
+    String description;
+    boolean isActive;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
-    LocalDateTime createAt;
-
+    LocalDateTime createdAt;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
-    LocalDateTime updateAt;
+    LocalDateTime updatedAt;
 
     public static JobCategoryResponse from(JobCategory category) {
         return JobCategoryResponse.builder()
                 .id(category.getId())
                 .name(category.getName())
-                .createAt(category.getCreateAt())
-                .updateAt(category.getUpdateAt())
+                .description(category.getDescription())
+                .isActive(category.isActive())
+                .createdAt(category.getCreatedAt())
+                .updatedAt(category.getUpdatedAt())
                 .build();
     }
 }

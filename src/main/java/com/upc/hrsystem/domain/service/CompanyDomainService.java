@@ -61,11 +61,6 @@ public class CompanyDomainService {
         }
     }
 
-    public void validateIndustry(String industry) {
-        if (industry != null && industry.length() > 100) {
-            throw new IllegalArgumentException("Industry cannot exceed 100 characters");
-        }
-    }
 
     public void validateNumberOfEmployees(Integer numberOfEmployees) {
         if (numberOfEmployees != null && numberOfEmployees < 0) {

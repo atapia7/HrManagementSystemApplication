@@ -13,7 +13,7 @@ import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
-public class JobPostingRepositoryImpl implements JobPostingRepository {
+    public class JobPostingRepositoryImpl implements JobPostingRepository {
 
     private final JpaJobPostingRepository jpaRepository;
 

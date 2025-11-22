@@ -1,10 +1,13 @@
 package com.upc.hrsystem.application.Company.Command;
 
+import com.upc.hrsystem.domain.enums.IndustryType;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Value;
 
 @Value
 @Builder
+@AllArgsConstructor
 public class UpdateCompanyCommand {
     Long companyId;
     String name;
@@ -13,9 +16,9 @@ public class UpdateCompanyCommand {
     String phoneNumber;
     String email;
     String address;
-    String industry;
+    IndustryType industryType;
     Integer numberOfEmployees;
-    Boolean status;
+    Integer foundedYear;
     String logoPath;
+    Boolean isActive;
 }
-
