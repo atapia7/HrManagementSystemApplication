@@ -3,6 +3,7 @@ package com.upc.hrsystem.infrastructure.persistence.repository;
 import com.upc.hrsystem.domain.entity.Skill;
 import com.upc.hrsystem.domain.enums.SkillCategory;
 import com.upc.hrsystem.domain.repository.SkillRepository;
+import com.upc.hrsystem.infrastructure.DTOs.Skill.SkillFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaSkillRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -32,8 +33,8 @@ public class SkillRepositoryImpl implements SkillRepository {
     }
 
     @Override
-    public List<Skill> findAll() {
-        return jpaRepository.findAll();
+    public List<Skill> findAll(SkillFilter filter) {
+        return jpaRepository.findAllFiltered(filter);
     }
 
     @Override
