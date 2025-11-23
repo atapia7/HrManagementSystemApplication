@@ -32,7 +32,7 @@ public class AppUser {
     private String firstName;
 
     @Column(nullable = false, length = 50)
-    private String lastName;
+    private String  lastName;
 
     @Column(nullable = false, length = 300, unique = true)
     private String username;
@@ -118,7 +118,7 @@ public class AppUser {
         this.gender = gender;
         this.birthDate = birthDate;
         this.identificationNumber = identificationNumber;
-        this.username = username;
+        this.username = Email.validate(username);
         this.password = Password.encode(password);
         this.email = Email.validate(email);
         this.phoneNumber = phoneNumber;
