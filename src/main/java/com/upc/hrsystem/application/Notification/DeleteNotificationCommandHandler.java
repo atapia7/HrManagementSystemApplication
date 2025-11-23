@@ -4,6 +4,7 @@ import com.upc.hrsystem.application.Notification.Command.DeleteNotificationComma
 import com.upc.hrsystem.domain.repository.NotificationRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.val;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -14,7 +15,8 @@ public class DeleteNotificationCommandHandler {
 
     @Transactional
     public void handle(DeleteNotificationCommand command) {
-        if (!notificationRepository.existsById(command.getId())) {
+        val exist = notificationRepository.findById(command.getId());
+        if (exist.isPresent()) {
             throw new IllegalArgumentException(
                     "Notification with id " + command.getId() + " not found");
         }

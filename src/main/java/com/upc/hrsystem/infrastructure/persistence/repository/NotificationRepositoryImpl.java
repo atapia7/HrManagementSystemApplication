@@ -1,7 +1,9 @@
 package com.upc.hrsystem.infrastructure.persistence.repository;
 
 import com.upc.hrsystem.domain.entity.Notification;
+import com.upc.hrsystem.domain.enums.NotificationType;
 import com.upc.hrsystem.domain.repository.NotificationRepository;
+import com.upc.hrsystem.infrastructure.DTOs.Notification.NotificationFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaNotificationRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -26,13 +28,18 @@ public class NotificationRepositoryImpl implements NotificationRepository {
     }
 
     @Override
-    public List<Notification> findAll() {
-        return jpaRepository.findAll();
+    public List<Notification> findAll(NotificationFilter filter) {
+        return jpaRepository.findAllFiltered(filter);
     }
 
     @Override
     public void deleteById(Long id) {
         jpaRepository.deleteById(id);
+    }
+
+    @Override
+    public boolean existsById(Long id) {
+        return jpaRepository.existsById(id);
     }
 
     @Override
@@ -46,8 +53,12 @@ public class NotificationRepositoryImpl implements NotificationRepository {
     }
 
     @Override
-    public List<Notification> findByNotificationType(com.upc.hrsystem.domain.enums.NotificationType notificationType) {
+    public List<Notification> findByNotificationType(NotificationType notificationType) {
         return jpaRepository.findByNotificationType(notificationType);
     }
-}
 
+    @Override
+    public List<Notification> findUnreadByUserId(Long userId) {
+        return jpaRepository.findUnreadByUserId(userId);
+    }
+}
