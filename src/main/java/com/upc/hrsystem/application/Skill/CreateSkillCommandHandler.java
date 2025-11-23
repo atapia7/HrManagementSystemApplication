@@ -31,8 +31,8 @@ public class CreateSkillCommandHandler {
 
         Skill skill = Skill.create(
                 cmd.getName(),
-                cmd.getCategory(),
                 cmd.getDescription(),
+                cmd.getCategory(),
                 relatedJobCategory
         );
 

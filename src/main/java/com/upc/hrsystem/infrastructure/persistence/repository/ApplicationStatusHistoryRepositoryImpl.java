@@ -3,6 +3,7 @@ package com.upc.hrsystem.infrastructure.persistence.repository;
 import com.upc.hrsystem.domain.entity.ApplicationStatusHistory;
 import com.upc.hrsystem.domain.enums.ApplicationStatus;
 import com.upc.hrsystem.domain.repository.ApplicationStatusHistoryRepository;
+import com.upc.hrsystem.infrastructure.DTOs.ApplicationStatusHistory.ApplicationStatusHistoryFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaApplicationStatusHistoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -17,8 +18,8 @@ public class ApplicationStatusHistoryRepositoryImpl implements ApplicationStatus
     private final JpaApplicationStatusHistoryRepository jpaRepository;
 
     @Override
-    public ApplicationStatusHistory save(ApplicationStatusHistory history) {
-        return jpaRepository.save(history);
+    public ApplicationStatusHistory save(ApplicationStatusHistory statusHistory) {
+        return jpaRepository.save(statusHistory);
     }
 
     @Override
@@ -27,8 +28,8 @@ public class ApplicationStatusHistoryRepositoryImpl implements ApplicationStatus
     }
 
     @Override
-    public List<ApplicationStatusHistory> findAll() {
-        return jpaRepository.findAll();
+    public List<ApplicationStatusHistory> findAll(ApplicationStatusHistoryFilter filter) {
+        return jpaRepository.findAllFiltered(filter);
     }
 
     @Override
@@ -37,17 +38,27 @@ public class ApplicationStatusHistoryRepositoryImpl implements ApplicationStatus
     }
 
     @Override
-    public List<ApplicationStatusHistory> findByApplicationIdOrderByChangedAtDesc(Long applicationId) {
-        return jpaRepository.findByApplicationIdOrderByChangedAtDesc(applicationId);
+    public List<ApplicationStatusHistory> findByToStatus(ApplicationStatus toStatus) {
+        return jpaRepository.findByToStatus(toStatus);
     }
 
     @Override
-    public List<ApplicationStatusHistory> findByToStatus(ApplicationStatus status) {
-        return jpaRepository.findByToStatus(status);
+    public List<ApplicationStatusHistory> findByChangedByUserId(Long userId) {
+        return jpaRepository.findByChangedByUserId(userId);
+    }
+
+    @Override
+    public List<ApplicationStatusHistory> findByIsAutomated(Boolean isAutomated) {
+        return jpaRepository.findByIsAutomated(isAutomated);
     }
 
     @Override
     public void deleteById(Long id) {
         jpaRepository.deleteById(id);
+    }
+
+    @Override
+    public boolean existsById(Long id) {
+        return jpaRepository.existsById(id);
     }
 }

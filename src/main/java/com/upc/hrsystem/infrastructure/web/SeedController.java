@@ -31,6 +31,10 @@ public class SeedController {
     private final JobPostingRepository jobPostingRepository;
     private final ApplicationDocumentRepository applicationDocumentRepository;
     private final JobOfferRepository jobOfferRepository;
+    private final SkillRepository skillRepository;
+    private final WorkExperienceRepository workExperienceRepository;
+    private final ApplicantSkillRepository applicantSkillRepository;
+    private final ApplicationStatusHistoryRepository applicationStatusHistoryRepository;
     
     @Autowired
     private PasswordEncoder passwordEncoder;
@@ -453,10 +457,201 @@ public class SeedController {
             offer1.send();
             jobOfferRepository.save(offer1);
 
+            // 11. Crear Skills
+            Skill skill1 = Skill.create("Java", "Lenguaje de programación orientado a objetos", SkillCategory.SOFT_SKILL, category1);
+            Skill skill2 = Skill.create("Spring Boot", "Framework para desarrollo de aplicaciones Java", SkillCategory.DOMAIN_KNOWLEDGE, category1);
+            Skill skill3 = Skill.create("Python", "Lenguaje de programación versátil", SkillCategory.TECHNICAL, category2);
+            Skill skill4 = Skill.create("React", "Biblioteca de JavaScript para interfaces de usuario", SkillCategory.LANGUAGE, category1);
+            Skill skill5 = Skill.create("SQL", "Lenguaje de consulta estructurado para bases de datos", SkillCategory.CERTIFICATION, category1);
+            
+            skillRepository.save(skill1);
+            skillRepository.save(skill2);
+            skillRepository.save(skill3);
+            skillRepository.save(skill4);
+            skillRepository.save(skill5);
+
+            // 12. Crear WorkExperience (experiencias laborales)
+            WorkExperience exp1 = WorkExperience.create(
+                    user1,
+                    "Tech Innovators S.A.",
+                    "Senior Software Engineer",
+                    EmploymentType.FULL_TIME,
+                    IndustryType.INFORMATION_TECHNOLOGY,
+                    LocalDate.of(2020, 3, 1),
+                    LocalDate.of(2023, 12, 31),
+                    true,
+                    "Desarrollo de aplicaciones empresariales con Spring Boot y React",
+                    "achievements.com",
+                    "- Lideré equipo de 5 desarrolladores\n- Implementé microservicios con Spring Cloud\n- Reduje tiempo de deployment en 40%"
+            );
+            
+            WorkExperience exp2 = WorkExperience.create(
+                    user1,
+                    "Digital Solutions Corp",
+                    "Full Stack Developer",
+                    EmploymentType.FULL_TIME,
+                    IndustryType.INFORMATION_TECHNOLOGY,
+                    LocalDate.of(2024, 1, 15),
+                    null,
+                    true,
+                    "Desarrollo web full stack con tecnologías modernas",
+                    "true",
+                    "- Desarrollo de APIs RESTful\n- Implementación de CI/CD pipelines\n- Code reviews y mentoring"
+            );
+            
+            WorkExperience exp3 = WorkExperience.create(
+                    user2,
+                    "Analytics Hub",
+                    "Data Analyst",
+                    EmploymentType.FULL_TIME,
+                    IndustryType.FINANCE,
+                    LocalDate.of(2021, 6, 1),
+                    LocalDate.of(2024, 2, 28),
+                    false,
+                    "Análisis de datos y visualización con Python y Power BI",
+                    "achievements.com",
+                    "- Creación de dashboards interactivos\n- Análisis predictivo con ML\n- Automatización de reportes"
+            );
+            
+            workExperienceRepository.save(exp1);
+            workExperienceRepository.save(exp2);
+            workExperienceRepository.save(exp3);
+            
+            // Agregar skills a las experiencias laborales
+            exp1.addSkill(skill1);
+            exp1.addSkill(skill2);
+            exp1.addSkill(skill4);
+            exp2.addSkill(skill1);
+            exp2.addSkill(skill5);
+            exp3.addSkill(skill3);
+            exp3.addSkill(skill5);
+            
+            workExperienceRepository.save(exp1);
+            workExperienceRepository.save(exp2);
+            workExperienceRepository.save(exp3);
+
+            // 13. Crear ApplicantSkills (habilidades de candidatos con nivel)
+            ApplicantSkill appSkill1 = ApplicantSkill.create(
+                    user1,
+                    skill1,
+                    ProficiencyLevel.EXPERT,
+                    5,
+                    true,
+                    "Oracle Certified Professional Java SE 11 Developer",
+                    "5+ años de experiencia en desarrollo empresarial con Java",
+                    true
+            );
+            
+            ApplicantSkill appSkill2 = ApplicantSkill.create(
+                    user1,
+                    skill2,
+                    ProficiencyLevel.ADVANCED,
+                    4,
+                    true,
+                    "Spring Professional Certification",
+                    "Experiencia en microservicios y arquitectura cloud-native",
+                    true
+            );
+            
+            ApplicantSkill appSkill3 = ApplicantSkill.create(
+                    user1,
+                    skill4,
+                    ProficiencyLevel.ADVANCED,
+                    3,
+                    false,
+                    null,
+                    "Desarrollo de SPAs y componentes reutilizables",
+                    false
+            );
+            
+            ApplicantSkill appSkill4 = ApplicantSkill.create(
+                    user2,
+                    skill3,
+                    ProficiencyLevel.EXPERT,
+                    4,
+                    true,
+                    "Python Institute PCAP Certification",
+                    "Especializado en análisis de datos y machine learning",
+                    true
+            );
+            
+            ApplicantSkill appSkill5 = ApplicantSkill.create(
+                    user2,
+                    skill5,
+                    ProficiencyLevel.ADVANCED,
+                    4,
+                    false,
+                    null,
+                    "Experiencia con PostgreSQL, MySQL y optimización de queries",
+                    false
+            );
+            
+            applicantSkillRepository.save(appSkill1);
+            applicantSkillRepository.save(appSkill2);
+            applicantSkillRepository.save(appSkill3);
+            applicantSkillRepository.save(appSkill4);
+            applicantSkillRepository.save(appSkill5);
+
+            // 14. Crear ApplicationStatusHistory (historial de cambios de estado)
+            ApplicationStatusHistory history1 = ApplicationStatusHistory.createManual(
+                    application1,
+                    null,
+                    ApplicationStatus.SUBMITTED,
+                    "Aplicación recibida y registrada en el sistema",
+                    "Candidato con perfil muy interesante para el puesto",
+                    user3,
+                    null
+            );
+            
+            ApplicationStatusHistory history2 = ApplicationStatusHistory.createManual(
+                    application1,
+                    ApplicationStatus.SUBMITTED,
+                    ApplicationStatus.ASSESSMENT,
+                    "Revisión inicial de documentos completada",
+                    "CV y documentos verificados. Skills match 85%",
+                    user3,
+                    null
+            );
+            
+            ApplicationStatusHistory history3 = ApplicationStatusHistory.createManual(
+                    application1,
+                    ApplicationStatus.INTERVIEW,
+                    ApplicationStatus.SHORTLISTED,
+                    "Candidato preseleccionado para entrevista",
+                    "Experiencia y certificaciones destacadas. Programar entrevista técnica",
+                    user3,
+                    null
+            );
+            
+            ApplicationStatusHistory history4 = ApplicationStatusHistory.createManual(
+                    application2,
+                    null,
+                    ApplicationStatus.SUBMITTED,
+                    "Nueva aplicación recibida",
+                    "Perfil junior con potencial de crecimiento",
+                    user3,
+                    null
+            );
+            
+            ApplicationStatusHistory history5 = ApplicationStatusHistory.createAutomated(
+                    application3,
+                    null,
+                    ApplicationStatus.SUBMITTED,
+                    "Aplicación automáticamente registrada desde portal de empleos"
+            );
+            
+            applicationStatusHistoryRepository.save(history1);
+            applicationStatusHistoryRepository.save(history2);
+            applicationStatusHistoryRepository.save(history3);
+            applicationStatusHistoryRepository.save(history4);
+            applicationStatusHistoryRepository.save(history5);
+
             return ApiResponse.ok("Datos de seed creados exitosamente. Se crearon: " +
                     "3 Locations, 3 JobCategories, 3 Companies, 4 AppUsers, " +
                     "3 AcademicInfo, 2 HiringTeams, 3 JobPostings (2 publicados), " +
-                    "3 Applications, 4 ApplicationDocuments, 2 JobOffers (1 enviado)");
+                    "3 Applications, 4 ApplicationDocuments, 2 JobOffers (1 enviado), " +
+                    "5 Skills, 3 WorkExperiences (1 actual), 5 ApplicantSkills (3 verificadas, 2 destacadas), " +
+                    "5 ApplicationStatusHistory (4 manuales, 1 automático)");
 
         } catch (Exception e) {
             e.printStackTrace();

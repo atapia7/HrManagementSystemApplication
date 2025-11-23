@@ -76,7 +76,7 @@ public class Skill {
         this.updatedAt = null;
     }
     
-    public static Skill create(String name, SkillCategory category, String description, JobCategory relatedJobCategory) {
+    public static Skill create(String name,  String description,SkillCategory category, JobCategory relatedJobCategory) {
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("Skill name is required");
         }

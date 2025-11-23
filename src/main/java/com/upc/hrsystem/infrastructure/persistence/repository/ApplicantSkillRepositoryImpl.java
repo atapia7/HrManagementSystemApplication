@@ -3,6 +3,7 @@ package com.upc.hrsystem.infrastructure.persistence.repository;
 import com.upc.hrsystem.domain.entity.ApplicantSkill;
 import com.upc.hrsystem.domain.enums.ProficiencyLevel;
 import com.upc.hrsystem.domain.repository.ApplicantSkillRepository;
+import com.upc.hrsystem.infrastructure.DTOs.ApplicantSkill.ApplicantSkillFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaApplicantSkillRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -27,18 +28,33 @@ public class ApplicantSkillRepositoryImpl implements ApplicantSkillRepository {
     }
 
     @Override
-    public List<ApplicantSkill> findAll() {
-        return jpaRepository.findAll();
+    public List<ApplicantSkill> findAll(ApplicantSkillFilter filter) {
+        return jpaRepository.findAllFiltered(filter);
     }
 
     @Override
     public List<ApplicantSkill> findByApplicantId(Long applicantId) {
-        return jpaRepository.findByApplicantIdWithRelations(applicantId);
+        return jpaRepository.findByApplicantId(applicantId);
     }
 
     @Override
     public List<ApplicantSkill> findBySkillId(Long skillId) {
         return jpaRepository.findBySkillId(skillId);
+    }
+
+    @Override
+    public List<ApplicantSkill> findByProficiencyLevel(String proficiencyLevel) {
+        return jpaRepository.findByProficiencyLevel(ProficiencyLevel.valueOf(proficiencyLevel));
+    }
+
+    @Override
+    public List<ApplicantSkill> findByIsVerified(Boolean isVerified) {
+        return jpaRepository.findByIsVerified(isVerified);
+    }
+
+    @Override
+    public List<ApplicantSkill> findByIsFeatured(Boolean isFeatured) {
+        return jpaRepository.findByIsFeatured(isFeatured);
     }
 
     @Override
@@ -48,12 +64,17 @@ public class ApplicantSkillRepositoryImpl implements ApplicantSkillRepository {
 
     @Override
     public List<ApplicantSkill> findAllActiveSkills() {
-        return jpaRepository.findAll();
+        return jpaRepository.findAllActiveSkills();
     }
 
     @Override
     public void deleteById(Long id) {
         jpaRepository.deleteById(id);
+    }
+
+    @Override
+    public boolean existsById(Long id) {
+        return jpaRepository.existsById(id);
     }
 
     @Override
