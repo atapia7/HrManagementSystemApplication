@@ -1,11 +1,11 @@
-package com.upc.hrsystem.domain.service;
+package com.upc.hrsystem.domain.validator;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-public class WorkExperienceDomainService {
+public class WorkExperienceValidator {
 
     public void validateAppUserId(Long appUserId) {
         if (appUserId == null) {

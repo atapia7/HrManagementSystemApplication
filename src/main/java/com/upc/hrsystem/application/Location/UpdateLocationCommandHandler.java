@@ -3,9 +3,8 @@ package com.upc.hrsystem.application.Location;
 import com.upc.hrsystem.application.Location.Command.UpdateLocationCommand;
 import com.upc.hrsystem.domain.entity.Location;
 import com.upc.hrsystem.domain.repository.LocationRepository;
-import com.upc.hrsystem.domain.service.LocationDomainService;
+import com.upc.hrsystem.domain.validator.LocationValidator;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class UpdateLocationCommandHandler {
     private final LocationRepository repository;
-    private final LocationDomainService domainService;
+    private final LocationValidator domainService;
 
     public void handle(UpdateLocationCommand cmd) {
         Location location = repository.findById(cmd.getLocationId())
