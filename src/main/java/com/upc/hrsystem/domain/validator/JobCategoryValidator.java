@@ -1,19 +1,20 @@
-package com.upc.hrsystem.domain.service;
+package com.upc.hrsystem.domain.validator;
 
-import com.upc.hrsystem.infrastructure.persistence.jpa.JpaJobCategoryRepository;
+import com.upc.hrsystem.domain.repository.JobCategoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-public class JobCategoryDomainService {
+public class JobCategoryValidator {
 
-    private final JpaJobCategoryRepository jpaRepository;
+    private final JobCategoryRepository repository;
+
     public void validateName(String name) {
         if(name == null || name.isEmpty()){
             throw new IllegalArgumentException("Name cannot be null or empty");
         }
-        if(jpaRepository.existsByName(name)){
+        if(repository.existsByName(name)){
             throw new IllegalArgumentException("Name already exists");
         }
     }

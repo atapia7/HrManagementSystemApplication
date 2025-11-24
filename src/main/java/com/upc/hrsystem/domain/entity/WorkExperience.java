@@ -60,7 +60,7 @@ public class WorkExperience {
     @Column(columnDefinition = "TEXT")
     private String achievements;
 
-    @Column(length = 100)
+    @Column(length = 500)
     private String location;
 
     @ManyToMany

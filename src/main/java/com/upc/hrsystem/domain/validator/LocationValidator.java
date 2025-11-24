@@ -1,4 +1,4 @@
-package com.upc.hrsystem.domain.service;
+package com.upc.hrsystem.domain.validator;
 
 import com.upc.hrsystem.domain.repository.LocationRepository;
 import lombok.RequiredArgsConstructor;
@@ -6,7 +6,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-public class LocationDomainService {
+public class LocationValidator {
 
     private final LocationRepository repository;
 

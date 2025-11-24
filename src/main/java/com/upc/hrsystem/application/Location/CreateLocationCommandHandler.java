@@ -3,19 +3,17 @@ package com.upc.hrsystem.application.Location;
 import com.upc.hrsystem.application.Location.Command.CreateLocationCommand;
 import com.upc.hrsystem.domain.entity.Location;
 import com.upc.hrsystem.domain.repository.LocationRepository;
-import com.upc.hrsystem.domain.service.LocationDomainService;
+import com.upc.hrsystem.domain.validator.LocationValidator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.time.LocalDateTime;
 
 @Service
 @Transactional
 @RequiredArgsConstructor
 public class CreateLocationCommandHandler {
     private final LocationRepository repository;
-    private final LocationDomainService domainService;
+    private final LocationValidator domainService;
 
     public Long handle(CreateLocationCommand cmd) {
 
