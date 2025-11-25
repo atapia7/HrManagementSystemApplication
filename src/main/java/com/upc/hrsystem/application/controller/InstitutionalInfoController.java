@@ -7,6 +7,7 @@ import com.upc.hrsystem.infrastructure.DTOs.institutional.InstitutionalInfoRespo
 import com.upc.hrsystem.infrastructure.mapper.InstitutionalInfoMapper;
 import org.springframework.web.bind.annotation.*;
 
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/api/admin/institutional-info")
 public class InstitutionalInfoController {

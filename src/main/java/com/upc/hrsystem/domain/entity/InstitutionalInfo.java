@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
-
 @Entity
 @Table(name = "institutional_info")
 @Getter
@@ -18,7 +17,6 @@ public class InstitutionalInfo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Nombre de la empresa / institución
     @Column(nullable = false, length = 150)
     private String companyName;
 
