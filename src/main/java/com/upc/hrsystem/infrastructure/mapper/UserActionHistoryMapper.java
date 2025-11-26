@@ -10,8 +10,18 @@ import org.mapstruct.*;
 )
 public interface UserActionHistoryMapper {
 
-    //@Mapping(target = "id", source = "id")
-    @Mapping(target = "userId", source = "user.id")          // AppUser -> id
-    @Mapping(target = "username", source = "user.username")  // AppUser -> username
-    UserActionHistoryResponseDto toDto(UserActionHistory entity);
+    // 🔹 MapStruct mapea lo que pueda por nombre. userId y username los seteamos a mano.
+    UserActionHistoryResponseDto toDtoBase(UserActionHistory entity);
+
+    // 👉 Método default que completa userId y username
+    default UserActionHistoryResponseDto toDto(UserActionHistory entity) {
+        UserActionHistoryResponseDto dto = toDtoBase(entity);
+
+        if (entity != null && entity.getUser() != null) {
+            dto.setUserId(entity.getUser().getId());
+            dto.setUsername(entity.getUser().getUsername());
+        }
+
+        return dto;
+    }
 }

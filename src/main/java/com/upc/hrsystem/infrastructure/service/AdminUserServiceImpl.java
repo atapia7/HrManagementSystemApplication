@@ -6,6 +6,7 @@ import com.upc.hrsystem.domain.repository.AppUserRepository;
 import com.upc.hrsystem.domain.service.AdminUserService;
 import com.upc.hrsystem.domain.enums.UserActionType;
 import com.upc.hrsystem.domain.service.UserActionHistoryService;
+import com.upc.hrsystem.infrastructure.DTOs.AppUser.AppUserFilter;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -25,9 +26,12 @@ public class AdminUserServiceImpl implements AdminUserService {
 
     @Override
     public AppUser createUser(AppUser user) {
-        user.setCreateAt(LocalDateTime.now());
-        user.setUpdateAt(LocalDateTime.now());
-        user.setStatus(true);
+        // Equivalente a setCreateAt / setStatus, adaptado a los campos reales
+        if (user.getCreatedAt() == null) {
+            user.setCreatedAt(LocalDateTime.now());
+        }
+        user.setUpdatedAt(LocalDateTime.now());
+        user.setEnabled(true);
 
         AppUser saved = appUserRepository.save(user);
 
@@ -51,8 +55,15 @@ public class AdminUserServiceImpl implements AdminUserService {
         existing.setLastName(updated.getLastName());
         existing.setEmail(updated.getEmail());
         existing.setPhoneNumber(updated.getPhoneNumber());
-        existing.setRole(updated.getRole());
-        existing.setUpdateAt(LocalDateTime.now());
+
+        // Equivalente a setRole(updated.getRole()):
+        // dejamos al usuario con los mismos roles que trae "updated"
+        if (updated.getRoles() != null && !updated.getRoles().isEmpty()) {
+            existing.getRoles().clear();
+            existing.getRoles().addAll(updated.getRoles());
+        }
+
+        existing.setUpdatedAt(LocalDateTime.now());
 
         AppUser saved = appUserRepository.save(existing);
 
@@ -72,8 +83,11 @@ public class AdminUserServiceImpl implements AdminUserService {
         AppUser user = appUserRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
 
-        user.setRole(newRole);
-        user.setUpdateAt(LocalDateTime.now());
+        // Equivalente a setRole(newRole): dejamos solo ese rol
+        user.getRoles().clear();
+        user.getRoles().add(newRole);
+
+        user.setUpdatedAt(LocalDateTime.now());
         appUserRepository.save(user);
 
         userActionHistoryService.registerAction(
@@ -89,7 +103,7 @@ public class AdminUserServiceImpl implements AdminUserService {
     public void activateUser(Long id) {
         AppUser user = appUserRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
-        user.activate();
+        user.activate(); // ya marca enabled y updatedAt internamente
         appUserRepository.save(user);
     }
 
@@ -97,13 +111,14 @@ public class AdminUserServiceImpl implements AdminUserService {
     public void deactivateUser(Long id) {
         AppUser user = appUserRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
-        user.deactivate();
+        user.deactivate(); // idem
         appUserRepository.save(user);
     }
 
     @Override
     public List<AppUser> findAll() {
-        return appUserRepository.findAll();
+        // El repositorio exige un AppUserFilter, así que usamos uno vacío (misma lógica: traer todos)
+        return appUserRepository.findAll(new AppUserFilter());
     }
 
     @Override

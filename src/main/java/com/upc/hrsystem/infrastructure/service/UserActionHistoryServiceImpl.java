@@ -40,7 +40,7 @@ public class UserActionHistoryServiceImpl implements UserActionHistoryService {
                 .entityId(entityId)
                 .description(description)
                 .actionDate(LocalDateTime.now())
-                .CreateAt(LocalDateTime.now())
+                .createdAt(LocalDateTime.now())
                 .build();
 
         historyRepository.save(history);

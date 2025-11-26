@@ -20,7 +20,6 @@ import java.util.*;
 })
 @Getter
 @Setter
-@NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class AppUser {
@@ -83,11 +82,11 @@ public class AppUser {
     @Builder.Default
     private Set<Role> roles = new HashSet<>();
 
-    @Column(nullable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
-
+    @Column(name = "updated_at")
     private LocalDateTime updatedAt;
-
+    @Column(name = "last_login_at")
     private LocalDateTime lastLoginAt;
 
     @OneToMany(mappedBy = "appUser", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -109,6 +108,10 @@ public class AppUser {
     @OneToMany(mappedBy = "applicant", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<ApplicantSkill> skills = new ArrayList<>();
+
+    public AppUser() {
+        // requerido por JPA y MapStruct
+    }
 
     private AppUser(String firstName, String lastName, Gender gender, LocalDate birthDate,
                     String identificationNumber, String username, String password,
