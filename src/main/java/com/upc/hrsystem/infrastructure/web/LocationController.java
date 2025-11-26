@@ -7,6 +7,7 @@ import com.upc.hrsystem.application.Location.CreateLocationCommandHandler;
 import com.upc.hrsystem.application.Location.DeleteLocationCommandHandler;
 import com.upc.hrsystem.application.Location.Query.GetLocationQueryHandler;
 import com.upc.hrsystem.application.Location.UpdateLocationCommandHandler;
+import com.upc.hrsystem.infrastructure.DTOs.JobCategory.JobCategoryFilter;
 import com.upc.hrsystem.infrastructure.DTOs.Location.LocationResponse;
 import com.upc.hrsystem.infrastructure.DTOs.Location.CreateLocationRequest;
 import com.upc.hrsystem.infrastructure.DTOs.Location.UpdateLocationRequest;

@@ -1,50 +1,47 @@
 package com.upc.hrsystem.infrastructure.DTOs.AppUser;
 
 import com.upc.hrsystem.domain.enums.Gender;
-import jakarta.validation.constraints.*;
+import com.upc.hrsystem.domain.enums.Role;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
+import java.util.Set;
 
 @Data
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class UpdateAppUserRequest {
-
-    @NotBlank(message = "First name is required")
-    @Size(max = 50, message = "First name cannot exceed 50 characters")
+    @Size(max = 50, message = "First name must not exceed 50 characters")
     private String firstName;
 
-    @NotBlank(message = "Last name is required")
-    @Size(max = 50, message = "Last name cannot exceed 50 characters")
+    @Size(max = 50, message = "Last name must not exceed 50 characters")
     private String lastName;
 
-    @NotNull(message = "Gender is required")
-    private Gender gender;
-
-    @Past(message = "Birth date must be in the past")
-    private LocalDate birthDate;
-
-    @Size(max = 20, message = "Identification number cannot exceed 20 characters")
-    private String identificationNumber;
-
-    @Email(message = "Invalid email format")
-    @NotBlank(message = "Email is required")
-    @Size(max = 100, message = "Email cannot exceed 100 characters")
-    private String email;
-
-    @NotBlank(message = "Phone number is required")
-    @Pattern(regexp = "\\+?[0-9. ()-]{7,25}", message = "Invalid phone number format")
+    @Size(max = 20, message = "Phone number must not exceed 20 characters")
     private String phoneNumber;
 
-    @Size(max = 500, message = "Address cannot exceed 500 characters")
+    private Gender gender;
+
+    private LocalDate birthDate;
+
+    @Size(max = 500, message = "Address must not exceed 500 characters")
     private String address;
 
-    @Size(max = 1000, message = "Bio cannot exceed 1000 characters")
+    @Size(max = 20, message = "Identification number must not exceed 20 characters")
+    private String identificationNumber;
+
+    @Size(max = 1000, message = "Bio must not exceed 1000 characters")
     private String bio;
 
+    @Size(max = 500, message = "Profile picture path must not exceed 500 characters")
     private String profilePicturePath;
 
+    private Boolean enabled;
+
+    private Set<Role> roles;
 }

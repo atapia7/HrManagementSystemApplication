@@ -2,37 +2,37 @@ package com.upc.hrsystem.application.AcademicInfo.Query;
 
 import com.upc.hrsystem.domain.entity.AcademicInfo;
 import com.upc.hrsystem.domain.repository.AcademicInfoRepository;
-import jakarta.transaction.Transactional;
+import com.upc.hrsystem.infrastructure.DTOs.AcademicInfo.AcademicInfoFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+
 @Service
-@Transactional()
 @RequiredArgsConstructor
 public class GetAcademicInfoQueryHandler {
-    private AcademicInfoRepository academicInfo;
+    private final AcademicInfoRepository repository;
 
-    public Optional<AcademicInfo> findById(Long id){
-        return academicInfo.findById(id);
-    }
-    public List<AcademicInfo> findAll(){
-        return academicInfo.findAll();
-    }
-    public List<AcademicInfo> findByAppUserId(Long appUserId){
-        return academicInfo.findByAppUserId(appUserId);
+    @Transactional(readOnly = true)
+    public Optional<AcademicInfo> findById(Long id) {
+        return repository.findById(id);
     }
 
-    boolean existsByAppUserIdAndDegree(Long appUserId, String degree){
-        return academicInfo.existsByAppUserIdAndDegree(appUserId, degree);
-    }
-    public Optional<AcademicInfo> findByDegreeAndInstitutionName(String degree, String institutionName){
-        return academicInfo.findByDegreeAndInstitutionName(degree, institutionName);
-    }
-    public List<AcademicInfo> findByIsCompleted(boolean isCompleted){
-        return academicInfo.findByIsCompleted(isCompleted);
+    @Transactional(readOnly = true)
+    public List<AcademicInfo> findByAppUserId(Long appUserId) {
+        return repository.findByAppUserId(appUserId);
     }
 
-
+    @Transactional(readOnly = true)
+    public List<AcademicInfo> findAll(AcademicInfoFilter filter) {
+        if (filter.getDegree() != null && filter.getDegree().equals("string")) {
+            filter.setDegree("");
+        }
+        if (filter.getInstitutionName() != null && filter.getInstitutionName().equals("string")) {
+            filter.setInstitutionName("");
+        }
+        return repository.findAll(filter);
+    }
 }

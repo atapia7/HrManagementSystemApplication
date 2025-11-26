@@ -30,8 +30,8 @@ public class LocationResponse {
                 .country(location.getCountry())
                 .address(location.getAddress())
                 .postalCode(location.getPostalCode())
-                .createAt(location.getCreateAt())
-                .updateAt(location.getUpdateAt())
+                .createAt(location.getCreatedAt())
+                .updateAt(location.getUpdatedAt())
                 .build();
     }
 }

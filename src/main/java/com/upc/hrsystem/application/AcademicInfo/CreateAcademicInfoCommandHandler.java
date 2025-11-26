@@ -5,7 +5,6 @@ import com.upc.hrsystem.domain.entity.AcademicInfo;
 import com.upc.hrsystem.domain.entity.AppUser;
 import com.upc.hrsystem.domain.repository.AcademicInfoRepository;
 import com.upc.hrsystem.domain.repository.AppUserRepository;
-import com.upc.hrsystem.domain.service.AcademicInfoDomainService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,30 +14,34 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class CreateAcademicInfoCommandHandler {
     private final AcademicInfoRepository repository;
-    private final AcademicInfoDomainService domainService;
-    private final AppUserRepository appUserRepository; // 2. Inyección del repositorio de usuario
-
+    private final AppUserRepository userRepository;
 
     public Long handle(CreateAcademicInfoCommand cmd) {
+        // Buscar el usuario
+        AppUser user = userRepository.findById(cmd.getAppUserId())
+                .orElseThrow(() -> new IllegalArgumentException("User not found with id: " + cmd.getAppUserId()));
 
-        domainService.validateAcademicInfoUniqueness(cmd.getAppUserId(), cmd.getDegree(),cmd.getInstitutionName());
+        // Validar que no exista información académica duplicada
+        if (repository.existsByAppUserIdAndDegree(cmd.getAppUserId(), cmd.getDegree())) {
+            throw new IllegalArgumentException("Academic info with degree '" + cmd.getDegree() + "' already exists for this user");
+        }
 
-        AppUser appUser = appUserRepository.findById(cmd.getAppUserId())
-                .orElseThrow(() -> new IllegalArgumentException("AppUser not found with ID: " + cmd.getAppUserId()));
-
-        AcademicInfo add = AcademicInfo.create(appUser,
+        AcademicInfo academicInfo = AcademicInfo.create(
+                user,
                 cmd.getInstitutionName(),
                 cmd.getDegree(),
                 cmd.getFieldOfStudy(),
+                cmd.getEducationLevel(),
                 cmd.getStartDate(),
                 cmd.getEndDate(),
-                cmd.getIsCompleted(),
+                cmd.getIsCurrentlyEnrolled() != null ? cmd.getIsCurrentlyEnrolled() : false,
                 cmd.getDescription(),
+                cmd.getAchievements(),
                 cmd.getGrade()
         );
 
-        repository.save(add);
+        repository.save(academicInfo);
 
-        return add.getId();
+        return academicInfo.getId();
     }
 }

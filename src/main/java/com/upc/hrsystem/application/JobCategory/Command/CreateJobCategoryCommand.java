@@ -5,5 +5,7 @@ import lombok.Value;
 
 @Value
 @Builder
-public class CreateJobCategoryCommand { String name; }
-
+public class CreateJobCategoryCommand {
+    String name;
+    String description;
+}

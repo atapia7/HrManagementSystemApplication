@@ -11,6 +11,12 @@ pom.xml.next
 release.properties
 
 ######################################
+# Gradle
+######################################
+build/
+.gradle/
+
+######################################
 # Spring Boot
 ######################################
 logs/
@@ -18,6 +24,9 @@ logs/
 *.jar
 *.war
 *.zip
+.spring-boot-devtools.trigger
+hs_err_pid*
+replay_pid*
 
 ######################################
 # MapStruct generated classes
@@ -35,7 +44,7 @@ logs/
 out/
 
 ######################################
-# Eclipse (por si alguien usa)
+# Eclipse
 ######################################
 .project
 .classpath
@@ -48,10 +57,20 @@ bin/
 .vscode/
 
 ######################################
+# NetBeans
+######################################
+nbproject/
+
+######################################
 # Sistema
 ######################################
+# macOS
 .DS_Store
+._*
+
+# Windows
 Thumbs.db
+ehthumbs.db
 
 ######################################
 # Archivos temporales
@@ -68,9 +87,15 @@ Thumbs.db
 ######################################
 .env
 .env.*
+.env.*.local
 *.key
 *.pem
 secrets.yml
+
+# Propiedades/Configs locales
 application-dev.properties
 application-prod.properties
 application-local.properties
+*local.properties
+*local.yml
+*local.yaml

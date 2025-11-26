@@ -2,6 +2,7 @@ package com.upc.hrsystem.infrastructure.persistence.repository;
 
 import com.upc.hrsystem.domain.entity.JobCategory;
 import com.upc.hrsystem.domain.repository.JobCategoryRepository;
+import com.upc.hrsystem.infrastructure.DTOs.JobCategory.JobCategoryFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaJobCategoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -25,8 +26,8 @@ public class JobCategoryRepositoryImpl  implements JobCategoryRepository {
     }
 
     @Override
-    public List<JobCategory> findAll() {
-        return jpaRepository.findAll();
+    public List<JobCategory> findAll(JobCategoryFilter filter) {
+        return jpaRepository.findAll(filter);
     }
 
     @Override
@@ -37,5 +38,10 @@ public class JobCategoryRepositoryImpl  implements JobCategoryRepository {
     @Override
     public boolean existsByName(String name) {
         return jpaRepository.existsByName(name);
+    }
+
+    @Override
+    public boolean findByisActive(boolean isActive) {
+        return jpaRepository.findByisActive(isActive);
     }
 }

@@ -1,14 +1,21 @@
 package com.upc.hrsystem.infrastructure.DTOs.JobCategory;
 
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class UpdateJobCategoryRequest {
-    @NotBlank(message = "El nombre de la categoría es obligatorio.")
-    @Size(max = 100, message = "El nombre no puede exceder los 100 caracteres.")
-    String name;
+    @Size(max = 100, message = "Category name must not exceed 100 characters")
+    private String name;
+
+    @Size(max = 1000, message = "Description must not exceed 1000 characters")
+    private String description;
+
+    private Boolean isActive;
 }

@@ -1,10 +1,8 @@
 package com.upc.hrsystem.application.JobCategory;
 
-
 import com.upc.hrsystem.application.JobCategory.Command.UpdateJobCategoryCommand;
 import com.upc.hrsystem.domain.entity.JobCategory;
 import com.upc.hrsystem.domain.repository.JobCategoryRepository;
-import com.upc.hrsystem.domain.service.JobCategoryDomainService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,19 +12,27 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class UpdateJobCategoryCommandHandler {
     private final JobCategoryRepository repository;
-    private final JobCategoryDomainService domainService;
 
-    public void handle(UpdateJobCategoryCommand command) {
+    public void handle(UpdateJobCategoryCommand cmd) {
+        JobCategory category = repository.findById(cmd.getCategoryId())
+                .orElseThrow(() -> new IllegalArgumentException("Category not found with id: " + cmd.getCategoryId()));
 
-         JobCategory jcategory = repository.findById(command.getId())
-                 .orElseThrow(()->new IllegalArgumentException("JobCategory not found with ID:"+ command.getId()));
+        if (cmd.getName() != null) {
+          boolean exist=  repository.existsByName(cmd.getName());
+                if (exist) {
+                            throw new IllegalArgumentException("Category with name '" + cmd.getName() + "' already exists");
+                        }
+                    };
 
-         if(jcategory.getName().equalsIgnoreCase(command.getName())){
-             domainService.validateName(command.getName());
-         }
-
-         jcategory.update(command.getName());
-
-         repository.save(jcategory);
-    }
+        category.setName(cmd.getName());
+        category.setDescription(cmd.getDescription());
+        if (cmd.getIsActive() != null) {
+            if (cmd.getIsActive()) {
+                category.activate();
+            } else {
+                category.deactivate();
+            }
+        }
+        repository.save(category);
+        }
 }
