@@ -79,7 +79,8 @@ public class SecurityConfig {
                                         "/v3/api-docs",
                                         "/api/auth/**",
                                         "/api/seed",
-                                        "/v3/api-docs/**"
+                                        "/v3/api-docs/**",
+                                        "/api/admin/**"
                                 ).permitAll()
                                 // 4. Permite todos tus controladores de API (para que puedas probarlos en Swagger)
                                 //.requestMatchers("/api/**").permitAll()
