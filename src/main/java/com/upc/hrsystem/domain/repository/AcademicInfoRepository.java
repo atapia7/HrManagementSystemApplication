@@ -1,7 +1,7 @@
 package com.upc.hrsystem.domain.repository;
 
 import com.upc.hrsystem.domain.entity.AcademicInfo;
-import com.upc.hrsystem.infrastructure.DTOs.AcademicInfo.AcademicInfoFilter;
+import com.upc.hrsystem.web.dto.AcademicInfo.AcademicInfoFilter;
 
 import java.util.List;
 import java.util.Optional;

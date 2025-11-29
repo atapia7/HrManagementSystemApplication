@@ -1,7 +1,7 @@
 package com.upc.hrsystem.infrastructure.persistence.jpa;
 
 import com.upc.hrsystem.domain.entity.WorkExperience;
-import com.upc.hrsystem.infrastructure.DTOs.WorkExperience.WorkExperienceFilter;
+import com.upc.hrsystem.web.dto.WorkExperience.WorkExperienceFilter;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

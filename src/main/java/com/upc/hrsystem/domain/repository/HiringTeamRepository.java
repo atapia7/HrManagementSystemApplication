@@ -1,7 +1,7 @@
 package com.upc.hrsystem.domain.repository;
 
 import com.upc.hrsystem.domain.entity.HiringTeam;
-import com.upc.hrsystem.infrastructure.DTOs.HiringTeam.HiringTeamFilter;
+import com.upc.hrsystem.web.dto.HiringTeam.HiringTeamFilter;
 
 import java.util.List;
 import java.util.Optional;

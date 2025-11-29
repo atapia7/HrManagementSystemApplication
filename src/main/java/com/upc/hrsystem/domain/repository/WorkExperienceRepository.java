@@ -1,7 +1,7 @@
 package com.upc.hrsystem.domain.repository;
 
 import com.upc.hrsystem.domain.entity.WorkExperience;
-import com.upc.hrsystem.infrastructure.DTOs.WorkExperience.WorkExperienceFilter;
+import com.upc.hrsystem.web.dto.WorkExperience.WorkExperienceFilter;
 
 import java.util.List;
 import java.util.Optional;

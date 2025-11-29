@@ -3,7 +3,7 @@ package com.upc.hrsystem.infrastructure.persistence.repository;
 import com.upc.hrsystem.domain.entity.Skill;
 import com.upc.hrsystem.domain.enums.SkillCategory;
 import com.upc.hrsystem.domain.repository.SkillRepository;
-import com.upc.hrsystem.infrastructure.DTOs.Skill.SkillFilter;
+import com.upc.hrsystem.web.dto.Skill.SkillFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaSkillRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;

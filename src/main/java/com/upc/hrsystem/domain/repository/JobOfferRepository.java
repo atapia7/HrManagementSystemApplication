@@ -2,7 +2,7 @@ package com.upc.hrsystem.domain.repository;
 
 import com.upc.hrsystem.domain.entity.JobOffer;
 import com.upc.hrsystem.domain.enums.OfferStatus;
-import com.upc.hrsystem.infrastructure.DTOs.JobOffer.JobOfferFilter;
+import com.upc.hrsystem.web.dto.JobOffer.JobOfferFilter;
 
 import java.util.List;
 import java.util.Optional;

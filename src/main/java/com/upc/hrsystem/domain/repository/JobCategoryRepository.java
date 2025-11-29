@@ -1,8 +1,7 @@
 package com.upc.hrsystem.domain.repository;
 
 import com.upc.hrsystem.domain.entity.JobCategory;
-import com.upc.hrsystem.infrastructure.DTOs.JobCategory.JobCategoryFilter;
-import org.springframework.data.repository.query.Param;
+import com.upc.hrsystem.web.dto.JobCategory.JobCategoryFilter;
 
 import java.util.*;
 

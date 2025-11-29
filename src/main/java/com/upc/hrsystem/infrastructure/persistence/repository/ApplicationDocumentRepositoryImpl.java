@@ -3,7 +3,7 @@ package com.upc.hrsystem.infrastructure.persistence.repository;
 import com.upc.hrsystem.domain.entity.ApplicationDocument;
 import com.upc.hrsystem.domain.enums.DocumentType;
 import com.upc.hrsystem.domain.repository.ApplicationDocumentRepository;
-import com.upc.hrsystem.infrastructure.DTOs.ApplicationDocument.ApplicationDocumentFilter;
+import com.upc.hrsystem.web.dto.ApplicationDocument.ApplicationDocumentFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaApplicationDocumentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;

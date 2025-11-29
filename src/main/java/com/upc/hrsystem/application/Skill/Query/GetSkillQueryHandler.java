@@ -3,7 +3,7 @@ package com.upc.hrsystem.application.Skill.Query;
 import com.upc.hrsystem.domain.entity.Skill;
 import com.upc.hrsystem.domain.enums.SkillCategory;
 import com.upc.hrsystem.domain.repository.SkillRepository;
-import com.upc.hrsystem.infrastructure.DTOs.Skill.SkillFilter;
+import com.upc.hrsystem.web.dto.Skill.SkillFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

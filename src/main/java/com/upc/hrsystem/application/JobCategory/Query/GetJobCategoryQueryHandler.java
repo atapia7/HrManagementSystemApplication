@@ -2,13 +2,11 @@ package com.upc.hrsystem.application.JobCategory.Query;
 
 import com.upc.hrsystem.domain.entity.JobCategory;
 import com.upc.hrsystem.domain.repository.JobCategoryRepository;
-import com.upc.hrsystem.infrastructure.DTOs.JobCategory.JobCategoryFilter;
+import com.upc.hrsystem.web.dto.JobCategory.JobCategoryFilter;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 

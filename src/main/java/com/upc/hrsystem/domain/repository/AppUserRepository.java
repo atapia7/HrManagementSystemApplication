@@ -1,8 +1,7 @@
 package com.upc.hrsystem.domain.repository;
 
 import com.upc.hrsystem.domain.entity.*;
-import com.upc.hrsystem.infrastructure.DTOs.AppUser.AppUserFilter;
-import jakarta.persistence.Id;
+import com.upc.hrsystem.web.dto.AppUser.AppUserFilter;
 
 import java.util.List;
 import java.util.Optional;

@@ -2,7 +2,7 @@ package com.upc.hrsystem.domain.repository;
 
 import com.upc.hrsystem.domain.entity.ApplicationStatusHistory;
 import com.upc.hrsystem.domain.enums.ApplicationStatus;
-import com.upc.hrsystem.infrastructure.DTOs.ApplicationStatusHistory.ApplicationStatusHistoryFilter;
+import com.upc.hrsystem.web.dto.ApplicationStatusHistory.ApplicationStatusHistoryFilter;
 
 import java.util.List;
 import java.util.Optional;

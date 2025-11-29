@@ -2,7 +2,7 @@ package com.upc.hrsystem.infrastructure.persistence.repository;
 
 import com.upc.hrsystem.domain.entity.AcademicInfo;
 import com.upc.hrsystem.domain.repository.AcademicInfoRepository;
-import com.upc.hrsystem.infrastructure.DTOs.AcademicInfo.AcademicInfoFilter;
+import com.upc.hrsystem.web.dto.AcademicInfo.AcademicInfoFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaAcademicInfoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;

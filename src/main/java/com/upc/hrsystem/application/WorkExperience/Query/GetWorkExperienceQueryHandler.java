@@ -2,7 +2,7 @@ package com.upc.hrsystem.application.WorkExperience.Query;
 
 import com.upc.hrsystem.domain.entity.WorkExperience;
 import com.upc.hrsystem.domain.repository.WorkExperienceRepository;
-import com.upc.hrsystem.infrastructure.DTOs.WorkExperience.WorkExperienceFilter;
+import com.upc.hrsystem.web.dto.WorkExperience.WorkExperienceFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

@@ -2,7 +2,7 @@ package com.upc.hrsystem.infrastructure.persistence.repository;
 
 import com.upc.hrsystem.domain.entity.JobCategory;
 import com.upc.hrsystem.domain.repository.JobCategoryRepository;
-import com.upc.hrsystem.infrastructure.DTOs.JobCategory.JobCategoryFilter;
+import com.upc.hrsystem.web.dto.JobCategory.JobCategoryFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaJobCategoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;

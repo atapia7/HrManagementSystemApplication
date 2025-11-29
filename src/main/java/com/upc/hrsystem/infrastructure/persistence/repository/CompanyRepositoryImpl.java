@@ -2,7 +2,7 @@ package com.upc.hrsystem.infrastructure.persistence.repository;
 
 import com.upc.hrsystem.domain.entity.Company;
 import com.upc.hrsystem.domain.repository.CompanyRepository;
-import com.upc.hrsystem.infrastructure.DTOs.Company.CompanyFilter;
+import com.upc.hrsystem.web.dto.Company.CompanyFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaCompanyRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;

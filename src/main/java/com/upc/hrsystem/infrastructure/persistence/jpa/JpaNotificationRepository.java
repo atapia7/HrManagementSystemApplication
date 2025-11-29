@@ -2,7 +2,7 @@ package com.upc.hrsystem.infrastructure.persistence.jpa;
 
 import com.upc.hrsystem.domain.entity.Notification;
 import com.upc.hrsystem.domain.enums.NotificationType;
-import com.upc.hrsystem.infrastructure.DTOs.Notification.NotificationFilter;
+import com.upc.hrsystem.web.dto.Notification.NotificationFilter;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

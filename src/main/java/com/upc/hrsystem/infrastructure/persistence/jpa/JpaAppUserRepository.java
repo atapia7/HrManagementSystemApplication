@@ -1,7 +1,7 @@
 package com.upc.hrsystem.infrastructure.persistence.jpa;
 
 import com.upc.hrsystem.domain.entity.AppUser;
-import com.upc.hrsystem.infrastructure.DTOs.AppUser.AppUserFilter;
+import com.upc.hrsystem.web.dto.AppUser.AppUserFilter;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

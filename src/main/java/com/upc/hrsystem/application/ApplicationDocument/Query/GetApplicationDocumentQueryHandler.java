@@ -3,7 +3,7 @@ package com.upc.hrsystem.application.ApplicationDocument.Query;
 import com.upc.hrsystem.domain.entity.ApplicationDocument;
 import com.upc.hrsystem.domain.enums.DocumentType;
 import com.upc.hrsystem.domain.repository.ApplicationDocumentRepository;
-import com.upc.hrsystem.infrastructure.DTOs.ApplicationDocument.ApplicationDocumentFilter;
+import com.upc.hrsystem.web.dto.ApplicationDocument.ApplicationDocumentFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

@@ -2,7 +2,7 @@ package com.upc.hrsystem.application.ApplicantSkill.Query;
 
 import com.upc.hrsystem.domain.entity.ApplicantSkill;
 import com.upc.hrsystem.domain.repository.ApplicantSkillRepository;
-import com.upc.hrsystem.infrastructure.DTOs.ApplicantSkill.ApplicantSkillFilter;
+import com.upc.hrsystem.web.dto.ApplicantSkill.ApplicantSkillFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

@@ -2,7 +2,7 @@ package com.upc.hrsystem.application.AppUser.Query;
 
 import com.upc.hrsystem.domain.entity.AppUser;
 import com.upc.hrsystem.domain.repository.AppUserRepository;
-import com.upc.hrsystem.infrastructure.DTOs.AppUser.AppUserFilter;
+import com.upc.hrsystem.web.dto.AppUser.AppUserFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

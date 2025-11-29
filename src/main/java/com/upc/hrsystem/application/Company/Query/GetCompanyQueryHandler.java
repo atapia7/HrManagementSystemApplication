@@ -2,7 +2,7 @@ package com.upc.hrsystem.application.Company.Query;
 
 import com.upc.hrsystem.domain.entity.Company;
 import com.upc.hrsystem.domain.repository.CompanyRepository;
-import com.upc.hrsystem.infrastructure.DTOs.Company.CompanyFilter;
+import com.upc.hrsystem.web.dto.Company.CompanyFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

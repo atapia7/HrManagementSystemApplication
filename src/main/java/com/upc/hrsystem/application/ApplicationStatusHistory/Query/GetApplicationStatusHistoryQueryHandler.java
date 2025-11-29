@@ -3,7 +3,7 @@ package com.upc.hrsystem.application.ApplicationStatusHistory.Query;
 import com.upc.hrsystem.domain.entity.ApplicationStatusHistory;
 import com.upc.hrsystem.domain.enums.ApplicationStatus;
 import com.upc.hrsystem.domain.repository.ApplicationStatusHistoryRepository;
-import com.upc.hrsystem.infrastructure.DTOs.ApplicationStatusHistory.ApplicationStatusHistoryFilter;
+import com.upc.hrsystem.web.dto.ApplicationStatusHistory.ApplicationStatusHistoryFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

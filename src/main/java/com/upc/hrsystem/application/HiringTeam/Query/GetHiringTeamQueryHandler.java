@@ -2,7 +2,7 @@ package com.upc.hrsystem.application.HiringTeam.Query;
 
 import com.upc.hrsystem.domain.entity.HiringTeam;
 import com.upc.hrsystem.domain.repository.HiringTeamRepository;
-import com.upc.hrsystem.infrastructure.DTOs.HiringTeam.HiringTeamFilter;
+import com.upc.hrsystem.web.dto.HiringTeam.HiringTeamFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

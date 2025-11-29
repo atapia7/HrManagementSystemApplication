@@ -3,25 +3,26 @@ package com.upc.hrsystem.application.Auth;
 import com.upc.hrsystem.application.Auth.Command.LoginUserCommand;
 import com.upc.hrsystem.domain.entity.AppUser;
 import com.upc.hrsystem.domain.repository.AppUserRepository;
-import com.upc.hrsystem.infrastructure.DTOs.Auth.AuthenticationResponse;
+import com.upc.hrsystem.web.dto.Auth.AuthenticationResponse;
 import com.upc.hrsystem.infrastructure.config.security.JwtTokenProvider;
+import io.github.jkratz55.mediator.core.RequestHandler;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 
 @Service
 @RequiredArgsConstructor
-public class LoginUserCommandHandler {
+public class LoginUserCommandHandler implements RequestHandler<LoginUserCommand, AuthenticationResponse> {
     private final AuthenticationManager authenticationManager;
     private final AppUserRepository appUserRepository;
     private final JwtTokenProvider jwtTokenProvider;
 
+    @Override
     public AuthenticationResponse handle(LoginUserCommand cmd) {
         // Autenticar usuario
         Authentication authentication = authenticationManager.authenticate(

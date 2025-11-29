@@ -3,7 +3,7 @@ package com.upc.hrsystem.infrastructure.persistence.repository;
 import com.upc.hrsystem.domain.entity.ApplicantSkill;
 import com.upc.hrsystem.domain.enums.ProficiencyLevel;
 import com.upc.hrsystem.domain.repository.ApplicantSkillRepository;
-import com.upc.hrsystem.infrastructure.DTOs.ApplicantSkill.ApplicantSkillFilter;
+import com.upc.hrsystem.web.dto.ApplicantSkill.ApplicantSkillFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaApplicantSkillRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;

@@ -3,7 +3,7 @@ package com.upc.hrsystem.application.Notification.Query;
 import com.upc.hrsystem.domain.entity.Notification;
 import com.upc.hrsystem.domain.enums.NotificationType;
 import com.upc.hrsystem.domain.repository.NotificationRepository;
-import com.upc.hrsystem.infrastructure.DTOs.Notification.NotificationFilter;
+import com.upc.hrsystem.web.dto.Notification.NotificationFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
