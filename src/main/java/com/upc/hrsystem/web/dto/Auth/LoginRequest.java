@@ -2,21 +2,14 @@ package com.upc.hrsystem.web.dto.Auth;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
-public class LoginRequest {
+public record LoginRequest(
 
-    @NotBlank(message = "username is required")
-    @Email(message ="username no valido")
-    private String username;
+        @NotBlank(message = "username is required")
+        @Email(message = "username no valido")
+        String username,
 
-    @NotBlank(message = "Password is required")
-    private String password;
-}
+        @NotBlank(message = "Password is required")
+        String password
+
+) {}
