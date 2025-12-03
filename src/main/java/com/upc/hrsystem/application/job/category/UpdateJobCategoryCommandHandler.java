@@ -17,7 +17,7 @@ public class UpdateJobCategoryCommandHandler {
         JobCategory category = repository.findById(cmd.getCategoryId())
                 .orElseThrow(() -> new IllegalArgumentException("Category not found with id: " + cmd.getCategoryId()));
 
-        if (cmd.getName() != null) {
+        if (cmd.getName() != null && !cmd.getName().equals(category.getName())) {
           boolean exist=  repository.existsByName(cmd.getName());
                 if (exist) {
                             throw new IllegalArgumentException("Category with name '" + cmd.getName() + "' already exists");

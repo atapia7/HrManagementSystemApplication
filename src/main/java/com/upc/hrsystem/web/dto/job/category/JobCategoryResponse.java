@@ -1,6 +1,7 @@
 package com.upc.hrsystem.web.dto.job.category;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.upc.hrsystem.domain.entity.JobCategory;
 import lombok.Builder;
 import lombok.Value;
@@ -13,7 +14,8 @@ public class JobCategoryResponse {
     Long id;
     String name;
     String description;
-    boolean isActive;
+    @JsonProperty("isActive")
+    Boolean isActive;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
     LocalDateTime createdAt;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
