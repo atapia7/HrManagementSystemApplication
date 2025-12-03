@@ -25,9 +25,10 @@ public class GetJobCategoryQueryHandler {
     @Transactional(readOnly = true)
     public List<JobCategory> findAll(JobCategoryFilter filter) {
 
-        if(filter.getName().equals("string")){
+        if(filter.getName() == null){
             filter.setName("");
         }
+
         return repository.findAll(filter);
     }
 

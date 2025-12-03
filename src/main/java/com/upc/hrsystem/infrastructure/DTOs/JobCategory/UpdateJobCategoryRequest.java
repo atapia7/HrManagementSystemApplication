@@ -17,5 +17,5 @@ public class UpdateJobCategoryRequest {
     @Size(max = 1000, message = "Description must not exceed 1000 characters")
     private String description;
 
-    private Boolean isActive;
+    private Boolean active;
 }

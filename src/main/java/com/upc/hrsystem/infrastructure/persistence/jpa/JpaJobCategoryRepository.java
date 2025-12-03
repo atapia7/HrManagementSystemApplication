@@ -13,8 +13,8 @@ public interface JpaJobCategoryRepository extends JpaRepository<JobCategory, Lon
 
     @Query("SELECT l FROM JobCategory l WHERE " +
             "(:#{#filter.name} IS NULL OR LOWER(l.name) LIKE LOWER(CONCAT('%', :#{#filter.name}, '%'))) AND " +
-            "(:#{#filter.isactive} IS NULL OR l.isActive = :#{#filter.isactive})")
+            "(:#{#filter.active} IS NULL OR l.active = :#{#filter.active})")
     List<JobCategory> findAll(@Param("filter") JobCategoryFilter filter);
 
-    boolean findByisActive(boolean isActive) ;
+    boolean findByActive(boolean isActive) ;
 }

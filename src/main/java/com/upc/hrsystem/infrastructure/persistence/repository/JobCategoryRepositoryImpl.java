@@ -41,7 +41,7 @@ public class JobCategoryRepositoryImpl  implements JobCategoryRepository {
     }
 
     @Override
-    public boolean findByisActive(boolean isActive) {
-        return jpaRepository.findByisActive(isActive);
+    public boolean findByActive(boolean active) {
+        return jpaRepository.findByActive(active);
     }
 }

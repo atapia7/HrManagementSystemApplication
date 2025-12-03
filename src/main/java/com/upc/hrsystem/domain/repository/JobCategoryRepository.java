@@ -13,5 +13,5 @@ public interface JobCategoryRepository {
     List<JobCategory> findAll(JobCategoryFilter filter);
     void deleteById(Long id);
     boolean existsByName(String name);
-    boolean findByisActive(boolean isActive);
+    boolean findByActive(boolean active);
 }

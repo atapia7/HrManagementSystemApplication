@@ -18,21 +18,26 @@ public class UpdateJobCategoryCommandHandler {
                 .orElseThrow(() -> new IllegalArgumentException("Category not found with id: " + cmd.getCategoryId()));
 
         if (cmd.getName() != null) {
-          boolean exist=  repository.existsByName(cmd.getName());
-                if (exist) {
-                            throw new IllegalArgumentException("Category with name '" + cmd.getName() + "' already exists");
-                        }
-                    };
-
-        category.setName(cmd.getName());
-        category.setDescription(cmd.getDescription());
-        if (cmd.getIsActive() != null) {
-            if (cmd.getIsActive()) {
-                category.activate();
-            } else {
-                category.deactivate();
+            if (!category.getName().equals(cmd.getName())) {
+                boolean exists = repository.existsByName(cmd.getName());
+                if (exists) {
+                    throw new IllegalArgumentException("Category with name '" + cmd.getName() + "' already exists");
+                }
+                category.setName(cmd.getName());
             }
+            ;
+            if (cmd.getDescription() != null) {
+                category.setDescription(cmd.getDescription());
+            }
+
+            if (cmd.getActive() != null) {
+                if (cmd.getActive()) {
+                    category.activate();
+                } else {
+                    category.desactivate();
+                }
+            }
+            repository.save(category);
         }
-        repository.save(category);
-        }
+    }
 }

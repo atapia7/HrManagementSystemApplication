@@ -11,5 +11,5 @@ public class UpdateJobCategoryCommand {
     Long categoryId;
     String name;
     String description;
-    Boolean isActive;
+    Boolean active;
 }

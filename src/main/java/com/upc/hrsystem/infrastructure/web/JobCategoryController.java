@@ -49,7 +49,7 @@ public class JobCategoryController {
                 .categoryId(id)
                 .name(request.getName())
                 .description(request.getDescription())
-                .isActive(request.getIsActive())
+                .active(request.getActive())
                 .build();
 
         updateHandler.handle(command);

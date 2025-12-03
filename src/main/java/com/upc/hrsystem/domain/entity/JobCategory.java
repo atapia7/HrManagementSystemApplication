@@ -28,7 +28,7 @@ public class JobCategory {
     private String description;
 
     @Column(nullable = false)
-    private boolean isActive;
+    private boolean active;
 
     @Column(nullable = false)
     private LocalDateTime createdAt;
@@ -38,7 +38,7 @@ public class JobCategory {
     private JobCategory(String name, String description) {
         this.name = name;
         this.description = description;
-        this.isActive = true;
+        this.active = true;
         this.createdAt = LocalDateTime.now();
         this.updatedAt = null;
     }
@@ -61,12 +61,12 @@ public class JobCategory {
     }
 
     public void activate() {
-        this.isActive = true;
+        this.active = true;
         this.updatedAt = LocalDateTime.now();
     }
 
-    public void deactivate() {
-        this.isActive = false;
+    public void desactivate() {
+        this.active = false;
         this.updatedAt = LocalDateTime.now();
     }
 }
