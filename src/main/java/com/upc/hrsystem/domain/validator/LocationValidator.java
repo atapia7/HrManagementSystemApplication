@@ -1,10 +1,10 @@
 package com.upc.hrsystem.domain.validator;
 
+import com.upc.hrsystem.domain.exception.ValidationException;
 import com.upc.hrsystem.domain.repository.LocationRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-@Service
 @RequiredArgsConstructor
 public class LocationValidator {
 
@@ -14,7 +14,7 @@ public class LocationValidator {
         // Si el código postal no es nulo y no está vacío, validamos
         if (postalCode != null && !postalCode.trim().isEmpty()) {
             if (repository.existsByPostalCode(postalCode)) {
-                throw new IllegalArgumentException("Postal code already exists: " + postalCode);
+                throw new ValidationException("Postal code already exists: " + postalCode);
             }
         }
     }
@@ -25,7 +25,7 @@ public class LocationValidator {
         }
 
         if (repository.existsByCityAndCountryAndAddress(city, country, address)) {
-            throw new IllegalArgumentException("This exact address is already registered.");
+            throw new ValidationException("This exact address is already registered.");
         }
     }
 

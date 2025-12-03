@@ -4,7 +4,6 @@ import com.upc.hrsystem.domain.repository.JobCategoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-@Service
 @RequiredArgsConstructor
 public class JobCategoryValidator {
 

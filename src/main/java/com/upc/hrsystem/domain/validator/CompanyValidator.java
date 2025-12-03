@@ -4,7 +4,6 @@ import com.upc.hrsystem.domain.repository.CompanyRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-@Service
 @RequiredArgsConstructor
 public class CompanyValidator {
     private final CompanyRepository repository;
