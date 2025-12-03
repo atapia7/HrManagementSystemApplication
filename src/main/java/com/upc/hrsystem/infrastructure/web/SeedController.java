@@ -35,7 +35,7 @@ public class SeedController {
     private final WorkExperienceRepository workExperienceRepository;
     private final ApplicantSkillRepository applicantSkillRepository;
     private final ApplicationStatusHistoryRepository applicationStatusHistoryRepository;
-    
+
     @Autowired
     private PasswordEncoder passwordEncoder;
 
@@ -72,7 +72,7 @@ public class SeedController {
                     25,
                     "/logos/tech_solutions.png"
             );
-            
+
             Company company2 = Company.create(
                     "Financial Corp",
                     "Servicios financieros innovadores",
@@ -85,7 +85,7 @@ public class SeedController {
                     10,
                     "/logos/financial_corp.png"
             );
-            
+
             Company company3 = Company.create(
                     "Health Plus",
                     "Soluciones de salud digital",
@@ -110,7 +110,7 @@ public class SeedController {
                     Gender.MALE,
                     LocalDate.of(1990, 5, 15),
                     "12345678",
-                    "juan.perez",
+                    "juan.perez@email.com",
                     "password123",
                     "juan.perez@email.com",
                     "987654001",
@@ -124,7 +124,7 @@ public class SeedController {
                     Gender.FEMALE,
                     LocalDate.of(1992, 8, 20),
                     "87654321",
-                    "maria.garcia",
+                    "maria.garcia@email.com",
                     "password123",
                     "maria.garcia@email.com",
                     "987654002",
@@ -138,7 +138,7 @@ public class SeedController {
                     Gender.MALE,
                     LocalDate.of(1988, 3, 10),
                     "11223344",
-                    "carlos.lopez",
+                    "carlos.lopez@email.com",
                     "password123",
                     "carlos.lopez@email.com",
                     "987654003",
@@ -152,7 +152,7 @@ public class SeedController {
                     Gender.FEMALE,
                     LocalDate.of(1995, 11, 25),
                     "55667788",
-                    "ana.martinez",
+                    "ana.martinez@email.com",
                     "password123",
                     "ana.martinez@email.com",
                     "987654004",
@@ -247,7 +247,7 @@ public class SeedController {
                     location1,
                     EmploymentType.FULL_TIME,
                     ExperienceLevel.SENIOR,
-                   EducationLevel.BACHELOR,
+                    EducationLevel.BACHELOR,
                     new BigDecimal("4000"),
                     new BigDecimal("6000"),
                     SalaryPeriod.ANNUALLY,
@@ -463,7 +463,7 @@ public class SeedController {
             Skill skill3 = Skill.create("Python", "Lenguaje de programación versátil", SkillCategory.TECHNICAL, category2);
             Skill skill4 = Skill.create("React", "Biblioteca de JavaScript para interfaces de usuario", SkillCategory.LANGUAGE, category1);
             Skill skill5 = Skill.create("SQL", "Lenguaje de consulta estructurado para bases de datos", SkillCategory.CERTIFICATION, category1);
-            
+
             skillRepository.save(skill1);
             skillRepository.save(skill2);
             skillRepository.save(skill3);
@@ -479,12 +479,12 @@ public class SeedController {
                     IndustryType.INFORMATION_TECHNOLOGY,
                     LocalDate.of(2020, 3, 1),
                     LocalDate.of(2023, 12, 31),
-                    true,
+                    false,
                     "Desarrollo de aplicaciones empresariales con Spring Boot y React",
                     "achievements.com",
                     "- Lideré equipo de 5 desarrolladores\n- Implementé microservicios con Spring Cloud\n- Reduje tiempo de deployment en 40%"
             );
-            
+
             WorkExperience exp2 = WorkExperience.create(
                     user1,
                     "Digital Solutions Corp",
@@ -492,13 +492,13 @@ public class SeedController {
                     EmploymentType.FULL_TIME,
                     IndustryType.INFORMATION_TECHNOLOGY,
                     LocalDate.of(2024, 1, 15),
-                    null,
-                    true,
+                    LocalDate.of(2024, 12, 21),
+                    false,
                     "Desarrollo web full stack con tecnologías modernas",
                     "true",
                     "- Desarrollo de APIs RESTful\n- Implementación de CI/CD pipelines\n- Code reviews y mentoring"
             );
-            
+
             WorkExperience exp3 = WorkExperience.create(
                     user2,
                     "Analytics Hub",
@@ -512,11 +512,11 @@ public class SeedController {
                     "achievements.com",
                     "- Creación de dashboards interactivos\n- Análisis predictivo con ML\n- Automatización de reportes"
             );
-            
+
             workExperienceRepository.save(exp1);
             workExperienceRepository.save(exp2);
             workExperienceRepository.save(exp3);
-            
+
             // Agregar skills a las experiencias laborales
             exp1.addSkill(skill1);
             exp1.addSkill(skill2);
@@ -525,7 +525,7 @@ public class SeedController {
             exp2.addSkill(skill5);
             exp3.addSkill(skill3);
             exp3.addSkill(skill5);
-            
+
             workExperienceRepository.save(exp1);
             workExperienceRepository.save(exp2);
             workExperienceRepository.save(exp3);
@@ -541,7 +541,7 @@ public class SeedController {
                     "5+ años de experiencia en desarrollo empresarial con Java",
                     true
             );
-            
+
             ApplicantSkill appSkill2 = ApplicantSkill.create(
                     user1,
                     skill2,
@@ -552,7 +552,7 @@ public class SeedController {
                     "Experiencia en microservicios y arquitectura cloud-native",
                     true
             );
-            
+
             ApplicantSkill appSkill3 = ApplicantSkill.create(
                     user1,
                     skill4,
@@ -563,7 +563,7 @@ public class SeedController {
                     "Desarrollo de SPAs y componentes reutilizables",
                     false
             );
-            
+
             ApplicantSkill appSkill4 = ApplicantSkill.create(
                     user2,
                     skill3,
@@ -574,7 +574,7 @@ public class SeedController {
                     "Especializado en análisis de datos y machine learning",
                     true
             );
-            
+
             ApplicantSkill appSkill5 = ApplicantSkill.create(
                     user2,
                     skill5,
@@ -585,7 +585,7 @@ public class SeedController {
                     "Experiencia con PostgreSQL, MySQL y optimización de queries",
                     false
             );
-            
+
             applicantSkillRepository.save(appSkill1);
             applicantSkillRepository.save(appSkill2);
             applicantSkillRepository.save(appSkill3);
@@ -602,7 +602,7 @@ public class SeedController {
                     user3,
                     null
             );
-            
+
             ApplicationStatusHistory history2 = ApplicationStatusHistory.createManual(
                     application1,
                     ApplicationStatus.SUBMITTED,
@@ -612,7 +612,7 @@ public class SeedController {
                     user3,
                     null
             );
-            
+
             ApplicationStatusHistory history3 = ApplicationStatusHistory.createManual(
                     application1,
                     ApplicationStatus.INTERVIEW,
@@ -622,7 +622,7 @@ public class SeedController {
                     user3,
                     null
             );
-            
+
             ApplicationStatusHistory history4 = ApplicationStatusHistory.createManual(
                     application2,
                     null,
@@ -632,14 +632,14 @@ public class SeedController {
                     user3,
                     null
             );
-            
+
             ApplicationStatusHistory history5 = ApplicationStatusHistory.createAutomated(
                     application3,
                     null,
                     ApplicationStatus.SUBMITTED,
                     "Aplicación automáticamente registrada desde portal de empleos"
             );
-            
+
             applicationStatusHistoryRepository.save(history1);
             applicationStatusHistoryRepository.save(history2);
             applicationStatusHistoryRepository.save(history3);
