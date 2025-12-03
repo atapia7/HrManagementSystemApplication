@@ -2,7 +2,7 @@ package com.upc.hrsystem.domain.repository;
 
 import com.upc.hrsystem.domain.entity.Application;
 import com.upc.hrsystem.domain.enums.ApplicationStatus;
-import com.upc.hrsystem.web.dto.Application.ApplicationFilter;
+import com.upc.hrsystem.web.dto.application.ApplicationFilter;
 
 import java.util.List;
 import java.util.Optional;

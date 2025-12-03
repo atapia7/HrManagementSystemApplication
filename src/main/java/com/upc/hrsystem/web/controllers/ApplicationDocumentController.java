@@ -1,14 +1,14 @@
 package com.upc.hrsystem.web.controllers;
 
-import com.upc.hrsystem.application.ApplicationDocument.Command.*;
-import com.upc.hrsystem.application.ApplicationDocument.*;
-import com.upc.hrsystem.application.ApplicationDocument.Query.GetApplicationDocumentQueryHandler;
+import com.upc.hrsystem.application.application.document.*;
+import com.upc.hrsystem.application.application.document.Command.*;
+import com.upc.hrsystem.application.application.document.Query.GetApplicationDocumentQueryHandler;
 import com.upc.hrsystem.domain.enums.DocumentType;
-import com.upc.hrsystem.infrastructure.config.ApiResponse;
-import com.upc.hrsystem.web.dto.ApplicationDocument.ApplicationDocumentFilter;
-import com.upc.hrsystem.web.dto.ApplicationDocument.ApplicationDocumentResponse;
-import com.upc.hrsystem.web.dto.ApplicationDocument.CreateApplicationDocumentRequest;
-import com.upc.hrsystem.web.dto.ApplicationDocument.UpdateApplicationDocumentRequest;
+import com.upc.hrsystem.web.response.ApiResponse;
+import com.upc.hrsystem.web.dto.application.document.ApplicationDocumentFilter;
+import com.upc.hrsystem.web.dto.application.document.ApplicationDocumentResponse;
+import com.upc.hrsystem.web.dto.application.document.CreateApplicationDocumentRequest;
+import com.upc.hrsystem.web.dto.application.document.UpdateApplicationDocumentRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

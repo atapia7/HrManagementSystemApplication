@@ -1,16 +1,16 @@
 package com.upc.hrsystem.web.controllers;
 
-import com.upc.hrsystem.application.ApplicationStatusHistory.CreateApplicationStatusHistoryCommandHandler;
-import com.upc.hrsystem.application.ApplicationStatusHistory.DeleteApplicationStatusHistoryCommandHandler;
-import com.upc.hrsystem.application.ApplicationStatusHistory.Command.CreateApplicationStatusHistoryCommand;
-import com.upc.hrsystem.application.ApplicationStatusHistory.Command.DeleteApplicationStatusHistoryCommand;
-import com.upc.hrsystem.application.ApplicationStatusHistory.Query.GetApplicationStatusHistoryQueryHandler;
+import com.upc.hrsystem.application.application.status.history.CreateApplicationStatusHistoryCommandHandler;
+import com.upc.hrsystem.application.application.status.history.DeleteApplicationStatusHistoryCommandHandler;
+import com.upc.hrsystem.application.application.status.history.Command.CreateApplicationStatusHistoryCommand;
+import com.upc.hrsystem.application.application.status.history.Command.DeleteApplicationStatusHistoryCommand;
+import com.upc.hrsystem.application.application.status.history.Query.GetApplicationStatusHistoryQueryHandler;
 import com.upc.hrsystem.domain.entity.ApplicationStatusHistory;
 import com.upc.hrsystem.domain.enums.ApplicationStatus;
-import com.upc.hrsystem.web.dto.ApplicationStatusHistory.ApplicationStatusHistoryFilter;
-import com.upc.hrsystem.web.dto.ApplicationStatusHistory.ApplicationStatusHistoryResponse;
-import com.upc.hrsystem.web.dto.ApplicationStatusHistory.CreateApplicationStatusHistoryRequest;
-import com.upc.hrsystem.infrastructure.config.ApiResponse;
+import com.upc.hrsystem.web.dto.application.status.history.ApplicationStatusHistoryFilter;
+import com.upc.hrsystem.web.dto.application.status.history.ApplicationStatusHistoryResponse;
+import com.upc.hrsystem.web.dto.application.status.history.CreateApplicationStatusHistoryRequest;
+import com.upc.hrsystem.web.response.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;

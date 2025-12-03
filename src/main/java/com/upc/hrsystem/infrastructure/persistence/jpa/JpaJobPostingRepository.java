@@ -3,7 +3,7 @@ package com.upc.hrsystem.infrastructure.persistence.jpa;
 import com.upc.hrsystem.domain.entity.JobPosting;
 import com.upc.hrsystem.domain.enums.JobPostingStatus;
 import com.upc.hrsystem.domain.enums.JobType;
-import com.upc.hrsystem.web.dto.JobPosting.JobPostingFilter;
+import com.upc.hrsystem.web.dto.job.posting.JobPostingFilter;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

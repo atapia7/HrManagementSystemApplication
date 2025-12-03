@@ -2,7 +2,7 @@ package com.upc.hrsystem.domain.repository;
 
 import com.upc.hrsystem.domain.entity.ApplicationDocument;
 import com.upc.hrsystem.domain.enums.DocumentType;
-import com.upc.hrsystem.web.dto.ApplicationDocument.ApplicationDocumentFilter;
+import com.upc.hrsystem.web.dto.application.document.ApplicationDocumentFilter;
 
 import java.util.List;
 import java.util.Optional;

@@ -2,7 +2,7 @@ package com.upc.hrsystem.domain.repository;
 
 import com.upc.hrsystem.domain.entity.ApplicantSkill;
 import com.upc.hrsystem.domain.enums.ProficiencyLevel;
-import com.upc.hrsystem.web.dto.ApplicantSkill.ApplicantSkillFilter;
+import com.upc.hrsystem.web.dto.applicant.skill.ApplicantSkillFilter;
 
 import java.util.List;
 import java.util.Optional;

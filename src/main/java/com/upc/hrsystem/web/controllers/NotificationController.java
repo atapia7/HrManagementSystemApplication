@@ -1,15 +1,15 @@
 package com.upc.hrsystem.web.controllers;
 
-import com.upc.hrsystem.application.Notification.*;
-import com.upc.hrsystem.application.Notification.Command.*;
-import com.upc.hrsystem.application.Notification.Query.GetNotificationQueryHandler;
+import com.upc.hrsystem.application.notification.*;
+import com.upc.hrsystem.application.notification.Command.*;
+import com.upc.hrsystem.application.notification.Query.GetNotificationQueryHandler;
 import com.upc.hrsystem.domain.entity.Notification;
 import com.upc.hrsystem.domain.enums.NotificationType;
-import com.upc.hrsystem.infrastructure.config.ApiResponse;
-import com.upc.hrsystem.web.dto.Notification.CreateNotificationRequest;
-import com.upc.hrsystem.web.dto.Notification.NotificationFilter;
-import com.upc.hrsystem.web.dto.Notification.NotificationResponse;
-import com.upc.hrsystem.web.dto.Notification.UpdateNotificationRequest;
+import com.upc.hrsystem.web.response.ApiResponse;
+import com.upc.hrsystem.web.dto.notification.CreateNotificationRequest;
+import com.upc.hrsystem.web.dto.notification.NotificationFilter;
+import com.upc.hrsystem.web.dto.notification.NotificationResponse;
+import com.upc.hrsystem.web.dto.notification.UpdateNotificationRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;

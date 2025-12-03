@@ -1,7 +1,7 @@
 package com.upc.hrsystem.infrastructure.persistence.jpa;
 
 import com.upc.hrsystem.domain.entity.JobCategory;
-import com.upc.hrsystem.web.dto.JobCategory.JobCategoryFilter;
+import com.upc.hrsystem.web.dto.job.category.JobCategoryFilter;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

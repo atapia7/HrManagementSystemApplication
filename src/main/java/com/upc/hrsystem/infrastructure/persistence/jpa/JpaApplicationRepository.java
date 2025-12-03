@@ -2,7 +2,7 @@ package com.upc.hrsystem.infrastructure.persistence.jpa;
 
 import com.upc.hrsystem.domain.entity.Application;
 import com.upc.hrsystem.domain.enums.ApplicationStatus;
-import com.upc.hrsystem.web.dto.Application.ApplicationFilter;
+import com.upc.hrsystem.web.dto.application.ApplicationFilter;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

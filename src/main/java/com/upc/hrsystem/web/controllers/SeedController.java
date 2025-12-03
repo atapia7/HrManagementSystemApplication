@@ -3,7 +3,7 @@ package com.upc.hrsystem.web.controllers;
 import com.upc.hrsystem.domain.entity.*;
 import com.upc.hrsystem.domain.enums.*;
 import com.upc.hrsystem.domain.repository.*;
-import com.upc.hrsystem.infrastructure.config.ApiResponse;
+import com.upc.hrsystem.web.response.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;

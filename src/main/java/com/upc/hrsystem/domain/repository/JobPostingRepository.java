@@ -3,7 +3,7 @@ package com.upc.hrsystem.domain.repository;
 import com.upc.hrsystem.domain.entity.JobPosting;
 import com.upc.hrsystem.domain.enums.JobPostingStatus;
 import com.upc.hrsystem.domain.enums.JobType;
-import com.upc.hrsystem.web.dto.JobPosting.JobPostingFilter;
+import com.upc.hrsystem.web.dto.job.posting.JobPostingFilter;
 
 import java.util.List;
 import java.util.Optional;

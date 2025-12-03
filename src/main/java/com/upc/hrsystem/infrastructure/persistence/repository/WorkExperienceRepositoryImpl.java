@@ -2,7 +2,7 @@ package com.upc.hrsystem.infrastructure.persistence.repository;
 
 import com.upc.hrsystem.domain.entity.WorkExperience;
 import com.upc.hrsystem.domain.repository.WorkExperienceRepository;
-import com.upc.hrsystem.web.dto.WorkExperience.WorkExperienceFilter;
+import com.upc.hrsystem.web.dto.work.experience.WorkExperienceFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaWorkExperienceRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;

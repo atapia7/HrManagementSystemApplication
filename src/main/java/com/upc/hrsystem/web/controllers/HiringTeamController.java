@@ -1,14 +1,14 @@
 package com.upc.hrsystem.web.controllers;
 
-import com.upc.hrsystem.application.HiringTeam.AddMemberCommandHandler;
-import com.upc.hrsystem.application.HiringTeam.Command.*;
-import com.upc.hrsystem.application.HiringTeam.CreateHiringTeamCommandHandler;
-import com.upc.hrsystem.application.HiringTeam.DeleteHiringTeamCommandHandler;
-import com.upc.hrsystem.application.HiringTeam.Query.GetHiringTeamQueryHandler;
-import com.upc.hrsystem.application.HiringTeam.RemoveMemberCommandHandler;
-import com.upc.hrsystem.application.HiringTeam.UpdateHiringTeamCommandHandler;
-import com.upc.hrsystem.infrastructure.config.ApiResponse;
-import com.upc.hrsystem.web.dto.HiringTeam.*;
+import com.upc.hrsystem.application.hiring.team.AddMemberCommandHandler;
+import com.upc.hrsystem.application.hiring.team.Command.*;
+import com.upc.hrsystem.application.hiring.team.CreateHiringTeamCommandHandler;
+import com.upc.hrsystem.application.hiring.team.DeleteHiringTeamCommandHandler;
+import com.upc.hrsystem.application.hiring.team.Query.GetHiringTeamQueryHandler;
+import com.upc.hrsystem.application.hiring.team.RemoveMemberCommandHandler;
+import com.upc.hrsystem.application.hiring.team.UpdateHiringTeamCommandHandler;
+import com.upc.hrsystem.web.response.ApiResponse;
+import com.upc.hrsystem.web.dto.hiring.team.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

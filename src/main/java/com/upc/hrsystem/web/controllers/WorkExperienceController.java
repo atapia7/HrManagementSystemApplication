@@ -1,10 +1,10 @@
 package com.upc.hrsystem.web.controllers;
 
-import com.upc.hrsystem.application.WorkExperience.*;
-import com.upc.hrsystem.application.WorkExperience.Command.*;
-import com.upc.hrsystem.application.WorkExperience.Query.GetWorkExperienceQueryHandler;
-import com.upc.hrsystem.infrastructure.config.ApiResponse;
-import com.upc.hrsystem.web.dto.WorkExperience.*;
+import com.upc.hrsystem.application.work.experience.*;
+import com.upc.hrsystem.application.work.experience.Command.*;
+import com.upc.hrsystem.application.work.experience.Query.GetWorkExperienceQueryHandler;
+import com.upc.hrsystem.web.response.ApiResponse;
+import com.upc.hrsystem.web.dto.work.experience.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

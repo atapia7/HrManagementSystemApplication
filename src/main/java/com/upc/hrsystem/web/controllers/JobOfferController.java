@@ -1,11 +1,11 @@
 package com.upc.hrsystem.web.controllers;
 
-import com.upc.hrsystem.application.JobOffer.*;
-import com.upc.hrsystem.application.JobOffer.Command.*;
-import com.upc.hrsystem.application.JobOffer.Query.GetJobOfferQueryHandler;
+import com.upc.hrsystem.application.job.offer.*;
+import com.upc.hrsystem.application.job.offer.Command.*;
+import com.upc.hrsystem.application.job.offer.Query.GetJobOfferQueryHandler;
 import com.upc.hrsystem.domain.enums.OfferStatus;
-import com.upc.hrsystem.infrastructure.config.ApiResponse;
-import com.upc.hrsystem.web.dto.JobOffer.*;
+import com.upc.hrsystem.web.response.ApiResponse;
+import com.upc.hrsystem.web.dto.job.offer.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

@@ -3,7 +3,7 @@ package com.upc.hrsystem.infrastructure.persistence.repository;
 import com.upc.hrsystem.domain.entity.Notification;
 import com.upc.hrsystem.domain.enums.NotificationType;
 import com.upc.hrsystem.domain.repository.NotificationRepository;
-import com.upc.hrsystem.web.dto.Notification.NotificationFilter;
+import com.upc.hrsystem.web.dto.notification.NotificationFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaNotificationRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;

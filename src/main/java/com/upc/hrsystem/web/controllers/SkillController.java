@@ -1,14 +1,14 @@
 package com.upc.hrsystem.web.controllers;
 
-import com.upc.hrsystem.application.Skill.*;
-import com.upc.hrsystem.application.Skill.Command.*;
-import com.upc.hrsystem.application.Skill.Query.GetSkillQueryHandler;
+import com.upc.hrsystem.application.skill.*;
+import com.upc.hrsystem.application.skill.Command.*;
+import com.upc.hrsystem.application.skill.Query.GetSkillQueryHandler;
 import com.upc.hrsystem.domain.enums.SkillCategory;
-import com.upc.hrsystem.infrastructure.config.ApiResponse;
-import com.upc.hrsystem.web.dto.Skill.CreateSkillRequest;
-import com.upc.hrsystem.web.dto.Skill.SkillFilter;
-import com.upc.hrsystem.web.dto.Skill.SkillResponse;
-import com.upc.hrsystem.web.dto.Skill.UpdateSkillRequest;
+import com.upc.hrsystem.web.response.ApiResponse;
+import com.upc.hrsystem.web.dto.skill.CreateSkillRequest;
+import com.upc.hrsystem.web.dto.skill.SkillFilter;
+import com.upc.hrsystem.web.dto.skill.SkillResponse;
+import com.upc.hrsystem.web.dto.skill.UpdateSkillRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

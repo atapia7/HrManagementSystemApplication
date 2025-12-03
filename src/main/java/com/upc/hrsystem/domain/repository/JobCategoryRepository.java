@@ -1,7 +1,7 @@
 package com.upc.hrsystem.domain.repository;
 
 import com.upc.hrsystem.domain.entity.JobCategory;
-import com.upc.hrsystem.web.dto.JobCategory.JobCategoryFilter;
+import com.upc.hrsystem.web.dto.job.category.JobCategoryFilter;
 
 import java.util.*;
 

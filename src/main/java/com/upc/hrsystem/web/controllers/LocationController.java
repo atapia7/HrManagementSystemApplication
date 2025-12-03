@@ -1,16 +1,16 @@
 package com.upc.hrsystem.web.controllers;
 
-import com.upc.hrsystem.application.Location.Command.CreateLocationCommand;
-import com.upc.hrsystem.application.Location.Command.DeleteLocationCommand;
-import com.upc.hrsystem.application.Location.Command.UpdateLocationCommand;
-import com.upc.hrsystem.application.Location.CreateLocationCommandHandler;
-import com.upc.hrsystem.application.Location.DeleteLocationCommandHandler;
-import com.upc.hrsystem.application.Location.Query.GetLocationQueryHandler;
-import com.upc.hrsystem.application.Location.UpdateLocationCommandHandler;
-import com.upc.hrsystem.web.dto.Location.LocationResponse;
-import com.upc.hrsystem.web.dto.Location.CreateLocationRequest;
-import com.upc.hrsystem.web.dto.Location.UpdateLocationRequest;
-import com.upc.hrsystem.infrastructure.config.ApiResponse;
+import com.upc.hrsystem.application.location.Command.CreateLocationCommand;
+import com.upc.hrsystem.application.location.Command.DeleteLocationCommand;
+import com.upc.hrsystem.application.location.Command.UpdateLocationCommand;
+import com.upc.hrsystem.application.location.CreateLocationCommandHandler;
+import com.upc.hrsystem.application.location.DeleteLocationCommandHandler;
+import com.upc.hrsystem.application.location.Query.GetLocationQueryHandler;
+import com.upc.hrsystem.application.location.UpdateLocationCommandHandler;
+import com.upc.hrsystem.web.dto.location.LocationResponse;
+import com.upc.hrsystem.web.dto.location.CreateLocationRequest;
+import com.upc.hrsystem.web.dto.location.UpdateLocationRequest;
+import com.upc.hrsystem.web.response.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

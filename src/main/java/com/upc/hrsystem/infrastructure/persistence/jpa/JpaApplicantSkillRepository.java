@@ -2,7 +2,7 @@ package com.upc.hrsystem.infrastructure.persistence.jpa;
 
 import com.upc.hrsystem.domain.entity.ApplicantSkill;
 import com.upc.hrsystem.domain.enums.ProficiencyLevel;
-import com.upc.hrsystem.web.dto.ApplicantSkill.ApplicantSkillFilter;
+import com.upc.hrsystem.web.dto.applicant.skill.ApplicantSkillFilter;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

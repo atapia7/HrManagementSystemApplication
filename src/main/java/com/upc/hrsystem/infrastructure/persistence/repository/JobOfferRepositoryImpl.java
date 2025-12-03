@@ -3,7 +3,7 @@ package com.upc.hrsystem.infrastructure.persistence.repository;
 import com.upc.hrsystem.domain.entity.JobOffer;
 import com.upc.hrsystem.domain.enums.OfferStatus;
 import com.upc.hrsystem.domain.repository.JobOfferRepository;
-import com.upc.hrsystem.web.dto.JobOffer.JobOfferFilter;
+import com.upc.hrsystem.web.dto.job.offer.JobOfferFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaJobOfferRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;

@@ -1,7 +1,7 @@
 package com.upc.hrsystem.domain.repository;
 
 import com.upc.hrsystem.domain.entity.*;
-import com.upc.hrsystem.web.dto.AppUser.AppUserFilter;
+import com.upc.hrsystem.web.dto.app.user.AppUserFilter;
 
 import java.util.List;
 import java.util.Optional;
