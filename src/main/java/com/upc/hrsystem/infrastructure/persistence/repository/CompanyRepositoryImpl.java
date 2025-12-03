@@ -47,8 +47,8 @@ public class CompanyRepositoryImpl implements CompanyRepository {
     }
 
     @Override
-    public List<Company> findByisActive(Boolean isActive) {
-        return jpaRepository.findByIsActive(isActive);
+    public List<Company> findByActive(Boolean active) {
+        return jpaRepository.findByActive(active);
     }
 
 }

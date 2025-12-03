@@ -26,8 +26,8 @@ public class GetHiringTeamQueryHandler {
     }
 
     @Transactional(readOnly = true)
-    public List<HiringTeam> findByIsActive(boolean isActive) {
-        return repository.findByIsActive(isActive);
+    public List<HiringTeam> findByActive(boolean active) {
+        return repository.findByActive(active);
     }
 
     @Transactional(readOnly = true)

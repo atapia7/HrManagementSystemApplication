@@ -13,6 +13,6 @@ public interface CompanyRepository {
     void deleteById(Long id);
     Optional<Company> findByName(String name);
     boolean existsByName(String name);
-    List<Company> findByisActive(Boolean isActive);
+    List<Company> findByActive(Boolean active);
 }
 

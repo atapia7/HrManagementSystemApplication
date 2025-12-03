@@ -20,7 +20,7 @@ public class HiringTeamResponse {
     Long teamLeadId;
     String teamLeadName;
     Set<MemberInfo> members;
-    boolean isActive;
+    boolean active;
     Integer maxMembers;
     String contactEmail;
     Integer activeJobPostingsCount;
@@ -58,7 +58,7 @@ public class HiringTeamResponse {
                         .email(member.getEmail())
                         .build())
                     .collect(Collectors.toSet()))
-                .isActive(team.isActive())
+                .active(team.isActive())
                 .maxMembers(team.getMaxMembers())
                 .contactEmail(team.getContactEmail())
                 .activeJobPostingsCount(team.getActiveJobPostingsCount())

@@ -41,5 +41,5 @@ public class UpdateCompanyRequest {
     @Size(max = 500, message = "Logo path must not exceed 500 characters")
     private String logoPath;
 
-    private Boolean isActive;
+    private Boolean active;
 }

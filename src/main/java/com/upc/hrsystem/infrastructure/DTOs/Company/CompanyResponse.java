@@ -22,7 +22,7 @@ public class CompanyResponse {
     Integer numberOfEmployees;
     Integer foundedYear;
     String logoPath;
-    boolean isActive;
+    boolean active;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
     LocalDateTime createdAt;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
@@ -41,7 +41,7 @@ public class CompanyResponse {
                 .numberOfEmployees(company.getNumberOfEmployees())
                 .foundedYear(company.getFoundedYear())
                 .logoPath(company.getLogoPath())
-                .isActive(company.isActive())
+                .active(company.isActive())
                 .createdAt(company.getCreatedAt())
                 .updatedAt(company.getUpdatedAt())
                 .build();

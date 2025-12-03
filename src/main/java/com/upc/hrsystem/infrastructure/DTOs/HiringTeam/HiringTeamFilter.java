@@ -13,5 +13,5 @@ public class HiringTeamFilter {
     String name;
     Long companyId;
     Long teamLeadId;
-    Boolean isActive;
+    Boolean active;
 }

@@ -11,7 +11,7 @@ import java.util.List;
 @Entity
 @Table(name = "companies", indexes = {
     @Index(name = "idx_company_name", columnList = "name"),
-    @Index(name = "idx_company_active", columnList = "isActive")
+    @Index(name = "idx_company_active", columnList = "active")
 })
 @Getter
 @Setter
@@ -52,7 +52,7 @@ public class Company {
     private Integer foundedYear;
 
     @Column(nullable = false)
-    private boolean isActive;
+    private boolean active;
 
     @Column(length = 500)
     private String logoPath;
@@ -78,7 +78,7 @@ public class Company {
         this.industryType = industryType;
         this.numberOfEmployees = numberOfEmployees;
         this.foundedYear = foundedYear;
-        this.isActive = true;
+        this.active = true;
         this.logoPath = logoPath;
         this.createdAt = LocalDateTime.now();
         this.updatedAt = null;
@@ -132,12 +132,12 @@ public class Company {
     }
 
     public void activate() {
-        this.isActive = true;
+        this.active = true;
         this.updatedAt = LocalDateTime.now();
     }
 
     public void deactivate() {
-        this.isActive = false;
+        this.active = false;
         this.updatedAt = LocalDateTime.now();
     }
 

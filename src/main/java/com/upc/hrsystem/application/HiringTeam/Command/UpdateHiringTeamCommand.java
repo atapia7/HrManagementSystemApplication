@@ -14,5 +14,5 @@ public class UpdateHiringTeamCommand {
     Integer maxMembers;
     String contactEmail;
     Long teamLeadId;
-    Boolean isActive;
+    Boolean active;
 }

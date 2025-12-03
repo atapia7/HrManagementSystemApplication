@@ -15,11 +15,11 @@ import java.util.Optional;
 public interface JpaCompanyRepository extends JpaRepository<Company, Long> {
     Optional<Company> findByName(String name);
     boolean existsByName(String name);
-    List<Company> findByIsActive(Boolean isActive);
+    List<Company> findByActive(Boolean active);
 
     @Query("SELECT c FROM Company c WHERE " +
             "(:#{#filter.name} IS NULL OR :#{#filter.name} = '' OR LOWER(c.name) LIKE LOWER(CONCAT('%', :#{#filter.name}, '%'))) AND " +
             "(:#{#filter.industryType} IS NULL OR c.industryType = :#{#filter.industryType}) AND " +
-            "(:#{#filter.isActive} IS NULL OR c.isActive = :#{#filter.isActive})")
+            "(:#{#filter.active} IS NULL OR c.active = :#{#filter.active})")
     List<Company> findAll(@Param("filter") CompanyFilter filter);
 }

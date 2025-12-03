@@ -14,7 +14,7 @@ import java.util.Set;
 @Entity
 @Table(name = "hiring_teams", indexes = {
     @Index(name = "idx_hiring_team_company", columnList = "company_id"),
-    @Index(name = "idx_hiring_team_active", columnList = "is_active")
+    @Index(name = "idx_hiring_team_active", columnList = "active")
 })
 @Getter
 @Setter
@@ -62,8 +62,8 @@ public class HiringTeam {
     /**
      * Indica si el equipo está activo
      */
-    @Column(name = "is_active", nullable = false)
-    private boolean isActive;
+    @Column(nullable = false)
+    private boolean active;
     
     /**
      * Número máximo de miembros permitidos en el equipo
@@ -99,7 +99,7 @@ public class HiringTeam {
         if (teamLead != null) {
             this.members.add(teamLead); // El líder es automáticamente miembro
         }
-        this.isActive = true;
+        this.active = true;
         this.maxMembers = maxMembers;
         this.contactEmail = contactEmail;
         this.activeJobPostingsCount = 0;
@@ -184,12 +184,12 @@ public class HiringTeam {
     }
     
     public void activate() {
-        this.isActive = true;
+        this.active = true;
         this.updatedAt = LocalDateTime.now();
     }
     
     public void deactivate() {
-        this.isActive = false;
+        this.active = false;
         this.updatedAt = LocalDateTime.now();
     }
     

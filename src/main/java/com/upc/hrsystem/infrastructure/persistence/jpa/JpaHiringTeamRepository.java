@@ -23,8 +23,8 @@ public interface JpaHiringTeamRepository extends JpaRepository<HiringTeam, Long>
             "JOIN FETCH ht.company " +
             "LEFT JOIN FETCH ht.teamLead " +
             "LEFT JOIN FETCH ht.members " +
-            "WHERE ht.isActive = :isActive")
-    List<HiringTeam> findByIsActive(@Param("isActive") boolean isActive);
+            "WHERE ht.active = :active")
+    List<HiringTeam> findByActive(@Param("active") boolean active);
 
     @Query("SELECT DISTINCT ht FROM HiringTeam ht " +
             "JOIN FETCH ht.company " +
@@ -47,6 +47,6 @@ public interface JpaHiringTeamRepository extends JpaRepository<HiringTeam, Long>
             "WHERE (:#{#filter.name} IS NULL OR :#{#filter.name} = '' OR LOWER(ht.name) LIKE LOWER(CONCAT('%', :#{#filter.name}, '%'))) AND " +
             "(:#{#filter.companyId} IS NULL OR ht.company.id = :#{#filter.companyId}) AND " +
             "(:#{#filter.teamLeadId} IS NULL OR ht.teamLead.id = :#{#filter.teamLeadId}) AND " +
-            "(:#{#filter.isActive} IS NULL OR ht.isActive = :#{#filter.isActive})")
+            "(:#{#filter.active} IS NULL OR ht.active = :#{#filter.active})")
     List<HiringTeam> findAll(@Param("filter") HiringTeamFilter filter);
 }

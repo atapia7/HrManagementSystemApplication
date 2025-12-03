@@ -13,5 +13,5 @@ import lombok.NoArgsConstructor;
 public class CompanyFilter {
     String name;
     IndustryType industryType;
-    Boolean isActive;
+    Boolean active;
 }

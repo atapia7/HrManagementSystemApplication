@@ -65,7 +65,7 @@ public class CompanyController {
                 .numberOfEmployees(request.getNumberOfEmployees())
                 .foundedYear(request.getFoundedYear())
                 .logoPath(request.getLogoPath())
-                .isActive(request.getIsActive())
+                .active(request.getActive())
                 .build();
 
         updateHandler.handle(command);

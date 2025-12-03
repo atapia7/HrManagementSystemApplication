@@ -11,7 +11,7 @@ public interface HiringTeamRepository {
     Optional<HiringTeam> findById(Long id);
     Optional<HiringTeam> findByName(String name);
     List<HiringTeam> findAll(HiringTeamFilter filter);
-    List<HiringTeam> findByIsActive(boolean isActive);
+    List<HiringTeam> findByActive(boolean active);
     void deleteById(Long id);
     boolean existsByName(String name);
 }

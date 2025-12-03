@@ -20,5 +20,5 @@ public class UpdateCompanyCommand {
     Integer numberOfEmployees;
     Integer foundedYear;
     String logoPath;
-    Boolean isActive;
+    Boolean active;
 }

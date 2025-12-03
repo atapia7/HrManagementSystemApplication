@@ -28,5 +28,5 @@ public class UpdateHiringTeamRequest {
 
     private Long teamLeadId;
 
-    private Boolean isActive;
+    private Boolean active;
 }

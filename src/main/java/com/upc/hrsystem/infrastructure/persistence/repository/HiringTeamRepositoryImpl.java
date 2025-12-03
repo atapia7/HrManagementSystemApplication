@@ -37,8 +37,8 @@ public class HiringTeamRepositoryImpl implements HiringTeamRepository {
     }
 
     @Override
-    public List<HiringTeam> findByIsActive(boolean isActive) {
-        return jpaRepository.findByIsActive(isActive);
+    public List<HiringTeam> findByActive(boolean active) {
+        return jpaRepository.findByActive(active);
     }
 
     @Override

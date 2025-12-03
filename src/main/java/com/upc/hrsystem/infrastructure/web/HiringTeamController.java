@@ -57,7 +57,7 @@ public class HiringTeamController {
                 .maxMembers(request.getMaxMembers())
                 .contactEmail(request.getContactEmail())
                 .teamLeadId(request.getTeamLeadId())
-                .isActive(request.getIsActive())
+                .active(request.getActive())
                 .build();
 
         updateHandler.handle(command);
@@ -81,9 +81,9 @@ public class HiringTeamController {
                 .orElse(ApiResponse.notFound("Hiring team with name " + name + " not found"));
     }
 
-    @GetMapping("/active/{isActive}")
-    public ResponseEntity<ApiResponse<List<HiringTeamResponse>>> getByActive(@PathVariable boolean isActive) {
-        List<HiringTeamResponse> teams = queryHandler.findByIsActive(isActive)
+    @GetMapping("/active/{active}")
+    public ResponseEntity<ApiResponse<List<HiringTeamResponse>>> getByActive(@PathVariable boolean active) {
+        List<HiringTeamResponse> teams = queryHandler.findByActive(active)
                 .stream()
                 .map(HiringTeamResponse::from)
                 .collect(Collectors.toList());

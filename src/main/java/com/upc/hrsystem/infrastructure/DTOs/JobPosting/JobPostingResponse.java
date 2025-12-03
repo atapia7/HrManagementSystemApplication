@@ -54,7 +54,7 @@ public class JobPostingResponse {
     LocalDateTime publishedAt;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
     LocalDateTime closedAt;
-    Boolean isActive;
+    Boolean active;
     Boolean isExpired;
     Boolean hasApplications;
 
@@ -106,7 +106,7 @@ public class JobPostingResponse {
                 .updatedAt(jobPosting.getUpdatedAt())
                 .publishedAt(jobPosting.getPublishedAt())
                 .closedAt(jobPosting.getClosedAt())
-                .isActive(jobPosting.isActive())
+                .active(jobPosting.isActive())
                 .isExpired(jobPosting.isExpired())
                 .hasApplications(jobPosting.hasApplications())
                 .build();

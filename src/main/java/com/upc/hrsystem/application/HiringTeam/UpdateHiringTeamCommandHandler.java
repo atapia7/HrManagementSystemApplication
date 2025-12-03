@@ -36,8 +36,8 @@ public class UpdateHiringTeamCommandHandler {
         }
 
         // Activar/desactivar equipo
-        if (cmd.getIsActive() != null) {
-            if (cmd.getIsActive()) {
+        if (cmd.getActive() != null) {
+            if (cmd.getActive()) {
                 team.activate();
             } else {
                 team.deactivate();

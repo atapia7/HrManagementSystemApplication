@@ -37,8 +37,8 @@ public class UpdateCompanyCommandHandler {
                 cmd.getLogoPath()
         );
 
-        if (cmd.getIsActive() != null) {
-            if (cmd.getIsActive()) {
+        if (cmd.getActive() != null) {
+            if (cmd.getActive()) {
                 company.activate();
             } else {
                 company.deactivate();
