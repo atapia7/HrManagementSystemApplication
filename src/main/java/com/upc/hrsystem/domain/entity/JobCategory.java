@@ -8,7 +8,6 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "job_categories", indexes = {
     @Index(name = "idx_category_name", columnList = "name"),
-    @Index(name = "idx_category_active", columnList = "isActive")
 })
 @Getter
 @Setter
