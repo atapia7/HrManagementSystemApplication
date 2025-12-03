@@ -15,7 +15,7 @@ public class SkillResponse {
     String name;
     SkillCategory category;
     String description;
-    boolean isActive;
+    boolean active;
     Long relatedJobCategoryId;
     String relatedJobCategoryName;
     Integer candidateCount;
@@ -31,7 +31,7 @@ public class SkillResponse {
                 .name(skill.getName())
                 .category(skill.getCategory())
                 .description(skill.getDescription())
-                .isActive(skill.isActive())
+                .active(skill.isActive())
                 .relatedJobCategoryId(skill.getRelatedJobCategory() != null ? skill.getRelatedJobCategory().getId() : null)
                 .relatedJobCategoryName(skill.getRelatedJobCategory() != null ? skill.getRelatedJobCategory().getName() : null)
                 .candidateCount(skill.getCandidateCount())

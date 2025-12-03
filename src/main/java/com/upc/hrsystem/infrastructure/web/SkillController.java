@@ -81,9 +81,9 @@ public class SkillController {
         return ApiResponse.ok(skills);
     }
 
-    @GetMapping("/active/{isActive}")
-    public ResponseEntity<ApiResponse<List<SkillResponse>>> getByIsActive(@PathVariable boolean isActive) {
-        List<SkillResponse> skills = queryHandler.findByIsActive(isActive)
+    @GetMapping("/active/{active}")
+    public ResponseEntity<ApiResponse<List<SkillResponse>>> getByActive(@PathVariable boolean active) {
+        List<SkillResponse> skills = queryHandler.findByActive(active)
                 .stream()
                 .map(SkillResponse::from)
                 .collect(Collectors.toList());

@@ -13,6 +13,6 @@ import lombok.NoArgsConstructor;
 public class SkillFilter {
     String name;
     SkillCategory category;
-    Boolean isActive;
+    Boolean active;
     Long relatedJobCategoryId;
 }

@@ -68,7 +68,7 @@ public interface JpaApplicantSkillRepository extends JpaRepository<ApplicantSkil
             "LEFT JOIN FETCH aps.applicant " +
             "LEFT JOIN FETCH aps.skill s " +
             "LEFT JOIN FETCH s.relatedJobCategory " +
-            "WHERE s.isActive = true " +
+            "WHERE s.active = true " +
             "ORDER BY aps.isFeatured DESC, aps.proficiencyLevel DESC")
     List<ApplicantSkill> findAllActiveSkills();
     

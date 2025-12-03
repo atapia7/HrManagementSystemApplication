@@ -18,18 +18,18 @@ public interface JpaSkillRepository extends JpaRepository<Skill, Long> {
     
     List<Skill> findByCategory(SkillCategory category);
     
-    List<Skill> findByIsActive(boolean isActive);
+    List<Skill> findByActive(boolean active);
     
     boolean existsByName(String name);
     
-    @Query("SELECT s FROM Skill s WHERE s.isActive = true ORDER BY s.name")
+    @Query("SELECT s FROM Skill s WHERE s.active = true ORDER BY s.name")
     List<Skill> findAllActiveSkills();
 
     @Query("SELECT DISTINCT s FROM Skill s " +
             "LEFT JOIN FETCH s.relatedJobCategory " +
             "WHERE (:#{#filter.name} IS NULL OR LOWER(s.name) LIKE LOWER(CONCAT('%', :#{#filter.name}, '%'))) AND " +
             "(:#{#filter.category} IS NULL OR s.category = :#{#filter.category}) AND " +
-            "(:#{#filter.isActive} IS NULL OR s.isActive = :#{#filter.isActive}) AND " +
+            "(:#{#filter.active} IS NULL OR s.active = :#{#filter.active}) AND " +
             "(:#{#filter.relatedJobCategoryId} IS NULL OR s.relatedJobCategory.id = :#{#filter.relatedJobCategoryId})")
     List<Skill> findAllFiltered(@Param("filter") SkillFilter filter);
 }

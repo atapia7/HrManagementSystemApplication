@@ -13,7 +13,7 @@ public interface SkillRepository {
     Optional<Skill> findByName(String name);
     List<Skill> findAll(SkillFilter filter);
     List<Skill> findByCategory(SkillCategory category);
-    List<Skill> findByIsActive(boolean isActive);
+    List<Skill> findByActive(boolean active);
     void deleteById(Long id);
     boolean existsByName(String name);
 }

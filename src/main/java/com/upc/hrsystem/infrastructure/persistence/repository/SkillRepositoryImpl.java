@@ -43,8 +43,8 @@ public class SkillRepositoryImpl implements SkillRepository {
     }
 
     @Override
-    public List<Skill> findByIsActive(boolean isActive) {
-        return jpaRepository.findByIsActive(isActive);
+    public List<Skill> findByActive(boolean active) {
+        return jpaRepository.findByActive(active);
     }
 
     @Override

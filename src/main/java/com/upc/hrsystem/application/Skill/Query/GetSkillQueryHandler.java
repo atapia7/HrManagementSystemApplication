@@ -32,8 +32,8 @@ public class GetSkillQueryHandler {
     }
 
     @Transactional(readOnly = true)
-    public List<Skill> findByIsActive(boolean isActive) {
-        return repository.findByIsActive(isActive);
+    public List<Skill> findByActive(boolean active) {
+        return repository.findByActive(active);
     }
 
     @Transactional(readOnly = true)

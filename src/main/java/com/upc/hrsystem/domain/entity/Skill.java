@@ -40,7 +40,7 @@ public class Skill {
      * Indica si el skill está activo y disponible para uso
      */
     @Column(nullable = false)
-    private boolean isActive;
+    private boolean active;
     
     /**
      * Categoría de trabajo relacionada (opcional)
@@ -69,7 +69,7 @@ public class Skill {
         this.category = category;
         this.description = description;
         this.relatedJobCategory = relatedJobCategory;
-        this.isActive = true;
+        this.active = true;
         this.candidateCount = 0;
         this.jobPostingCount = 0;
         this.createdAt = LocalDateTime.now();
@@ -102,12 +102,12 @@ public class Skill {
     }
     
     public void activate() {
-        this.isActive = true;
+        this.active = true;
         this.updatedAt = LocalDateTime.now();
     }
     
     public void deactivate() {
-        this.isActive = false;
+        this.active = false;
         this.updatedAt = LocalDateTime.now();
     }
     
