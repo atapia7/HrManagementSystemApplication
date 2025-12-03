@@ -44,7 +44,7 @@ public class UpdateCompanyCommandHandler {
                 company.deactivate();
             }
         }
-        
+            
         repository.save(company);
     }
 }

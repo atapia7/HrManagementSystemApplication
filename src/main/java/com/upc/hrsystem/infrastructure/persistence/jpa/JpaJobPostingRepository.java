@@ -2,7 +2,6 @@ package com.upc.hrsystem.infrastructure.persistence.jpa;
 
 import com.upc.hrsystem.domain.entity.JobPosting;
 import com.upc.hrsystem.domain.enums.JobPostingStatus;
-import com.upc.hrsystem.domain.enums.JobType;
 import com.upc.hrsystem.infrastructure.DTOs.JobPosting.JobPostingFilter;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -73,16 +72,6 @@ public interface JpaJobPostingRepository extends JpaRepository<JobPosting, Long>
             "LEFT JOIN FETCH jp.requiredSkills " +
             "WHERE jp.location.id = :locationId")
     List<JobPosting> findByLocationIdWithRelations(@Param("locationId") Long locationId);
-
-    @Query("SELECT DISTINCT jp FROM JobPosting jp " +
-            "LEFT JOIN FETCH jp.category " +
-            "LEFT JOIN FETCH jp.location " +
-            "LEFT JOIN FETCH jp.recruiter " +
-            "LEFT JOIN FETCH jp.company " +
-            "LEFT JOIN FETCH jp.hiringTeam " +
-            "LEFT JOIN FETCH jp.requiredSkills " +
-            "WHERE jp.employmentType = :employmentType")
-    List<JobPosting> findByJobTypeWithRelations(@Param("employmentType") JobType jobType);
 
     @Query("SELECT DISTINCT jp FROM JobPosting jp " +
             "LEFT JOIN FETCH jp.category " +

@@ -315,8 +315,7 @@ public class JobPosting {
         return this.applicationDeadline != null && 
                LocalDate.now().isAfter(this.applicationDeadline);
     }
-
     public boolean hasApplications() {
-        return !applications.isEmpty();
+        return this.applicationCount != null && this.applicationCount > 0;
     }
 }

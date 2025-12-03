@@ -2,7 +2,6 @@ package com.upc.hrsystem.infrastructure.persistence.repository;
 
 import com.upc.hrsystem.domain.entity.JobPosting;
 import com.upc.hrsystem.domain.enums.JobPostingStatus;
-import com.upc.hrsystem.domain.enums.JobType;
 import com.upc.hrsystem.domain.repository.JobPostingRepository;
 import com.upc.hrsystem.infrastructure.DTOs.JobPosting.JobPostingFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaJobPostingRepository;
@@ -56,10 +55,5 @@ import java.util.Optional;
     @Override
     public List<JobPosting> findByLocationId(Long locationId) {
         return jpaRepository.findByLocationIdWithRelations(locationId);
-    }
-
-    @Override
-    public List<JobPosting> findByJobType(JobType jobType) {
-        return jpaRepository.findByJobTypeWithRelations(jobType);
     }
 }
