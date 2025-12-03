@@ -5,6 +5,7 @@ import com.upc.hrsystem.domain.entity.AcademicInfo;
 import com.upc.hrsystem.domain.entity.AppUser;
 import com.upc.hrsystem.domain.repository.AcademicInfoRepository;
 import com.upc.hrsystem.domain.repository.AppUserRepository;
+import com.upc.hrsystem.domain.validator.AcademicInfoValidator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,16 +16,14 @@ import org.springframework.transaction.annotation.Transactional;
 public class CreateAcademicInfoCommandHandler {
     private final AcademicInfoRepository repository;
     private final AppUserRepository userRepository;
+    private final AcademicInfoValidator validator;
 
     public Long handle(CreateAcademicInfoCommand cmd) {
-        // Buscar el usuario
-        AppUser user = userRepository.findById(cmd.getAppUserId())
-                .orElseThrow(() -> new IllegalArgumentException("User not found with id: " + cmd.getAppUserId()));
-
-        // Validar que no exista información académica duplicada
-        if (repository.existsByAppUserIdAndDegree(cmd.getAppUserId(), cmd.getDegree())) {
-            throw new IllegalArgumentException("Academic info with degree '" + cmd.getDegree() + "' already exists for this user");
-        }
+        // Validar reglas de negocio (ya valida existencia de usuario y unicidad de título)
+        validator.validateUniqueDegreePerInstitution(cmd.getAppUserId(), cmd.getDegree(), cmd.getInstitutionName());
+        
+        // Obtener el usuario (ya validado por el validator)
+        AppUser user = userRepository.findById(cmd.getAppUserId()).get();
 
         AcademicInfo academicInfo = AcademicInfo.create(
                 user,

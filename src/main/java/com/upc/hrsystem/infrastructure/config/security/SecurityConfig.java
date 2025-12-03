@@ -64,7 +64,6 @@ public class SecurityConfig {
                                 .requestMatchers(
                                         "/swagger-ui.html",
                                         "/swagger-ui/**",
-                                        "/v3/api-docs",
                                         "/api/auth/**",
                                         "/api/seed",
                                         "/v3/api-docs/**"
@@ -80,7 +79,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:4200")); // o "*"
+        config.setAllowedOrigins(List.of("*")); // o "*"
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setExposedHeaders(List.of("Authorization"));
