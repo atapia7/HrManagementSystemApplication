@@ -4,9 +4,11 @@ import com.upc.hrsystem.application.Application.Command.UpdateApplicationCommand
 import com.upc.hrsystem.domain.entity.Application;
 import com.upc.hrsystem.domain.entity.AppUser;
 import com.upc.hrsystem.domain.entity.RecruitmentStage;
+import com.upc.hrsystem.domain.enums.ApplicationStatus;
 import com.upc.hrsystem.domain.repository.ApplicationRepository;
 import com.upc.hrsystem.domain.repository.AppUserRepository;
 import com.upc.hrsystem.domain.repository.RecruitmentStageRepository;
+import com.upc.hrsystem.infrastructure.email.ThymeleafEmailService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,10 +20,14 @@ public class UpdateApplicationCommandHandler {
     private final ApplicationRepository repository;
     private final AppUserRepository userRepository;
     private final RecruitmentStageRepository stageRepository;
+    private final ThymeleafEmailService emailService;
 
     public void handle(UpdateApplicationCommand cmd) {
         Application application = repository.findById(cmd.getApplicationId())
                 .orElseThrow(() -> new IllegalArgumentException("Application not found with id: " + cmd.getApplicationId()));
+
+        ApplicationStatus oldStatus = application.getStatus();
+        ApplicationStatus newStatus = cmd.getStatus();
 
         // Actualizar status si se proporciona
         if (cmd.getStatus() != null) {
@@ -52,5 +58,19 @@ public class UpdateApplicationCommandHandler {
 
         application.setUpdatedAt(java.time.LocalDateTime.now());
         repository.save(application);
+
+        // SI CAMBIÓ EL ESTADO -> ENVÍO DE CORREO
+        if (oldStatus != newStatus && newStatus != null) {
+
+           AppUser user = userRepository.findById(application.getAppUser().getId())
+                           .orElseThrow(() -> new IllegalArgumentException("Reviewer not found with id: " + cmd.getReviewedById()));
+
+            emailService.sendStatusEmail(
+                    user.getEmail(),        // email real del postulante
+                    user.getFirstName(),           // nombre del postulante
+                    application.getJobPosting().getTitle(),       // puesto
+                    newStatus.name()                // nombre para elegir template HTML
+            );
+        }
     }
 }

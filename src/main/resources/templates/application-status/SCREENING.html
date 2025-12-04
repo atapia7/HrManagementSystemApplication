@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Tu aplicación está en revisión</title>
+    <!-- include base style -->
+    <style>
+        /* ESTILO BASE */
+        body {font-family: Arial, sans-serif; padding: 20px; color: #333;}
+        .header {border-bottom: 3px solid #10B981; padding-bottom: 10px; margin-bottom: 25px;}
+        .title {font-size: 22px; margin: 0; color: #10B981;}
+        .subtitle {color: #555; margin-top: 4px;}
+        .content p {line-height: 1.6; font-size: 15px;}
+        .footer {margin-top: 30px; border-top: 1px solid #ddd; padding-top: 10px; font-size: 12px; color: #777;}
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1 class="title">HR System</h1>
+    <p class="subtitle">Actualización de tu postulación</p>
+</div>
+
+<div class="content">
+    <p>Hola <b th:text="${name}"></b>,</p>
+
+    <p>
+        Tu postulación para el puesto <b th:text="${job}"></b> está actualmente
+        en la etapa de <b style="color:#10B981">Revisión Inicial (Screening)</b>.
+    </p>
+
+    <p>Nos pondremos en contacto contigo cuando tu perfil avance a la siguiente fase.</p>
+</div>
+
+<div class="footer">
+    © HR System — Gestión inteligente de reclutamiento
+</div>
+</body>
+</html>
