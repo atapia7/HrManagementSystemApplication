@@ -91,7 +91,7 @@ public class GlobalExceptionHandler {
             ForbiddenException ex, WebRequest request) {
         
         logger.warn("Forbidden access: {}", ex.getMessage());
-        return ApiResponse.error(HttpStatus.FORBIDDEN, 
+        return ApiResponse.error(HttpStatus.UNAUTHORIZED,
                 "Access denied", ex.getMessage());
     }
 

@@ -69,28 +69,23 @@ public class SecurityConfig {
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 // 1. Deshabilitar CSRF (común para APIs stateless)
                 .csrf(csrf -> csrf.disable())
-                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 // 2. Definir las reglas de autorización
                 .authorizeHttpRequests(authorize -> authorize
-
-                                // 3. Permite todas las URLs de Swagger sin login
-                                .requestMatchers(
-                                        "/swagger-ui.html",
-                                        "/swagger-ui/**",
-                                        "/v3/api-docs",
-                                        "/api/auth/**",
-                                        "/api/seed",
-                                        "/v3/api-docs/**"
-                                ).permitAll()
-                                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        // 5. (Opcional) Protege cualquier otra ruta que no hayamos permitido
+                        // 3. Permite todas las URLs de Swagger sin login
+                        .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                        .requestMatchers("/api/auth/**", "/api/seed").permitAll()
+                        // 4. Endpoints públicos explícitos (con y sin trailing slash)
+                        .requestMatchers("/api/locations", "/api/locations/**").permitAll()
+                        .requestMatchers("/api/job-categories", "/api/job-categories/**").permitAll()
+                        .requestMatchers("/api/job-postings", "/api/job-postings/**").permitAll()
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        // 5. Protege cualquier otra ruta
                         .anyRequest().authenticated()
-                ).addFilterBefore((Filter) jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+                )
+                .addFilterBefore((Filter) jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
-
-
 
 }

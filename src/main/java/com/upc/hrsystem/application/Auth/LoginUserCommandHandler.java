@@ -33,7 +33,10 @@ public class LoginUserCommandHandler {
         // Obtener usuario
         AppUser user = appUserRepository.findByEmail(cmd.getEmail())
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
-        
+
+        user.setLastLoginAt(LocalDateTime.now());
+        appUserRepository.save(user);
+
         // Generar tokens
         String token = jwtTokenProvider.generateToken(user);
         String refreshToken = jwtTokenProvider.generateRefreshToken(user);

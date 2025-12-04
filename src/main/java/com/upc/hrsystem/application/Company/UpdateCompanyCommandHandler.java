@@ -17,24 +17,29 @@ public class UpdateCompanyCommandHandler {
         Company company = repository.findById(cmd.getCompanyId())
                 .orElseThrow(() -> new IllegalArgumentException("Company not found with id: " + cmd.getCompanyId()));
 
+        String nameToUpdate = company.getName();
+
         if (cmd.getName() != null) {
-            boolean exist = repository.existsByName(cmd.getName());
-            if (exist) {
-                throw new IllegalArgumentException("Company with name '" + cmd.getName() + "' already exists");
+            if (!cmd.getName().equals(company.getName())) {
+                boolean exist = repository.existsByName(cmd.getName());
+                if (exist) {
+                    throw new IllegalArgumentException("Company with name '" + cmd.getName() + "' already exists");
+                }
             }
+            nameToUpdate = cmd.getName();
         }
 
         company.update(
-                cmd.getName(),
-                cmd.getDescription(),
-                cmd.getWebsite(),
-                cmd.getPhoneNumber(),
-                cmd.getEmail(),
-                cmd.getAddress(),
-                cmd.getIndustryType(),
-                cmd.getNumberOfEmployees(),
-                cmd.getFoundedYear(),
-                cmd.getLogoPath()
+                nameToUpdate,
+                cmd.getDescription() != null ? cmd.getDescription() : company.getDescription(),
+                cmd.getWebsite() != null ? cmd.getWebsite() : company.getWebsite(),
+                cmd.getPhoneNumber() != null ? cmd.getPhoneNumber() : company.getPhoneNumber(),
+                cmd.getEmail() != null ? cmd.getEmail() : company.getEmail(),
+                cmd.getAddress() != null ? cmd.getAddress() : company.getAddress(),
+                cmd.getIndustryType() != null ? cmd.getIndustryType() : company.getIndustryType(),
+                cmd.getNumberOfEmployees() != null ? cmd.getNumberOfEmployees() : company.getNumberOfEmployees(),
+                cmd.getFoundedYear() != null ? cmd.getFoundedYear() : company.getFoundedYear(),
+                cmd.getLogoPath() != null ? cmd.getLogoPath() : company.getLogoPath()
         );
 
         if (cmd.getActive() != null) {
