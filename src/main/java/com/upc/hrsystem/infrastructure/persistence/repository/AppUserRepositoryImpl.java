@@ -4,6 +4,8 @@ import com.upc.hrsystem.domain.entity.AppUser;
 import com.upc.hrsystem.domain.repository.AppUserRepository;
 import com.upc.hrsystem.infrastructure.DTOs.AppUser.AppUserFilter;
 import com.upc.hrsystem.infrastructure.persistence.jpa.JpaAppUserRepository;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
@@ -15,9 +17,13 @@ import java.util.Optional;
 public class AppUserRepositoryImpl implements AppUserRepository {
     private final JpaAppUserRepository jpaRepository;
 
+    @PersistenceContext
+    private EntityManager entityManager;
+
     @Override
     public void save(AppUser user) {
-        jpaRepository.save(user);
+        // Usamos saveAndFlush para forzar persistencia inmediata durante debugging
+        jpaRepository.saveAndFlush(user);
     }
 
     @Override
@@ -53,5 +59,19 @@ public class AppUserRepositoryImpl implements AppUserRepository {
     @Override
     public void deleteById(Long id) {
         jpaRepository.deleteById(id);
+    }
+
+    @Override
+    public int updateUsernameById(Long id, String username) {
+        return jpaRepository.updateUsernameById(id, username);
+    }
+
+    @Override
+    public int updateUsernameNative(Long id, String username) {
+        String sql = "UPDATE app_users SET username = ?1 WHERE id = ?2";
+        return entityManager.createNativeQuery(sql)
+                .setParameter(1, username)
+                .setParameter(2, id)
+                .executeUpdate();
     }
 }

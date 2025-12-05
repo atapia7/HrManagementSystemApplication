@@ -8,11 +8,13 @@ import com.upc.hrsystem.domain.enums.ApplicationStatus;
 import com.upc.hrsystem.domain.repository.ApplicationRepository;
 import com.upc.hrsystem.domain.repository.AppUserRepository;
 import com.upc.hrsystem.domain.repository.RecruitmentStageRepository;
-import com.upc.hrsystem.infrastructure.email.ThymeleafEmailService;
+import com.upc.hrsystem.infrastructure.email.AsyncEmailService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+@Slf4j
 @Service
 @Transactional
 @RequiredArgsConstructor
@@ -20,7 +22,7 @@ public class UpdateApplicationCommandHandler {
     private final ApplicationRepository repository;
     private final AppUserRepository userRepository;
     private final RecruitmentStageRepository stageRepository;
-    private final ThymeleafEmailService emailService;
+    private final AsyncEmailService asyncEmailService;
 
     public void handle(UpdateApplicationCommand cmd) {
         Application application = repository.findById(cmd.getApplicationId())
@@ -44,33 +46,30 @@ public class UpdateApplicationCommandHandler {
             application.setMatchingScore(cmd.getMatchingScore());
         }
 
-        // Actualizar stage actual
-        if (cmd.getCurrentStageId() != null) {
+        // Actualizar stage actual solo si tiene valor válido
+        if (cmd.getCurrentStageId() != null && cmd.getCurrentStageId() > 0) {
             RecruitmentStage stage = stageRepository.findById(cmd.getCurrentStageId())
                     .orElseThrow(() -> new IllegalArgumentException("Stage not found with id: " + cmd.getCurrentStageId()));
             application.setCurrentStage(stage);
         }
 
-        // Actualizar notes si se proporcionan y no se actualizó status
-        if (cmd.getNotes() != null && cmd.getStatus() == null) {
+        // SIEMPRE actualizar notes si se proporcionan
+        if (cmd.getNotes() != null) {
             application.setNotes(cmd.getNotes());
         }
 
         application.setUpdatedAt(java.time.LocalDateTime.now());
         repository.save(application);
 
-        // SI CAMBIÓ EL ESTADO -> ENVÍO DE CORREO
+        // SI CAMBIÓ EL ESTADO -> ENVÍO DE CORREO (ASÍNCRONO)
         if (oldStatus != newStatus && newStatus != null) {
-
-           AppUser user = userRepository.findById(application.getAppUser().getId())
-                           .orElseThrow(() -> new IllegalArgumentException("Reviewer not found with id: " + cmd.getReviewedById()));
-
-            emailService.sendStatusEmail(
-                    user.getEmail(),        // email real del postulante
-                    user.getFirstName(),           // nombre del postulante
-                    application.getJobPosting().getTitle(),       // puesto
-                    newStatus.name()                // nombre para elegir template HTML
-            );
+            try {
+                AppUser user = application.getAppUser();
+                String jobTitle = application.getJobPosting().getTitle();
+                asyncEmailService.sendStatusEmailAsync(user.getEmail(), user.getFirstName(), jobTitle, newStatus.name());
+            } catch (Exception e) {
+                log.error("Error preparando envío de email: {}", e.getMessage());
+            }
         }
     }
 }

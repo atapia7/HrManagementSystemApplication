@@ -2,6 +2,7 @@ package com.upc.hrsystem.infrastructure.DTOs.AppUser;
 
 import com.upc.hrsystem.domain.enums.Gender;
 import com.upc.hrsystem.domain.enums.Role;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -44,4 +45,12 @@ public class UpdateAppUserRequest {
     private Boolean enabled;
 
     private Set<Role> roles;
+
+    // Nuevos campos: email y username (opcionales para el PUT)
+    @Email(message = "Email must be a valid email address")
+    @Size(max = 254, message = "Email must not exceed 254 characters")
+    private String email;
+
+    @Size(max = 50, message = "Username must not exceed 50 characters")
+    private String username;
 }

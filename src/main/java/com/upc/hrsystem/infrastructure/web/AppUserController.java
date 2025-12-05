@@ -55,20 +55,22 @@ public class AppUserController {
 
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<Void>> update(@PathVariable Long id, @Valid @RequestBody UpdateAppUserRequest request) {
-        UpdateAppUserCommand command = UpdateAppUserCommand.builder()
-                .userId(id)
-                .firstName(request.getFirstName())
-                .lastName(request.getLastName())
-                .phoneNumber(request.getPhoneNumber())
-                .gender(request.getGender())
-                .birthDate(request.getBirthDate())
-                .address(request.getAddress())
-                .identificationNumber(request.getIdentificationNumber())
-                .bio(request.getBio())
-                .profilePicturePath(request.getProfilePicturePath())
-                .enabled(request.getEnabled())
-                .roles(request.getRoles())
-                .build();
+        UpdateAppUserCommand command = new UpdateAppUserCommand(
+                id,
+                request.getFirstName(),
+                request.getLastName(),
+                request.getPhoneNumber(),
+                request.getGender(),
+                request.getBirthDate(),
+                request.getAddress(),
+                request.getIdentificationNumber(),
+                request.getBio(),
+                request.getProfilePicturePath(),
+                request.getEnabled(),
+                request.getRoles(),
+                request.getEmail(),
+                request.getUsername()
+        );
 
         updateHandler.handle(command);
 

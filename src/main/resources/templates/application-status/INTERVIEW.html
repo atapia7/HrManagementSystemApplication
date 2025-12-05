@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <style>/* BASE */ body{font-family:Arial;padding:20px;color:#333;} .header{border-bottom:3px solid #10B981;padding-bottom:10px;margin-bottom:25px;} .title{font-size:22px;margin:0;color:#10B981;} .subtitle{color:#555;margin-top:4px;} .content p{line-height:1.6;font-size:15px;} .footer{margin-top:30px;border-top:1px solid #ddd;padding-top:10px;font-size:12px;color:#777;} .button{padding:10px 18px;background:#10B981;color:#fff;text-decoration:none;border-radius:6px;} </style>
+    <style>/* BASE */ body{font-family:Arial;padding:20px;color:#333;} .header{border-bottom:3px solid #10B981;padding-bottom:10px;margin-bottom:25px;} .title{font-size:22px;margin:0;color:#10B981;} .subtitle{color:#555;margin-top:4px;} .content p{line-height:1.6;font-size:15px;} .footer{margin-top:30px;border-top:1px solid #ddd;padding-top:10px;font-size:12px;color:#777;} .meeting-box{background:#f0fdf4;border:1px solid #10B981;border-radius:8px;padding:15px;margin:20px 0;} </style>
 </head>
 <body>
 
 <div class="header">
     <h1 class="title">HR System</h1>
-    <p class="subtitle">Etapa de Entrevista</p>
+    <p class="subtitle">Invitación a Entrevista</p>
 </div>
 
 <div class="content">
@@ -19,8 +19,31 @@
         para el puesto <b th:text="${job}"></b>.
     </p>
 
-    <p>
+    <div th:if="${meetingLink}" class="meeting-box">
+        <p style="margin:0 0 10px 0;font-weight:bold;color:#10B981;">📹 Detalles de la Videollamada</p>
+        <p th:if="${interviewDate}" style="margin:0 0 8px 0;">
+            <b>📅 Fecha:</b> <span th:text="${interviewDate}"></span>
+        </p>
+        <p th:if="${interviewTime}" style="margin:0 0 15px 0;">
+            <b>🕐 Hora:</b> <span th:text="${interviewTime}"></span>
+        </p>
+        <p style="margin:0 0 15px 0;">
+            <a th:href="${meetingLink}" style="display:inline-block;padding:12px 24px;background:#10B981;color:#fff;text-decoration:none;border-radius:6px;font-weight:bold;">
+                Unirse a la Reunión
+            </a>
+        </p>
+        <p style="margin:0;font-size:12px;color:#666;">
+            O copia este enlace: <br/>
+            <span th:text="${meetingLink}" style="word-break:break-all;color:#10B981;"></span>
+        </p>
+    </div>
+
+    <p th:unless="${meetingLink}">
         Nuestro equipo de reclutamiento se contactará contigo para coordinar fecha y hora.
+    </p>
+
+    <p style="margin-top:20px;">
+        Por favor, asegúrate de estar en un lugar tranquilo y con buena conexión a internet.
     </p>
 </div>
 

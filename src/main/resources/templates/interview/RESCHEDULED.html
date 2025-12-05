@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <style>/* BASE */ body{font-family:Arial;padding:20px;color:#333;} .header{border-bottom:3px solid #F59E0B;padding-bottom:10px;margin-bottom:25px;} .title{font-size:22px;margin:0;color:#F59E0B;} .subtitle{color:#555;margin-top:4px;} .content p{line-height:1.6;font-size:15px;} .footer{margin-top:30px;border-top:1px solid #ddd;padding-top:10px;font-size:12px;color:#777;} .meeting-box{background:#fffbeb;border:1px solid #F59E0B;border-radius:8px;padding:15px;margin:20px 0;} </style>
+</head>
+<body>
+
+<div class="header">
+    <h1 class="title">HR System</h1>
+    <p class="subtitle">Entrevista Reagendada</p>
+</div>
+
+<div class="content">
+    <p>Hola <b th:text="${name}"></b>,</p>
+
+    <p>
+        Te informamos que tu entrevista para el puesto <b th:text="${job}"></b>
+        ha sido <b style="color:#F59E0B">reagendada</b>.
+    </p>
+
+    <div class="meeting-box">
+        <p style="margin:0 0 10px 0;font-weight:bold;color:#F59E0B;">📅 Nueva Fecha y Hora</p>
+        <p th:if="${interviewDate}" style="margin:0 0 8px 0;">
+            <b>📅 Fecha:</b> <span th:text="${interviewDate}"></span>
+        </p>
+        <p th:if="${interviewTime}" style="margin:0 0 15px 0;">
+            <b>🕐 Hora:</b> <span th:text="${interviewTime}"></span>
+        </p>
+        <p th:if="${meetingLink}" style="margin:0 0 15px 0;">
+            <a th:href="${meetingLink}" style="display:inline-block;padding:12px 24px;background:#F59E0B;color:#fff;text-decoration:none;border-radius:6px;font-weight:bold;">
+                Unirse a la Reunión
+            </a>
+        </p>
+        <p th:if="${meetingLink}" style="margin:0;font-size:12px;color:#666;">
+            Link de reunión: <br/>
+            <span th:text="${meetingLink}" style="word-break:break-all;color:#F59E0B;"></span>
+        </p>
+    </div>
+
+    <p style="margin-top:20px;">
+        Por favor, confirma tu disponibilidad para la nueva fecha. Si tienes algún inconveniente,
+        comunícate con nuestro equipo de reclutamiento.
+    </p>
+</div>
+
+<div class="footer">© HR System</div>
+</body>
+</html>

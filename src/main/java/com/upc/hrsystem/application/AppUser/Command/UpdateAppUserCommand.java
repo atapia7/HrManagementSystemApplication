@@ -25,4 +25,6 @@ public class UpdateAppUserCommand {
     String profilePicturePath;
     Boolean enabled;
     Set<Role> roles;
+    String email;
+    String username;
 }

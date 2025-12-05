@@ -27,8 +27,18 @@ public class InterviewRepositoryImpl implements InterviewRepository {
     }
 
     @Override
+    public Optional<Interview> findByIdWithRelations(Long id) {
+        return jpaRepository.findByIdWithRelations(id);
+    }
+
+    @Override
     public List<Interview> findAll() {
         return jpaRepository.findAll();
+    }
+
+    @Override
+    public List<Interview> findAllWithRelations() {
+        return jpaRepository.findAllWithRelations();
     }
 
     @Override
@@ -38,6 +48,11 @@ public class InterviewRepositoryImpl implements InterviewRepository {
 
     @Override
     public List<Interview> findByApplicationId(Long applicationId) {
+        return jpaRepository.findByApplicationId(applicationId);
+    }
+
+    @Override
+    public List<Interview> findByApplicationIdWithRelations(Long applicationId) {
         return jpaRepository.findByApplicationIdWithRelations(applicationId);
     }
 
@@ -47,7 +62,17 @@ public class InterviewRepositoryImpl implements InterviewRepository {
     }
 
     @Override
+    public List<Interview> findByInterviewerIdWithRelations(Long interviewerId) {
+        return jpaRepository.findByInterviewerIdWithRelations(interviewerId);
+    }
+
+    @Override
     public List<Interview> findByStatus(InterviewStatus status) {
-        return jpaRepository.findByStatusOrderByScheduledDate(status);
+        return jpaRepository.findByStatus(status);
+    }
+
+    @Override
+    public List<Interview> findByStatusWithRelations(InterviewStatus status) {
+        return jpaRepository.findByStatusWithRelations(status);
     }
 }

@@ -41,6 +41,9 @@ public class Interview  {
     @Column(length = 200)
     private String location;
 
+    @Column(length = 500)
+    private String meetingLink;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 50)
     private InterviewType interviewType;
