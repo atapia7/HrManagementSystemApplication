@@ -13,6 +13,7 @@ import com.upc.hrsystem.infrastructure.DTOs.Application.ApplicationResponse;
 import com.upc.hrsystem.infrastructure.DTOs.Application.CreateApplicationRequest;
 import com.upc.hrsystem.infrastructure.DTOs.Application.UpdateApplicationRequest;
 import com.upc.hrsystem.infrastructure.config.ApiResponse;
+import org.springframework.transaction.annotation.Transactional;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -82,6 +83,7 @@ public class ApplicationController {
     }
 
     @GetMapping("/user/{userId}")
+    @Transactional(readOnly = true)
     public ResponseEntity<ApiResponse<List<ApplicationResponse>>> getByUser(@PathVariable Long userId) {
         List<ApplicationResponse> applications = queryHandler.findByAppUserId(userId)
                 .stream()
@@ -112,6 +114,6 @@ public class ApplicationController {
     public ResponseEntity<ApiResponse<Void>> delete(@PathVariable Long id) {
         DeleteApplicationCommand command = new DeleteApplicationCommand(id);
         deleteHandler.handle(command);
-        return ApiResponse.noContent();
+        return ApiResponse.ok(null);  // Devuelve 200 con {success: true, data: null}
     }
 }
